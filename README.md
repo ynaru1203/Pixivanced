@@ -10,12 +10,13 @@ Pixivanced는 [Pixiv-Shaft](https://github.com/CeuiLiSA/Pixiv-Shaft)를 기반�
 
 - pixiv 일러스트, 만화, 소설 탐색과 태그 검색, 인기순 미리보기
 - 북마크, 팔로우, 열람 기록과 작품 다운로드
-- 공식 AI 표시와 태그 규칙을 이용한 AI 작품 숨기기 또는 흐리게 표시
+- 공식 AI 표시와 태그 규칙, Danbooru 작가 위키(`ai-generated` / `ai-assisted`) 탐지를 이용한 AI 작품 표시·숨기기 또는 흐리게 표시
 - 다크 모드와 테마 설정
 
-## Remastered 변경 사항
+## Pixivanced 변경 사항
 
-- 한국어 번역을 검수하고 누락된 문구와 숫자 표시 오류를 수정했습니다.
+- 한국어 번역을 검수하고 오역 및 누락된 문구, 숫자 표시 오류를 수정했습니다.
+- **Danbooru AI 작가 탐지** 기능을 추가했습니다 (설정 → 탐색 및 검색에서 켜기/끄기, 선택적 Danbooru API 키 설정, 로컬 캐시 및 작가 페이지 `AI` 배지 지원).
 
 
 ## 라이선스
