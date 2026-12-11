@@ -1,15 +1,15 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-const state = {route:'推荐', tag:'全部', tab:'全部', query:'', selected:null, saved:new Set(), queue:[]};
+const state = {route:'추천', tag:'전체', tab:'전체', query:'', selected:null, saved:new Set(), queue:[]};
 const positions = new Map();
 let toastTimer, detailOrigin, viewerOrigin, infoOrigin;
 let sequence = [];
 const headings = {
-  推荐: ['ARTWORK FEED', '推荐作品', '浏览作品，选择后查看详情。'],
-  发现: ['CATEGORIES', '分类浏览', '按示例分类筛选作品。'],
-  动态: ['FOLLOWING', '关注动态', '动态列表布局示例，使用本地作品数据。'],
-  收藏: ['SAVED ARTWORKS', '我的收藏', '仅显示本次预览中收藏的作品。'],
+  추천: ['ARTWORK FEED', '추천 작품', '작품을 둘러보고 선택해 상세 정보를 확인하세요.'],
+  발견: ['CATEGORIES', '분류별 둘러보기', '예시 분류별로 작품을 필터링합니다.'],
+  피드: ['FOLLOWING', '팔로우 피드', '로컬 작품 데이터를 사용한 피드 목록 레이아웃 예시입니다.'],
+  컬렉션: ['SAVED ARTWORKS', '내 컬렉션', '이번 미리보기에서 저장한 작품만 표시합니다.'],
 };
 
 function toast(message) {
@@ -19,10 +19,10 @@ function toast(message) {
   toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2600);
 }
 function filtered() {
-  let items = artworks.filter(a => (state.tag === '全部' || a.tag === state.tag)
+  let items = artworks.filter(a => (state.tag === '전체' || a.tag === state.tag)
     && (!state.query || `${a.title} ${a.tag} ${a.id}`.includes(state.query))
-    && (state.route !== '收藏' || state.saved.has(a.id)));
-  if (state.tab === '热门' || state.route === '动态') items = [...items].reverse();
+    && (state.route !== '컬렉션' || state.saved.has(a.id)));
+  if (state.tab === '인기' || state.route === '피드') items = [...items].reverse();
   return items;
 }
 function anchor() {
@@ -39,15 +39,15 @@ function restoreAnchor(position) {
 function render() {
   const items = filtered();
   const unavailable = TabletPreview.status($('#preview-state'));
-  $('#count').textContent = `${items.length} 幅作品 · 示例`;
+  $('#count').textContent = `${items.length}개의 작품 · 예시`;
   $('#gallery').hidden = unavailable;
   $('#empty').hidden = unavailable || items.length > 0;
-  $('#empty h2').textContent = state.route === '收藏' && !state.saved.size ? '暂无收藏' : '暂无匹配作品';
-  $('#empty p').textContent = state.route === '收藏' && !state.saved.size ? '可在作品卡片或详情中收藏作品。' : '请调整关键词或分类。';
+  $('#empty h2').textContent = state.route === '컬렉션' && !state.saved.size ? '저장한 작품이 없습니다' : '일치하는 작품이 없습니다';
+  $('#empty p').textContent = state.route === '컬렉션' && !state.saved.size ? '작품 카드나 상세 화면에서 작품을 저장할 수 있습니다.' : '검색어나 분류를 조정해 주세요.';
   $('#gallery').innerHTML = items.map(a => `<article class="card ${state.selected === a.id ? 'selected' : ''}" data-id="${a.id}">
-    <button class="art-open" data-open="${a.id}" aria-label="查看 ${a.title}" aria-pressed="${state.selected === a.id}"><img src="${a.src}" alt="${a.title}" loading="lazy"></button>
-    <div class="card-meta"><div class="meta-text"><div class="card-title">${a.title}</div><div class="card-id">${a.tag} · 示例分类</div></div>
-    <button class="like ${state.saved.has(a.id) ? 'saved' : ''}" data-like="${a.id}" aria-label="${state.saved.has(a.id) ? '取消收藏' : '收藏'} ${a.title}" aria-pressed="${state.saved.has(a.id)}">${icon('heart')}</button></div></article>`).join('');
+    <button class="art-open" data-open="${a.id}" aria-label="${a.title} 보기" aria-pressed="${state.selected === a.id}"><img src="${a.src}" alt="${a.title}" loading="lazy"></button>
+    <div class="card-meta"><div class="meta-text"><div class="card-title">${a.title}</div><div class="card-id">${a.tag} · 예시 분류</div></div>
+    <button class="like ${state.saved.has(a.id) ? 'saved' : ''}" data-like="${a.id}" aria-label="${a.title} ${state.saved.has(a.id) ? '저장 취소' : '저장'}" aria-pressed="${state.saved.has(a.id)}">${icon('heart')}</button></div></article>`).join('');
   document.querySelectorAll('[data-tag],[data-tab]').forEach(button => {
     const active = button.dataset.tag ? state.tag === button.dataset.tag : state.tab === button.dataset.tab;
     button.classList.toggle('active', active);
@@ -68,7 +68,7 @@ function like(id) {
   }
   const focus = fromDetail ? $('#detail-like') : document.querySelector(`[data-like="${id}"]`);
   (focus || $('#clear-filters')).focus({preventScroll:true});
-  toast(state.saved.has(id) ? '已收藏（演示）' : '已取消收藏');
+  toast(state.saved.has(id) ? '저장되었습니다 (데모)' : '저장이 취소되었습니다');
 }
 function openDetail(id) {
   if (!artworks.some(a => a.id === id)) return;
@@ -97,14 +97,14 @@ function renderDetail() {
   const a = selected();
   if (!a) return;
   const related = artworks.filter(b => b.id !== a.id && b.tag === a.tag).slice(0,3);
-  $('#detail').innerHTML = `<div class="detail-head"><span>作品详情</span><button class="icon" id="expand-art" aria-label="全屏查看">${icon('expand')}</button><button class="icon" id="close-detail" aria-label="关闭作品详情">${icon('close')}</button></div>
-    <div class="detail-art"><button id="large-art" aria-label="全屏查看作品"><img src="${a.src}" alt="${a.title}"></button></div>
+  $('#detail').innerHTML = `<div class="detail-head"><span>작품 상세</span><button class="icon" id="expand-art" aria-label="전체 화면으로 보기">${icon('expand')}</button><button class="icon" id="close-detail" aria-label="작품 상세 닫기">${icon('close')}</button></div>
+    <div class="detail-art"><button id="large-art" aria-label="작품 전체 화면으로 보기"><img src="${a.src}" alt="${a.title}"></button></div>
     <div class="detail-body"><div class="detail-label">ARTWORK DETAILS</div><h2>${a.title}</h2><div class="detail-id">ID ${a.id}</div>
-    <div class="author">原作与作者<small>通过下方 Pixiv 链接查看完整资料。</small></div>
-    <div class="detail-tags"><span>${a.tag} · 示例分类</span></div><p class="description">当前显示本地预览图。收藏与下载仅在本次预览中模拟。</p>
-    <div class="detail-actions"><button class="primary" id="detail-like" aria-pressed="${state.saved.has(a.id)}">${icon('heart')}${state.saved.has(a.id) ? '已收藏' : '收藏作品'}</button><button id="download-art">${icon('download')}模拟下载</button></div>
-    <a class="source-link" target="_blank" rel="noopener noreferrer" href="https://www.pixiv.net/artworks/${a.id}">查看原作与作者 ↗</a>
-    <div class="related-label">同类作品</div><div class="related">${related.map(b => `<button data-open="${b.id}" aria-label="查看 ${b.title}"><img src="${b.src}" alt="${b.title}" loading="lazy"></button>`).join('')}</div></div>`;
+    <div class="author">원작 및 작가<small>아래 Pixiv 링크에서 전체 정보를 확인할 수 있습니다.</small></div>
+    <div class="detail-tags"><span>${a.tag} · 예시 분류</span></div><p class="description">현재 로컬 미리보기 이미지가 표시됩니다. 저장 및 다운로드는 이번 미리보기에서 시뮬레이션됩니다.</p>
+    <div class="detail-actions"><button class="primary" id="detail-like" aria-pressed="${state.saved.has(a.id)}">${icon('heart')}${state.saved.has(a.id) ? '저장됨' : '작품 저장'}</button><button id="download-art">${icon('download')}다운로드 시뮬레이션</button></div>
+    <a class="source-link" target="_blank" rel="noopener noreferrer" href="https://www.pixiv.net/artworks/${a.id}">원작 및 작가 보기 ↗</a>
+    <div class="related-label">비슷한 작품</div><div class="related">${related.map(b => `<button data-open="${b.id}" aria-label="${b.title} 보기"><img src="${b.src}" alt="${b.title}" loading="lazy"></button>`).join('')}</div></div>`;
   $('#close-detail').onclick = () => closeDetail();
   $('#expand-art').onclick = openViewer;
   $('#large-art').onclick = openViewer;
@@ -112,7 +112,7 @@ function renderDetail() {
   $('#download-art').onclick = () => {
     const exists = state.queue.includes(a.id);
     if (!exists) state.queue.push(a.id);
-    toast(exists ? '已在模拟队列中' : '已加入模拟下载队列');
+    toast(exists ? '이미 시뮬레이션 대기열에 있습니다' : '다운로드 시뮬레이션 대기열에 추가되었습니다');
   };
 }
 function openViewer() {
@@ -127,10 +127,10 @@ function renderViewer() {
   const a = selected();
   $('#viewer-image').src = a.src;
   $('#viewer-image').alt = a.title;
-  $('#viewer-title').textContent = `${a.title} · 预览图`;
+  $('#viewer-title').textContent = `${a.title} · 미리보기`;
   $('#viewer-index').textContent = `${sequence.indexOf(a.id)+1} / ${sequence.length}`;
   $('.viewer-canvas').classList.remove('zoomed');
-  $('#zoom').textContent = '放大';
+  $('#zoom').textContent = '확대';
   $('#zoom').setAttribute('aria-pressed', false);
 }
 function stepViewer(delta) {
@@ -145,7 +145,7 @@ function info(html) {
   $('#info').showModal();
 }
 function settings() {
-  info(`<div class="eyebrow">PREVIEW SETTINGS</div><h2>预览设置</h2><p>画廊布局与交互示例，未连接账号或业务接口。</p><p>/ 搜索 · Esc 返回 · ← → 全屏切图</p>${TabletPreview.controls()}<p><a href="magazine.html">查看发现页原型 ↗</a></p>`);
+  info(`<div class="eyebrow">PREVIEW SETTINGS</div><h2>미리보기 설정</h2><p>계정이나 실제 API와 연결되지 않은 갤러리 레이아웃 및 인터랙션 예시입니다.</p><p>/ 검색 · Esc 뒤로 · ← → 전체 화면 이미지 이동</p>${TabletPreview.controls()}<p><a href="magazine.html">발견 페이지 프로토타입 보기 ↗</a></p>`);
 }
 function route(value) {
   const position = anchor();
@@ -161,7 +161,7 @@ function route(value) {
   $('#eyebrow').textContent = eyebrow;
   $('#page-title').textContent = title;
   $('#subtitle').textContent = description;
-  state.query = ''; state.tag = '全部'; state.tab = '全部'; $('#search').value = '';
+  state.query = ''; state.tag = '전체'; state.tab = '전체'; $('#search').value = '';
   render();
   $('#feed').scrollTop = 0;
   restoreAnchor(positions.get(value));
@@ -176,10 +176,10 @@ document.querySelectorAll('[data-route]').forEach(button => button.onclick = () 
 document.querySelectorAll('[data-tag],[data-tab]').forEach(button => button.onclick = () => {
   if (button.dataset.tag) state.tag = button.dataset.tag; else state.tab = button.dataset.tab;
   render();
-  if (button.dataset.tab === '热门') toast('热门排序为示例');
+  if (button.dataset.tab === '인기') toast('인기순 정렬은 예시입니다');
 });
 $('#search').oninput = event => { state.query = event.target.value.trim(); render(); };
-$('#clear-filters').onclick = () => route('推荐');
+$('#clear-filters').onclick = () => route('추천');
 $('#density').onchange = event => {
   const position = anchor();
   document.documentElement.style.setProperty('--card', {normal:'198px', compact:'152px', large:'260px'}[event.target.value]);
@@ -189,7 +189,7 @@ $('#density').onchange = event => {
 $('#theme').onclick = TabletPreview.toggleTheme;
 $('#preview-settings').onclick = settings;
 $('#account').onclick = settings;
-$('#downloads').onclick = () => info(`<div class="eyebrow">DOWNLOADS</div><h2>下载队列</h2><p>${state.queue.length ? state.queue.map(id => `作品 ${id} · 已加入模拟队列`).join('<br>') : '暂无下载任务。可在作品详情中添加模拟下载。'}</p><p>此处仅演示队列，不下载文件。</p>`);
+$('#downloads').onclick = () => info(`<div class="eyebrow">DOWNLOADS</div><h2>다운로드 대기열</h2><p>${state.queue.length ? state.queue.map(id => `작품 ${id} · 시뮬레이션 대기열에 추가됨`).join('<br>') : '다운로드 작업이 없습니다. 작품 상세에서 다운로드 시뮬레이션을 추가할 수 있습니다.'}</p><p>여기서는 대기열만 시연하며 실제 파일은 다운로드하지 않습니다.</p>`);
 $('#close-info').onclick = () => $('#info').close();
 $('#info').addEventListener('close', () => infoOrigin?.focus({preventScroll:true}));
 $('#exit-viewer').onclick = () => $('#viewer').close();
@@ -198,7 +198,7 @@ $('#prev').onclick = () => stepViewer(-1);
 $('#next').onclick = () => stepViewer(1);
 $('#zoom').onclick = () => {
   const zoomed = $('.viewer-canvas').classList.toggle('zoomed');
-  $('#zoom').textContent = zoomed ? '适应窗口' : '放大';
+  $('#zoom').textContent = zoomed ? '창에 맞추기' : '확대';
   $('#zoom').setAttribute('aria-pressed', zoomed);
 };
 document.addEventListener('previewstate', () => { closeDetail(false); render(); });

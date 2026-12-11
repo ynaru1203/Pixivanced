@@ -78,15 +78,16 @@ class RateAppDialog : PixivDialog(R.layout.dialog_rate_app) {
 
     private fun openPlayStoreFallback() {
         Timber.d("RateAppDialog openPlayStoreFallback")
+        val packageId = requireContext().packageName
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=ceui.pixiv.pshaft")))
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageId")))
         } catch (e: ActivityNotFoundException) {
             Timber.w(e, "RateAppDialog market:// intent failed")
             try {
                 startActivity(
                     Intent(
                         Intent.ACTION_VIEW,
-                        Uri.parse("https://play.google.com/store/apps/details?id=ceui.pixiv.pshaft")
+                        Uri.parse("https://play.google.com/store/apps/details?id=$packageId")
                     )
                 )
             } catch (e2: Exception) {

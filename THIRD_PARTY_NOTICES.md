@@ -2,7 +2,7 @@
 
 ## Telegram Android
 
-Pixiv-Shaft includes the Telegram Android `SpoilerEffect2` particle renderer and its GLSL
+Pixivanced includes the Telegram Android `SpoilerEffect2` particle renderer and its GLSL
 shaders, adapted only to the local package and application utility APIs.
 
 - Upstream project: https://github.com/DrKLO/Telegram

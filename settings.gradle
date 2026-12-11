@@ -5,6 +5,8 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
+rootProject.name = providers.gradleProperty('PIXIVANCED_PROJECT_NAME').orElse('Pixivanced').get()
+
 include ':app', ':models', ':progressmanager', ':actionqueue', ':feeds', ':witstudio', ':websocket', ':banner', ':panel', ':safe'
 include ':communication'
 include ':applock'

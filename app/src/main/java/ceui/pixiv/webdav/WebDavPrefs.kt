@@ -24,7 +24,7 @@ data class WebDavConfig(
         get() = baseUrl.isNotEmpty() && username.isNotEmpty() && password.isNotEmpty() && folder.isNotEmpty()
 
     companion object {
-        const val DEFAULT_FOLDER = "Shaft"
+        const val DEFAULT_FOLDER = "Pixivanced"
 
         /** 补全末尾 `/`：WebDAV 目录 URL 不带斜杠时部分服务器（坚果云）会 301 甚至 404。 */
         fun normalizeBaseUrl(raw: String): String {

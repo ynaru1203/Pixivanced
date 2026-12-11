@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pixiv-Shaft — User Detail V3</title>
+<title>Pixivanced — 유저 상세 V3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
 /*
- * PIXIV-SHAFT 2026 — USER DETAIL V3
+ * PIXIVANCED 2026 — 유저 상세 V3
  *
- * Matches illust_detail_v3 design language:
- *  - Ambient-tinted glass surfaces
- *  - Cinematic banner with avatar overlap
- *  - Stats row with shimmer
- *  - Staggered works grid
- *  - Spring-based micro-animations
+ * illust_detail_v3 디자인 언어와 통일:
+ *  - 앰비언트 틴트 글래스 서피스
+ *  - 아바타 오버랩이 있는 시네마틱 배너
+ *  - 시머 효과가 적용된 통계 행
+ *  - 스태거드 작품 그리드
+ *  - 스프링 기반 마이크로 애니메이션
  */
 
 :root {
@@ -948,14 +948,14 @@ body {
 </head>
 <body>
 
-<!-- Scroll progress bar -->
+<!-- 스크롤 진행률 바 -->
 <div class="scroll-progress">
   <div class="scroll-progress-bar" id="progressBar"></div>
 </div>
 
 <div class="shell" id="shell">
 
-  <!-- ===== BANNER HERO ===== -->
+  <!-- ===== 배너 히어로 ===== -->
   <div class="banner-hero">
     <div class="nav-bar">
       <button class="nav-btn">&#x2190;</button>
@@ -972,7 +972,7 @@ body {
   </div>
 
 
-  <!-- ===== PROFILE HEADER (overlapping banner) ===== -->
+  <!-- ===== 프로필 헤더 (배너와 겹침) ===== -->
   <div class="profile-header">
     <div class="avatar-row">
       <div class="avatar-wrap premium">
@@ -988,109 +988,109 @@ body {
           if(this.classList.contains('primary')){
             this.classList.remove('primary');
             this.classList.add('secondary');
-            this.textContent='Following';
+            this.textContent='팔로잉';
           } else {
             this.classList.remove('secondary');
             this.classList.add('primary');
-            this.textContent='Follow';
+            this.textContent='팔로우';
           }
-        ">Follow</button>
+        ">팔로우</button>
       </div>
     </div>
   </div>
 
-  <!-- Name & handle -->
+  <!-- 이름 및 핸들 -->
   <div class="name-block">
     <div class="user-name">ひとはﾁｬﾝ</div>
     <div class="user-handle">@hitohachan &middot; ID: 62059105</div>
   </div>
 
 
-  <!-- ===== CONTENT ===== -->
+  <!-- ===== 콘텐츠 ===== -->
   <div class="content">
 
-    <!-- Bio -->
+    <!-- 자기소개 -->
     <div class="bio-block">
       FANBOX: <a href="#">hitohachan.fanbox.cc</a> &mdash; 【企業様】snhth1214@gmail.com / 【個人様】<a href="#">lit.link/hitohachan</a>
     </div>
 
-    <!-- Stats -->
+    <!-- 통계 -->
     <div class="stats-row">
       <div class="stat">
         <span class="stat-num illusts">342</span>
-        <span class="stat-lbl">Illusts</span>
+        <span class="stat-lbl">일러스트</span>
       </div>
       <div class="stat">
         <span class="stat-num manga">28</span>
-        <span class="stat-lbl">Manga</span>
+        <span class="stat-lbl">만화</span>
       </div>
       <div class="stat">
         <span class="stat-num novels">5</span>
-        <span class="stat-lbl">Novels</span>
+        <span class="stat-lbl">소설</span>
       </div>
       <div class="stat">
         <span class="stat-num following">16</span>
-        <span class="stat-lbl">Following</span>
+        <span class="stat-lbl">팔로잉</span>
       </div>
       <div class="stat">
         <span class="stat-num mypixiv">3</span>
-        <span class="stat-lbl">MyPixiv</span>
+        <span class="stat-lbl">마이픽시브</span>
       </div>
     </div>
 
-    <!-- Social Links -->
+    <!-- 소셜 링크 -->
     <div class="socials-row">
       <a class="social-chip twitter" href="#"><span class="ico">&#x1D54F;</span> @hitohachan</a>
-      <a class="social-chip website" href="#"><span class="ico">&#x1F517;</span> Website</a>
+      <a class="social-chip website" href="#"><span class="ico">&#x1F517;</span> 웹사이트</a>
       <a class="social-chip pawoo" href="#"><span class="ico">&#x1F418;</span> Pawoo</a>
     </div>
 
-    <!-- Quick Navigation Tags -->
+    <!-- 빠른 이동 태그 -->
     <div class="nav-tags-block">
-      <div class="block-label">Navigate</div>
+      <div class="block-label">바로가기</div>
       <div class="nav-tags-wrap">
         <a class="nav-tag">
           <span class="nt-icon">&#x1F5BC;</span>
-          Illustrations
+          일러스트
           <span class="nt-count">342</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x1F4D6;</span>
-          Manga
+          만화
           <span class="nt-count">28</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x1F4DA;</span>
-          Illust Series
+          일러스트 시리즈
           <span class="nt-count">3</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x270D;</span>
-          Novels
+          소설
           <span class="nt-count">5</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x1F4D1;</span>
-          Novel Series
+          소설 시리즈
           <span class="nt-count">2</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x2B50;</span>
-          Bookmarks
+          북마크
           <span class="nt-count">1,856</span>
         </a>
         <a class="nav-tag">
           <span class="nt-icon">&#x1F4D6;</span>
-          Novel Bookmarks
+          소설 북마크
         </a>
       </div>
     </div>
 
-    <!-- User's Illustrations -->
+    <!-- 유저의 일러스트 -->
     <div class="works-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">Illustrations</span>
-        <button class="see-all">See All &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">일러스트</span>
+        <button class="see-all">모두 보기 &#x203A;</button>
       </div>
       <div class="works-scroll">
         <div class="work-card">
@@ -1130,11 +1130,11 @@ body {
       </div>
     </div>
 
-    <!-- User's Manga (conditional) -->
+    <!-- 유저의 만화 (조건부) -->
     <div class="works-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">Manga</span>
-        <button class="see-all">See All &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">만화</span>
+        <button class="see-all">모두 보기 &#x203A;</button>
       </div>
       <div class="works-scroll">
         <div class="work-card">
@@ -1158,11 +1158,11 @@ body {
       </div>
     </div>
 
-    <!-- Bookmarked Works (staggered grid) -->
+    <!-- 북마크한 작품 (스태거드 그리드) -->
     <div class="works-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">Bookmarks</span>
-        <button class="see-all">See All &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">북마크</span>
+        <button class="see-all">모두 보기 &#x203A;</button>
       </div>
       <div class="works-grid">
         <div class="grid-card">
@@ -1216,11 +1216,11 @@ body {
             </div>
           </div>
         </div>
-        <button class="load-more">Load More</button>
+        <button class="load-more">더 불러오기</button>
       </div>
     </div>
 
-    <!-- Profile Info -->
+    <!-- 프로필 정보 -->
     <div class="profile-card">
       <div class="profile-card-bg"></div>
       <div class="profile-accent"></div>
@@ -1231,41 +1231,41 @@ body {
           if(g.style.display==='none'){g.style.display='grid';a.style.transform='rotate(180deg)'}
           else{g.style.display='none';a.style.transform=''}
         ">
-          <span class="d-label">Profile Details</span>
+          <span class="d-label">프로필 상세</span>
           <span class="d-arrow" style="transform:rotate(180deg)">&#x25BE;</span>
         </div>
         <div class="profile-grid">
           <div class="profile-chip">
-            <span class="pc-label">User ID</span>
+            <span class="pc-label">유저 ID</span>
             <span class="pc-value mono">62059105</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Account</span>
+            <span class="pc-label">계정</span>
             <span class="pc-value">hitohachan</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Gender</span>
-            <span class="pc-value">Female</span>
+            <span class="pc-label">성별</span>
+            <span class="pc-value">여성</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Region</span>
-            <span class="pc-value">Japan</span>
+            <span class="pc-label">지역</span>
+            <span class="pc-value">일본</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Birthday</span>
+            <span class="pc-label">생일</span>
             <span class="pc-value">12-14</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Job</span>
-            <span class="pc-value">Illustrator</span>
+            <span class="pc-label">직업</span>
+            <span class="pc-value">일러스트레이터</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Premium</span>
-            <span class="pc-value premium-text">&#x2605; Premium User</span>
+            <span class="pc-label">프리미엄</span>
+            <span class="pc-value premium-text">&#x2605; 프리미엄 유저</span>
           </div>
           <div class="profile-chip">
-            <span class="pc-label">Content</span>
-            <span class="pc-value">All Ages</span>
+            <span class="pc-label">콘텐츠</span>
+            <span class="pc-value">전연령</span>
           </div>
           <div class="profile-chip full">
             <span class="pc-label">Pixiv URL</span>
@@ -1275,7 +1275,7 @@ body {
       </div>
     </div>
 
-    <!-- Workspace (conditional — show when workspace data exists) -->
+    <!-- 작업 환경 (조건부 — workspace 데이터가 있을 때 표시) -->
     <div class="workspace-card">
       <div class="workspace-card-bg"></div>
       <div class="workspace-accent"></div>
@@ -1286,7 +1286,7 @@ body {
           if(g.style.display==='none'){g.style.display='grid';a.style.transform='rotate(180deg)'}
           else{g.style.display='none';a.style.transform=''}
         ">
-          <span class="w-label">&#x1F3A8; Workspace</span>
+          <span class="w-label">&#x1F3A8; 작업 환경</span>
           <span class="w-arrow" style="transform:rotate(180deg)">&#x25BE;</span>
         </div>
         <div class="workspace-grid">
@@ -1295,42 +1295,42 @@ body {
             <span class="ws-value">Mac Studio M2 Ultra</span>
           </div>
           <div class="ws-chip">
-            <span class="ws-label">Monitor</span>
+            <span class="ws-label">모니터</span>
             <span class="ws-value">Apple Studio Display</span>
           </div>
           <div class="ws-chip">
-            <span class="ws-label">Tablet</span>
+            <span class="ws-label">타블렛</span>
             <span class="ws-value">Wacom Cintiq Pro 24</span>
           </div>
           <div class="ws-chip">
-            <span class="ws-label">Tool</span>
+            <span class="ws-label">사용 툴</span>
             <span class="ws-value">CLIP STUDIO PAINT</span>
           </div>
           <div class="ws-chip">
-            <span class="ws-label">Mouse</span>
+            <span class="ws-label">마우스</span>
             <span class="ws-value">Logicool MX Master 3</span>
           </div>
           <div class="ws-chip">
-            <span class="ws-label">Chair</span>
+            <span class="ws-label">의자</span>
             <span class="ws-value">Herman Miller Aeron</span>
           </div>
           <div class="ws-chip full">
-            <span class="ws-label">Music</span>
-            <span class="ws-value">Lo-fi beats, anime OST</span>
+            <span class="ws-label">음악</span>
+            <span class="ws-value">Lo-fi 비트, 애니메이션 OST</span>
           </div>
           <div class="ws-chip full">
-            <span class="ws-label">Comment</span>
+            <span class="ws-label">코멘트</span>
             <span class="ws-value">お仕事募集中です！お気軽にご連絡ください。</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Related Users -->
+    <!-- 관련 유저 -->
     <div class="works-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">Related Users</span>
-        <button class="see-all">More &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">관련 유저</span>
+        <button class="see-all">더보기 &#x203A;</button>
       </div>
       <div class="related-users-scroll">
         <div class="related-user-card">
@@ -1338,48 +1338,48 @@ body {
             <img class="ru-avatar"
                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='32' fill='%239f7aea'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-size='24' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" alt="">
           </div>
-          <div class="ru-name">Artist A</div>
-          <button class="ru-follow-btn">Follow</button>
+          <div class="ru-name">작가 A</div>
+          <button class="ru-follow-btn">팔로우</button>
         </div>
         <div class="related-user-card">
           <div class="ru-avatar-wrap">
             <img class="ru-avatar"
                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='32' fill='%233d8bfd'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-size='24' font-family='sans-serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E" alt="">
           </div>
-          <div class="ru-name">Artist B</div>
-          <button class="ru-follow-btn">Follow</button>
+          <div class="ru-name">작가 B</div>
+          <button class="ru-follow-btn">팔로우</button>
         </div>
         <div class="related-user-card">
           <div class="ru-avatar-wrap">
             <img class="ru-avatar"
                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='32' fill='%23ff2d78'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-size='24' font-family='sans-serif' font-weight='700'%3EC%3C/text%3E%3C/svg%3E" alt="">
           </div>
-          <div class="ru-name">Artist C</div>
-          <button class="ru-follow-btn">Follow</button>
+          <div class="ru-name">작가 C</div>
+          <button class="ru-follow-btn">팔로우</button>
         </div>
         <div class="related-user-card">
           <div class="ru-avatar-wrap">
             <img class="ru-avatar"
                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='32' fill='%232dd4a8'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-size='24' font-family='sans-serif' font-weight='700'%3ED%3C/text%3E%3C/svg%3E" alt="">
           </div>
-          <div class="ru-name">Artist D</div>
-          <button class="ru-follow-btn">Follow</button>
+          <div class="ru-name">작가 D</div>
+          <button class="ru-follow-btn">팔로우</button>
         </div>
         <div class="related-user-card">
           <div class="ru-avatar-wrap">
             <img class="ru-avatar"
                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='32' fill='%23ffc233'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-size='24' font-family='sans-serif' font-weight='700'%3EE%3C/text%3E%3C/svg%3E" alt="">
           </div>
-          <div class="ru-name">Artist E</div>
-          <button class="ru-follow-btn">Follow</button>
+          <div class="ru-name">작가 E</div>
+          <button class="ru-follow-btn">팔로우</button>
         </div>
       </div>
     </div>
 
-    <!-- Mute / Block User -->
+    <!-- 유저 뮤트 / 차단 -->
     <div class="mute-strip">
       <span class="m-ico">&#x1F6AB;</span>
-      <span class="m-txt">Mute this user's works</span>
+      <span class="m-txt">이 유저의 작품 뮤트하기</span>
       <div class="m-toggle" onclick="this.classList.toggle('active')"></div>
     </div>
 
@@ -1389,7 +1389,7 @@ body {
 </div><!-- /shell -->
 
 <script>
-// Scroll progress bar
+// 스크롤 진행률 바
 (function(){
   const shell = document.getElementById('shell');
   const bar = document.getElementById('progressBar');
@@ -1410,62 +1410,62 @@ body {
 
 <!--
   ========================================
-  V3 USER DETAIL — ELEMENT CHECKLIST
+  V3 유저 상세 — 요소 체크리스트
   ========================================
 
-  ALWAYS PRESENT:
-  [x] Banner image (background_image_url) — .banner-hero
-  [x] Avatar with premium ring — .avatar-wrap
-  [x] Premium badge — .premium-badge
-  [x] User name — .user-name
-  [x] Account handle + ID — .user-handle
-  [x] Follow / Unfollow button — .follow-btn
-  [x] Message button — .msg-btn
-  [x] Bio / Comment — .bio-block
-  [x] Stats: illusts, manga, novels, following, mypixiv — .stats-row
-  [x] Social links (Twitter, website, Pawoo) — .socials-row
-  [x] Quick nav tags (illusts, manga, series, novels, bookmarks) — .nav-tags-block
-  [x] Profile details (ID, account, gender, region, birthday, job, premium, content rating) — .profile-card
-  [x] Mute/block user — .mute-strip
-  [x] Scroll progress — .scroll-progress
-  [x] Nav bar (back, more menu) — .nav-bar
+  항상 표시:
+  [x] 배너 이미지 (background_image_url) — .banner-hero
+  [x] 프리미엄 링이 있는 아바타 — .avatar-wrap
+  [x] 프리미엄 배지 — .premium-badge
+  [x] 유저 이름 — .user-name
+  [x] 계정 핸들 + ID — .user-handle
+  [x] 팔로우 / 언팔로우 버튼 — .follow-btn
+  [x] 메시지 버튼 — .msg-btn
+  [x] 자기소개 / 코멘트 — .bio-block
+  [x] 통계: 일러스트, 만화, 소설, 팔로잉, 마이픽시브 — .stats-row
+  [x] 소셜 링크 (Twitter, 웹사이트, Pawoo) — .socials-row
+  [x] 빠른 이동 태그 (일러스트, 만화, 시리즈, 소설, 북마크) — .nav-tags-block
+  [x] 프로필 상세 (ID, 계정, 성별, 지역, 생일, 직업, 프리미엄, 콘텐츠 등급) — .profile-card
+  [x] 유저 뮤트/차단 — .mute-strip
+  [x] 스크롤 진행률 — .scroll-progress
+  [x] 내비게이션 바 (뒤로가기, 더보기 메뉴) — .nav-bar
 
-  CONDITIONAL:
-  [x] User's illustrations scroll — .works-block (show when total_illusts > 0)
-  [x] User's manga scroll — .works-block (show when total_manga > 0)
-  [x] Bookmarked works grid — .works-block (show when total_illust_bookmarks_public > 0)
-  [x] Workspace details — .workspace-card (show when workspace data exists)
-  [x] Related users — .related-users-scroll (always show for non-self)
-  [ ] Novel works scroll — could add similar to manga
-  [ ] Illust series — could add as horizontal scroll
-  [ ] Novel series — could add as horizontal scroll
+  조건부 표시:
+  [x] 유저의 일러스트 스크롤 — .works-block (total_illusts > 0일 때 표시)
+  [x] 유저의 만화 스크롤 — .works-block (total_manga > 0일 때 표시)
+  [x] 북마크한 작품 그리드 — .works-block (total_illust_bookmarks_public > 0일 때 표시)
+  [x] 작업 환경 상세 — .workspace-card (workspace 데이터가 있을 때 표시)
+  [x] 관련 유저 — .related-users-scroll (본인이 아닐 때 항상 표시)
+  [ ] 소설 작품 스크롤 — 만화와 유사하게 추가 가능
+  [ ] 일러스트 시리즈 — 가로 스크롤로 추가 가능
+  [ ] 소설 시리즈 — 가로 스크롤로 추가 가능
 
-  DATA MAPPING (UserDetailResponse):
+  데이터 매핑 (UserDetailResponse):
   - user.name → .user-name
-  - user.account → .user-handle @account part
-  - user.id → .user-handle ID part, profile-chip
+  - user.account → .user-handle @account 부분
+  - user.id → .user-handle ID 부분, profile-chip
   - user.comment → .bio-block
-  - user.is_premium → premium badge/ring, profile chip
-  - user.is_followed → follow button state
+  - user.is_premium → 프리미엄 배지/링, 프로필 칩
+  - user.is_followed → 팔로우 버튼 상태
   - user.profile_image_urls.px_170x170 → .avatar
-  - user.x_restrict → content rating chip
+  - user.x_restrict → 콘텐츠 등급 칩
   - profile.background_image_url → .banner-img
-  - profile.total_illusts → stats + nav tags
-  - profile.total_manga → stats + nav tags
-  - profile.total_novels → stats + nav tags
-  - profile.total_follow_users → stats
-  - profile.total_mypixiv_users → stats
-  - profile.total_illust_bookmarks_public → nav tags
-  - profile.total_illust_series → nav tags
-  - profile.total_novel_series → nav tags
-  - profile.gender → profile chip
-  - profile.birth / birth_day → profile chip
-  - profile.region → profile chip
-  - profile.job → profile chip
-  - profile.webpage → social chip
-  - profile.twitter_account / twitter_url → social chip
-  - profile.pawoo_url → social chip
-  - workspace.* → workspace card chips
+  - profile.total_illusts → 통계 + 이동 태그
+  - profile.total_manga → 통계 + 이동 태그
+  - profile.total_novels → 통계 + 이동 태그
+  - profile.total_follow_users → 통계
+  - profile.total_mypixiv_users → 통계
+  - profile.total_illust_bookmarks_public → 이동 태그
+  - profile.total_illust_series → 이동 태그
+  - profile.total_novel_series → 이동 태그
+  - profile.gender → 프로필 칩
+  - profile.birth / birth_day → 프로필 칩
+  - profile.region → 프로필 칩
+  - profile.job → 프로필 칩
+  - profile.webpage → 소셜 칩
+  - profile.twitter_account / twitter_url → 소셜 칩
+  - profile.pawoo_url → 소셜 칩
+  - workspace.* → 작업 환경 카드 칩
 -->
 
 </body>

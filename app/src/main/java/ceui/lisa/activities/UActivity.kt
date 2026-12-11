@@ -164,6 +164,7 @@ class UActivity : BaseActivity<ActivityNewUserBinding>(), Display<UserDetailResp
             finish()
             return
         }
+        ceui.pixiv.danbooru.DanbooruAiDetector.onArtistDetailOpened(userId)
         baseBind.progress.visibility = View.VISIBLE
         lifecycleScope.launch {
             try {

@@ -273,6 +273,78 @@
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/danbooru_ai_detect_rela"
+                style="@style/M3SetRow"
+                android:background="@drawable/wit_row_mid">
+
+                <LinearLayout style="@style/M3SetTexts">
+
+                    <TextView
+                        style="@style/M3SetTitle"
+                        android:text="@string/danbooru_ai_detect" />
+
+                    <TextView
+                        style="@style/M3SetDesc"
+                        android:text="@string/danbooru_ai_detect_desc" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/danbooru_ai_detect"
+                    style="@style/M3SetSwitch" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/danbooru_api_key_rela"
+                style="@style/M3SetRow"
+                android:background="@drawable/wit_row_mid"
+                android:visibility="gone">
+
+                <LinearLayout
+                    style="@style/M3SetTexts"
+                    android:layout_marginEnd="130dp">
+
+                    <TextView
+                        style="@style/M3SetTitle"
+                        android:text="@string/danbooru_api_key_title" />
+
+                    <TextView
+                        style="@style/M3SetDesc"
+                        android:text="@string/danbooru_api_key_desc" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/danbooru_api_key"
+                    style="@style/M3SetValue" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/danbooru_cache_manage_rela"
+                style="@style/M3SetRow"
+                android:background="@drawable/wit_row_mid"
+                android:visibility="gone">
+
+                <LinearLayout
+                    style="@style/M3SetTexts"
+                    android:layout_marginEnd="130dp">
+
+                    <TextView
+                        style="@style/M3SetTitle"
+                        android:text="@string/danbooru_cache_manage_title" />
+
+                    <TextView
+                        style="@style/M3SetDesc"
+                        android:text="@string/danbooru_cache_manage_desc" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/danbooru_cache_manage"
+                    style="@style/M3SetValue" />
+
+            </RelativeLayout>
+
             <!-- 统一入口：点开 witstudio 弹窗，分别控制排行榜 / 动态页 / 搜索页三处过滤已收藏。
                  原「排行榜过滤已收藏」「动态过滤已收藏」两个独立开关行已并入此处，
                  底层 Settings 字段（filterRankBookmarked / deleteStarIllust）保留不动。 -->

@@ -4,8 +4,13 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.text.InputType;
 import android.view.View;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import java.util.List;
 
 import androidx.annotation.NonNull;
 import ceui.pixiv.witstudio.dialog.WitDialog;
@@ -34,6 +39,10 @@ import ceui.pixiv.session.SessionManager;
 import ceui.pixiv.ui.home.HomeR18Prefs;
 import ceui.pixiv.ui.settings.ChromeTabsPrefs;
 
+import ceui.pixiv.danbooru.DanbooruAiDetector;
+import ceui.pixiv.danbooru.DanbooruAiPrefs;
+import ceui.pixiv.danbooru.DanbooruArtistRecord;
+import ceui.pixiv.danbooru.MmkvDanbooruArtistStore;
 import ceui.pixiv.ui.navigation.TemplateRoute;
 
 /** 设置 · 浏览与搜索 */
@@ -178,6 +187,17 @@ public class FragmentSettingsBrowsing extends SettingsPageFragment<FragmentSetti
         baseBind.aiBlockStrengthRela.setOnClickListener(v -> showAiBlockStrengthPicker());
         baseBind.aiBlockExemptRela.setOnClickListener(v -> showAiBlockExemptAuthorEditor());
         baseBind.aiTagRulesRela.setOnClickListener(v -> showAiTagRuleEditor());
+
+        baseBind.danbooruAiDetect.setChecked(DanbooruAiPrefs.INSTANCE.isEnabled());
+        renderDanbooruAiSubOptions();
+        baseBind.danbooruAiDetect.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            DanbooruAiPrefs.INSTANCE.setEnabled(isChecked);
+            Common.showToast(getString(R.string.string_428), 2);
+            renderDanbooruAiSubOptions();
+        });
+        baseBind.danbooruAiDetectRela.setOnClickListener(v -> baseBind.danbooruAiDetect.performClick());
+        baseBind.danbooruApiKeyRela.setOnClickListener(v -> showDanbooruApiKeyDialog());
+        baseBind.danbooruCacheManageRela.setOnClickListener(v -> showDanbooruCacheDialog());
         getChildFragmentManager().setFragmentResultListener(
                 AiBlockExemptAuthorsSheet.REQUEST_KEY,
                 this,
@@ -432,6 +452,187 @@ public class FragmentSettingsBrowsing extends SettingsPageFragment<FragmentSetti
 
     private void showAiTagRuleEditor() {
         new AiTagRulesSheet().show(getChildFragmentManager(), "ai_tag_rules");
+    }
+
+    private void renderDanbooruAiSubOptions() {
+        boolean enabled = DanbooruAiPrefs.INSTANCE.isEnabled();
+        baseBind.danbooruApiKeyRela.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        baseBind.danbooruCacheManageRela.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        if (!enabled) return;
+        baseBind.danbooruApiKey.setText(DanbooruAiPrefs.INSTANCE.hasCredentials()
+                ? getString(R.string.danbooru_api_key_configured, DanbooruAiPrefs.INSTANCE.getLogin())
+                : getString(R.string.danbooru_api_key_not_set));
+        List<DanbooruArtistRecord> records = MmkvDanbooruArtistStore.INSTANCE.getAll();
+        int aiCount = 0;
+        for (DanbooruArtistRecord r : records) {
+            if (r.isAi()) aiCount++;
+        }
+        baseBind.danbooruCacheManage.setText(
+                getString(R.string.danbooru_cache_summary, records.size(), aiCount));
+    }
+
+    private void showDanbooruCacheDialog() {
+        List<DanbooruArtistRecord> records = MmkvDanbooruArtistStore.INSTANCE.getAll();
+        androidx.appcompat.app.AlertDialog.Builder builder =
+                new androidx.appcompat.app.AlertDialog.Builder(mContext)
+                        .setTitle(R.string.danbooru_cache_manage_title)
+                        .setPositiveButton(R.string.danbooru_cache_add_edit, (d, w) -> showDanbooruCacheEditDialog(null))
+                        .setNegativeButton(android.R.string.cancel, null);
+        if (records.isEmpty()) {
+            builder.setMessage(R.string.danbooru_cache_empty);
+        } else {
+            CharSequence[] labels = new CharSequence[records.size()];
+            for (int i = 0; i < records.size(); i++) {
+                DanbooruArtistRecord r = records.get(i);
+                String danbooruPart = r.getDanbooruArtistId() != null
+                        ? "Danbooru #" + r.getDanbooruArtistId()
+                        : "-";
+                String statePart = r.isAi() ? "AI" : "Normal";
+                labels[i] = "Pixiv " + r.getPixivUserId() + " (" + danbooruPart + ") · " + statePart;
+            }
+            builder.setItems(labels, (d, which) -> showDanbooruCacheItemActionDialog(records.get(which)));
+            builder.setNeutralButton(R.string.danbooru_cache_clear_all, (d, w) -> {
+                MmkvDanbooruArtistStore.INSTANCE.clear();
+                DanbooruAiDetector.INSTANCE.notifyCacheChanged();
+                renderDanbooruAiSubOptions();
+                Common.showToast(getString(R.string.string_428), 2);
+            });
+        }
+        builder.show();
+    }
+
+    private void showDanbooruCacheItemActionDialog(DanbooruArtistRecord record) {
+        String toggleLabel = getString(record.isAi()
+                ? R.string.danbooru_cache_toggle_to_non_ai
+                : R.string.danbooru_cache_toggle_to_ai);
+        CharSequence[] actions = new CharSequence[]{
+                toggleLabel,
+                getString(R.string.danbooru_cache_add_edit),
+                getString(R.string.string_141),
+        };
+        new androidx.appcompat.app.AlertDialog.Builder(mContext)
+                .setTitle("Pixiv " + record.getPixivUserId())
+                .setItems(actions, (d, which) -> {
+                    if (which == 0) {
+                        DanbooruArtistRecord updated = new DanbooruArtistRecord(
+                                record.getPixivUserId(),
+                                record.getDanbooruArtistId(),
+                                !record.isAi(),
+                                System.currentTimeMillis());
+                        MmkvDanbooruArtistStore.INSTANCE.put(updated);
+                        DanbooruAiDetector.INSTANCE.notifyCacheChanged();
+                        renderDanbooruAiSubOptions();
+                        showDanbooruCacheDialog();
+                    } else if (which == 1) {
+                        showDanbooruCacheEditDialog(record);
+                    } else if (which == 2) {
+                        MmkvDanbooruArtistStore.INSTANCE.remove(record.getPixivUserId());
+                        DanbooruAiDetector.INSTANCE.notifyCacheChanged();
+                        renderDanbooruAiSubOptions();
+                        showDanbooruCacheDialog();
+                    }
+                })
+                .show();
+    }
+
+    private void showDanbooruCacheEditDialog(DanbooruArtistRecord existing) {
+        int padH = (int) (20 * getResources().getDisplayMetrics().density);
+        int padV = (int) (8 * getResources().getDisplayMetrics().density);
+        LinearLayout container = new LinearLayout(mContext);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(padH, padV, padH, 0);
+
+        EditText pixivIdInput = new EditText(mContext);
+        pixivIdInput.setHint(R.string.danbooru_cache_pixiv_id_hint);
+        pixivIdInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (existing != null) {
+            pixivIdInput.setText(String.valueOf(existing.getPixivUserId()));
+            pixivIdInput.setEnabled(false);
+        }
+
+        EditText danbooruIdInput = new EditText(mContext);
+        danbooruIdInput.setHint(R.string.danbooru_cache_danbooru_id_hint);
+        danbooruIdInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (existing != null && existing.getDanbooruArtistId() != null) {
+            danbooruIdInput.setText(String.valueOf(existing.getDanbooruArtistId()));
+        }
+
+        CheckBox isAiCheck = new CheckBox(mContext);
+        isAiCheck.setText(R.string.danbooru_cache_is_ai_label);
+        isAiCheck.setChecked(existing != null && existing.isAi());
+
+        container.addView(pixivIdInput);
+        container.addView(danbooruIdInput);
+        container.addView(isAiCheck);
+
+        new androidx.appcompat.app.AlertDialog.Builder(mContext)
+                .setTitle(R.string.danbooru_cache_add_edit)
+                .setView(container)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.save, (d, w) -> {
+                    String rawPixiv = pixivIdInput.getText().toString().trim();
+                    long pixivUid;
+                    try {
+                        pixivUid = Long.parseLong(rawPixiv);
+                    } catch (NumberFormatException e) {
+                        Common.showToast(getString(R.string.ai_block_exempt_invalid), 2);
+                        return;
+                    }
+                    if (pixivUid <= 0L) {
+                        Common.showToast(getString(R.string.ai_block_exempt_invalid), 2);
+                        return;
+                    }
+                    String rawDanbooru = danbooruIdInput.getText().toString().trim();
+                    Long danbooruId = null;
+                    if (!rawDanbooru.isEmpty()) {
+                        try {
+                            danbooruId = Long.parseLong(rawDanbooru);
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
+                    DanbooruArtistRecord updated = new DanbooruArtistRecord(
+                            pixivUid, danbooruId, isAiCheck.isChecked(), System.currentTimeMillis());
+                    MmkvDanbooruArtistStore.INSTANCE.put(updated);
+                    DanbooruAiDetector.INSTANCE.notifyCacheChanged();
+                    renderDanbooruAiSubOptions();
+                    Common.showToast(getString(R.string.string_428), 2);
+                })
+                .show();
+    }
+
+    private void showDanbooruApiKeyDialog() {
+        int padH = (int) (20 * getResources().getDisplayMetrics().density);
+        int padV = (int) (8 * getResources().getDisplayMetrics().density);
+        LinearLayout container = new LinearLayout(mContext);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(padH, padV, padH, 0);
+
+        EditText loginInput = new EditText(mContext);
+        loginInput.setHint(R.string.danbooru_login_hint);
+        loginInput.setSingleLine(true);
+        loginInput.setText(DanbooruAiPrefs.INSTANCE.getLogin());
+
+        EditText keyInput = new EditText(mContext);
+        keyInput.setHint(R.string.danbooru_api_key_hint);
+        keyInput.setSingleLine(true);
+        keyInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        keyInput.setText(DanbooruAiPrefs.INSTANCE.getApiKey());
+
+        container.addView(loginInput);
+        container.addView(keyInput);
+
+        new androidx.appcompat.app.AlertDialog.Builder(mContext)
+                .setTitle(R.string.danbooru_api_key_title)
+                .setMessage(R.string.danbooru_api_key_desc)
+                .setView(container)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.save, (dialog, which) -> {
+                    DanbooruAiPrefs.INSTANCE.setLogin(loginInput.getText().toString());
+                    DanbooruAiPrefs.INSTANCE.setApiKey(keyInput.getText().toString());
+                    Common.showToast(getString(R.string.string_428), 2);
+                    renderDanbooruAiSubOptions();
+                })
+                .show();
     }
 
     /**

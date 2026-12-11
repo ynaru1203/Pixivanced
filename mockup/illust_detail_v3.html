@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pixiv-Shaft — Illust Detail V3</title>
+<title>Pixivanced — 일러스트 상세 V3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
 /*
- * PIXIV-SHAFT 2026 — ILLUST DETAIL V3
+ * PIXIVANCED 2026 — 일러스트 상세 V3
  *
- * V3 upgrades over V2:
- *  - Floating glass action capsule (merged buttons)
- *  - Hero with cinematic title overlay + page dots
- *  - Artist card with blurred banner + avatar overlap
- *  - Animated shimmer on stats row
- *  - Tags with inline translation
- *  - Scroll progress indicator
- *  - Staggered related grid
- *  - Spring-based micro-animations
+ * V3의 V2 대비 업그레이드:
+ *  - 플로팅 글래스 액션 캡슐 (버튼 통합)
+ *  - 시네마틱 타이틀 오버레이 + 페이지 도트가 있는 히어로
+ *  - 블러 배너 + 아바타 오버랩이 있는 작가 카드
+ *  - 통계 행의 애니메이션 시머 효과
+ *  - 인라인 번역이 포함된 태그
+ *  - 스크롤 진행률 표시기
+ *  - 스태거드 관련 작품 그리드
+ *  - 스프링 기반 마이크로 애니메이션
  */
 
 :root {
@@ -1230,14 +1230,14 @@ body {
 </head>
 <body>
 
-<!-- Scroll progress bar -->
+<!-- 스크롤 진행률 바 -->
 <div class="scroll-progress">
   <div class="scroll-progress-bar" id="progressBar"></div>
 </div>
 
 <div class="shell" id="shell">
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== 히어로 ===== -->
   <div class="hero">
     <div class="nav-bar">
       <button class="nav-btn">&#x2190;</button>
@@ -1251,17 +1251,17 @@ body {
       <div class="hero-placeholder">
         <div>
           <div class="hero-placeholder-text">ARTWORK</div>
-          <div class="hero-placeholder-sub">tap to view full</div>
+          <div class="hero-placeholder-sub">탭하여 전체 보기</div>
         </div>
       </div>
     </div>
 
-    <!-- Badges -->
-    <!-- <div class="hero-badge ai-tag">AI GENERATED</div> -->
+    <!-- 배지 -->
+    <!-- <div class="hero-badge ai-tag">AI 생성</div> -->
     <!-- <div class="hero-badge pages">&#x25A3; 3</div> -->
     <div class="hero-badge dimensions">1378 &times; 2039</div>
 
-    <!-- Page dots (multi-page only) -->
+    <!-- 페이지 도트 (다중 페이지 전용) -->
     <!--
     <div class="hero-page-dots">
       <div class="hero-dot active"></div>
@@ -1272,77 +1272,77 @@ body {
 
     <div class="hero-gradient"></div>
 
-    <!-- Title in hero gradient zone -->
+    <!-- 히어로 그라데이션 영역 내 제목 -->
     <div class="hero-title-overlay">
       <h1 class="hero-title">アナイクス</h1>
       <div class="hero-meta-row">
-        <span class="hero-meta-pill">Illustration</span>
+        <span class="hero-meta-pill">일러스트</span>
         <span class="hero-meta-sep"></span>
         <span class="hero-meta-pill">2026-04-15 18:00</span>
         <span class="hero-meta-sep"></span>
-        <span class="hero-meta-pill">1 page</span>
-        <!-- <span class="hero-badge-original">ORIGINAL</span> -->
+        <span class="hero-meta-pill">1페이지</span>
+        <!-- <span class="hero-badge-original">오리지널</span> -->
       </div>
     </div>
   </div>
 
 
-  <!-- ===== CONTENT ===== -->
+  <!-- ===== 콘텐츠 ===== -->
   <div class="content">
 
-    <!-- Series (show when seriesNavData !== null; remove this block if no series) -->
+    <!-- 시리즈 (seriesNavData !== null일 때 표시; 시리즈가 없으면 이 블록 제거) -->
     <div class="series-inline">
       <div class="series-inline-bg"></div>
       <div class="si-icon">&#x1F4DA;</div>
       <div class="si-body">
-        <div class="si-label">Illustration Series</div>
+        <div class="si-label">일러스트 시리즈</div>
         <div class="si-name">崩壊スターレイル まとめ #12</div>
       </div>
       <span class="si-arrow">&#x203A;</span>
     </div>
 
-    <!-- Description (show when illustComment is non-empty) -->
+    <!-- 작품 설명 (illustComment가 비어 있지 않을 때 표시) -->
     <!--
     <div class="desc-block">
-      Artwork description with <a href="#">links</a> supported...
+      <a href="#">링크</a>를 지원하는 작품 설명...
     </div>
     -->
 
-    <!-- Stats -->
+    <!-- 통계 -->
     <div class="stats-row">
       <div class="stat">
         <span class="stat-num views">1,627</span>
-        <span class="stat-lbl">Views</span>
+        <span class="stat-lbl">조회수</span>
       </div>
       <div class="stat">
         <span class="stat-num likes">220</span>
-        <span class="stat-lbl">Likes</span>
+        <span class="stat-lbl">좋아요</span>
       </div>
       <div class="stat">
         <span class="stat-num bookmarks">298</span>
-        <span class="stat-lbl">Bookmarks</span>
+        <span class="stat-lbl">북마크</span>
       </div>
       <div class="stat">
         <span class="stat-num comments">2</span>
-        <span class="stat-lbl">Comments</span>
+        <span class="stat-lbl">댓글</span>
       </div>
     </div>
 
-    <!-- Tags -->
+    <!-- 태그 -->
     <div class="tags-block">
-      <div class="block-label">Tags</div>
+      <div class="block-label">태그</div>
       <div class="tags-wrap">
         <a class="tag locked">アナイクス</a>
-        <a class="tag locked">崩壊スターレイル <span class="tag-tl">崩坏：星穹铁道</span></a>
+        <a class="tag locked">崩壊スターレイル <span class="tag-tl">붕괴: 스타레일</span></a>
         <a class="tag locked">HonkaiStarRail</a>
         <a class="tag locked">崩壊:スターレイル</a>
-        <a class="tag locked">アナイクス(スターレイル) <span class="tag-tl">Anaxa</span></a>
+        <a class="tag locked">アナイクス(スターレイル) <span class="tag-tl">아낙사</span></a>
         <a class="tag locked">Anaxa</a>
         <a class="tag open">崩壊:スターレイル100users入り</a>
       </div>
     </div>
 
-    <!-- Artist Card -->
+    <!-- 작가 카드 -->
     <div class="artist-card">
       <div class="artist-card-bg"></div>
       <div class="artist-accent"></div>
@@ -1363,13 +1363,13 @@ body {
             if(this.classList.contains('primary')){
               this.classList.remove('primary');
               this.classList.add('secondary');
-              this.textContent='Following';
+              this.textContent='팔로잉';
             } else {
               this.classList.remove('secondary');
               this.classList.add('primary');
-              this.textContent='Follow';
+              this.textContent='팔로우';
             }
-          ">Follow</button>
+          ">팔로우</button>
         </div>
         <div class="artist-bio">
           FANBOX: hitohachan.fanbox.cc &mdash; 【企業様】snhth1214@gmail.com / 【個人様】lit.link/hitohachan
@@ -1377,24 +1377,24 @@ body {
         <div class="artist-socials">
           <a class="social-chip" href="#"><span class="ico">&#x1D54F;</span> Twitter</a>
           <a class="social-chip" href="#"><span class="ico">&#x2601;</span> Bluesky</a>
-          <a class="social-chip" href="#"><span class="ico">&#x1F517;</span> Website</a>
-          <a class="social-chip" href="#"><span class="ico">&#x2709;</span> Message</a>
+          <a class="social-chip" href="#"><span class="ico">&#x1F517;</span> 웹사이트</a>
+          <a class="social-chip" href="#"><span class="ico">&#x2709;</span> 메시지</a>
         </div>
         <div class="artist-stat-row">
-          <span><strong>16</strong> Following</span>
+          <span><strong>16</strong> 팔로잉</span>
         </div>
       </div>
     </div>
 
-    <!-- Translate (when caption exists) -->
+    <!-- 번역 (캡션이 있을 때) -->
     <!--
     <div class="translate-strip">
       <span class="ico">&#x1F310;</span>
-      <span class="txt">Translate to Chinese</span>
+      <span class="txt">한국어로 번역</span>
     </div>
     -->
 
-    <!-- Detail Info -->
+    <!-- 상세 정보 -->
     <div class="detail-panel">
       <div class="detail-panel-bg"></div>
       <div class="detail-accent"></div>
@@ -1405,40 +1405,40 @@ body {
           if(g.style.display==='none'){g.style.display='grid';a.style.transform='rotate(180deg)'}
           else{g.style.display='none';a.style.transform=''}
         ">
-          <span class="d-label">Artwork Details</span>
+          <span class="d-label">작품 정보</span>
           <span class="d-arrow" style="transform:rotate(180deg)">&#x25BE;</span>
         </div>
         <div class="detail-grid">
           <div class="detail-chip">
-            <span class="dc-label">Artwork ID</span>
+            <span class="dc-label">작품 ID</span>
             <span class="dc-value mono">143583951</span>
           </div>
           <div class="detail-chip">
-            <span class="dc-label">User ID</span>
+            <span class="dc-label">유저 ID</span>
             <span class="dc-value mono">62059105</span>
           </div>
           <div class="detail-chip">
-            <span class="dc-label">Type</span>
-            <span class="dc-value">Illustration</span>
+            <span class="dc-label">유형</span>
+            <span class="dc-value">일러스트</span>
           </div>
           <div class="detail-chip">
-            <span class="dc-label">Resolution</span>
+            <span class="dc-label">해상도</span>
             <span class="dc-value mono">1378 &times; 2039</span>
           </div>
           <div class="detail-chip">
-            <span class="dc-label">Pages</span>
+            <span class="dc-label">페이지 수</span>
             <span class="dc-value">1</span>
           </div>
           <div class="detail-chip badge-human">
-            <span class="dc-label">AI Generated</span>
-            <span class="dc-value">No (Human)</span>
+            <span class="dc-label">AI 생성 여부</span>
+            <span class="dc-value">아니오 (직접 제작)</span>
           </div>
           <div class="detail-chip badge-safe">
-            <span class="dc-label">Restriction</span>
-            <span class="dc-value">All Ages</span>
+            <span class="dc-label">열람 제한</span>
+            <span class="dc-value">전연령</span>
           </div>
           <div class="detail-chip">
-            <span class="dc-label">Published</span>
+            <span class="dc-label">게시일</span>
             <span class="dc-value">2026-04-15 18:00</span>
           </div>
           <div class="detail-chip full">
@@ -1449,11 +1449,11 @@ body {
       </div>
     </div>
 
-    <!-- ===== CONDITIONAL SECTIONS ===== -->
+    <!-- ===== 조건부 섹션 ===== -->
 
-    <!-- (Series moved to top of content as .series-inline) -->
+    <!-- (시리즈는 .series-inline으로 콘텐츠 상단으로 이동됨) -->
 
-    <!-- Promos -->
+    <!-- 프로모션 -->
     <!--
     <div class="promo-row">
       <a class="promo-chip" href="#">
@@ -1471,47 +1471,47 @@ body {
     <!--
     <a class="promo-chip" href="#" style="width:100%">
       <div class="p-ico yt">&#x25B6;</div>
-      <span class="p-txt">Watch on YouTube</span>
+      <span class="p-txt">YouTube에서 보기</span>
     </a>
     -->
 
-    <!-- Request -->
+    <!-- 리퀘스트 -->
     <!--
-    <div class="request-strip">&#x270F; Created via Request</div>
+    <div class="request-strip">&#x270F; 리퀘스트를 통해 제작됨</div>
     -->
 
-    <!-- Contest -->
+    <!-- 콘테스트 -->
     <!--
     <div class="contest-strip">
       <div class="c-ico">&#x1F3C6;</div>
       <div class="c-info">
-        <div class="c-title">Spring Illustration Contest 2026</div>
-        <div class="c-sub">Participating in this event</div>
+        <div class="c-title">2026 봄 일러스트 콘테스트</div>
+        <div class="c-sub">이 이벤트에 참가 중</div>
       </div>
     </div>
     -->
 
-    <!-- Poll -->
+    <!-- 투표 -->
     <!--
     <div class="poll-box">
-      <div class="poll-q">Which version do you prefer?</div>
+      <div class="poll-q">어느 버전이 더 마음에 드시나요?</div>
       <div class="poll-opt">
         <div class="poll-fill" style="width:65%"></div>
-        <span class="poll-opt-text">Version A</span>
+        <span class="poll-opt-text">버전 A</span>
         <span class="poll-opt-pct">65%</span>
       </div>
       <div class="poll-opt">
         <div class="poll-fill" style="width:35%"></div>
-        <span class="poll-opt-text">Version B</span>
+        <span class="poll-opt-text">버전 B</span>
         <span class="poll-opt-pct">35%</span>
       </div>
     </div>
     -->
 
-    <!-- Image Response -->
+    <!-- 이미지 응답 -->
     <!--
     <div class="response-box">
-      <div class="response-label">Inspired By</div>
+      <div class="response-label">영감을 받은 작품</div>
       <div class="response-row">
         <div class="response-thumb c1"></div>
         <div class="response-thumb c2"></div>
@@ -1519,17 +1519,17 @@ body {
     </div>
     -->
 
-    <!-- Unlisted -->
+    <!-- 일부 공개 -->
     <!--
-    <div class="unlisted-strip">&#x1F517; Unlisted — only accessible via link</div>
+    <div class="unlisted-strip">&#x1F517; 일부 공개 — 링크를 통해서만 접근 가능</div>
     -->
 
-    <!-- ===== END CONDITIONAL ===== -->
+    <!-- ===== 조건부 섹션 끝 ===== -->
 
-    <!-- Comments -->
+    <!-- 댓글 -->
     <div class="comments-block">
       <div class="comments-top">
-        <span class="block-label" style="margin-bottom:0">Comments</span>
+        <span class="block-label" style="margin-bottom:0">댓글</span>
         <span class="comments-cnt">2</span>
       </div>
 
@@ -1540,45 +1540,45 @@ body {
             <span class="comment-name">Valeria</span>
             <span class="comment-time">22:21</span>
           </div>
-          <div class="comment-txt">Cool Anaxa art but "weaver of gold" is wrong</div>
+          <div class="comment-txt">아낙사 일러스트 너무 멋진데 "황금의 직조자" 부분이 조금 어색해요</div>
           <div class="comment-footer">
             <button class="comment-action"><span class="act-ico">&#x2665;</span> 3</button>
-            <button class="comment-action">Reply</button>
-            <button class="comment-action">Report</button>
+            <button class="comment-action">답글</button>
+            <button class="comment-action">신고</button>
           </div>
-          <!-- Nested reply preview -->
+          <!-- 중첩 답글 미리보기 -->
           <div class="comment-reply-preview">
             <span class="reply-author">ひとはﾁｬﾝ</span>
-            <div class="reply-text">I see it now, will fix in future works...</div>
-            <div class="reply-more">View 1 reply</div>
+            <div class="reply-text">말씀 감사합니다! 다음 작품부터는 수정해 보겠습니다...</div>
+            <div class="reply-more">답글 1개 보기</div>
           </div>
         </div>
       </div>
 
       <div class="comment">
-        <img class="comment-ava" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' rx='18' fill='%23ff2d78'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='white' font-size='12' font-family='sans-serif' font-weight='600'%3E%E4%B9%8C%3C/text%3E%3C/svg%3E" alt="">
+        <img class="comment-ava" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' rx='18' fill='%23ff2d78'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='white' font-size='12' font-family='sans-serif' font-weight='600'%3E%EC%9A%B0%3C/text%3E%3C/svg%3E" alt="">
         <div class="comment-main">
           <div class="comment-head">
-            <span class="comment-name">乌尔mashom loser</span>
+            <span class="comment-name">우르mashom loser</span>
             <span class="comment-time">18:03</span>
           </div>
           <div class="comment-txt">&#x2764;&#x2764;&#x2764;&#x2764;</div>
           <div class="comment-footer">
             <button class="comment-action"><span class="act-ico">&#x2665;</span> 1</button>
-            <button class="comment-action">Reply</button>
-            <button class="comment-action">Report</button>
+            <button class="comment-action">답글</button>
+            <button class="comment-action">신고</button>
           </div>
         </div>
       </div>
 
-      <button class="comments-more">View all comments &#x203A;</button>
+      <button class="comments-more">댓글 모두 보기 &#x203A;</button>
     </div>
 
-    <!-- Author Works -->
+    <!-- 작가의 작품 -->
     <div class="works-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">ひとはﾁｬﾝ's Works</span>
-        <button class="see-all">See All &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">ひとはﾁｬﾝ의 작품</span>
+        <button class="see-all">모두 보기 &#x203A;</button>
       </div>
       <div class="works-scroll">
         <div class="work-card">
@@ -1621,11 +1621,11 @@ body {
       </div>
     </div>
 
-    <!-- Related Works -->
+    <!-- 관련 작품 -->
     <div class="related-block">
       <div class="works-top">
-        <span class="block-label" style="margin-bottom:0">Related</span>
-        <button class="see-all">More &#x203A;</button>
+        <span class="block-label" style="margin-bottom:0">관련 작품</span>
+        <button class="see-all">더보기 &#x203A;</button>
       </div>
       <div class="related-grid">
         <div class="rel-card">
@@ -1637,7 +1637,7 @@ body {
             <div class="rel-title">アナイクスの微笑み</div>
             <div class="rel-author">
               <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' rx='7' fill='%239f7aea'/%3E%3C/svg%3E">
-              Artist A
+              작가 A
             </div>
           </div>
         </div>
@@ -1650,7 +1650,7 @@ body {
             <div class="rel-title">崩壊スターレイル</div>
             <div class="rel-author">
               <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' rx='7' fill='%233d8bfd'/%3E%3C/svg%3E">
-              Artist B
+              작가 B
             </div>
           </div>
         </div>
@@ -1663,7 +1663,7 @@ body {
             <div class="rel-title">Honkai: Star Rail</div>
             <div class="rel-author">
               <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' rx='7' fill='%23ff2d78'/%3E%3C/svg%3E">
-              Artist C
+              작가 C
             </div>
           </div>
         </div>
@@ -1676,11 +1676,11 @@ body {
             <div class="rel-title">Anaxa Portrait</div>
             <div class="rel-author">
               <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' rx='7' fill='%232dd4a8'/%3E%3C/svg%3E">
-              Artist D
+              작가 D
             </div>
           </div>
         </div>
-        <button class="load-more">Load More</button>
+        <button class="load-more">더 불러오기</button>
       </div>
     </div>
 
@@ -1690,7 +1690,7 @@ body {
 </div><!-- /shell -->
 
 <script>
-// Scroll progress bar
+// 스크롤 진행률 바
 (function(){
   const shell = document.getElementById('shell');
   const bar = document.getElementById('progressBar');
@@ -1712,52 +1712,52 @@ body {
 
 <!--
   ========================================
-  V3 ELEMENT CHECKLIST — ALL PIXIV FIELDS
+  V3 요소 체크리스트 — 모든 PIXIV 필드
   ========================================
 
-  ALWAYS PRESENT:
-  [x] Hero image (zoom) — .hero
-  [x] Multi-page badge — .hero-badge.pages
-  [x] Multi-page dots — .hero-page-dots
-  [x] AI generated badge — .hero-badge.ai-tag
-  [x] Image dimensions — .hero-badge.dimensions
-  [x] Like + count — .cap-btn #likeBtn
-  [x] Bookmark + count — .cap-btn #bmBtn
-  [x] Share — .cap-btn share
-  [x] Download/Save — .cap-btn download
-  [x] Title — .hero-title
-  [x] Description — .desc-block
-  [x] Type / Date / PageCount meta — .hero-meta-row
-  [x] Original badge — .hero-badge-original
-  [x] Stats: views, likes, bookmarks, comments — .stats-row
-  [x] Tags (author-locked vs user, with translation) — .tags-block
-  [x] Artist card: banner, avatar, name, handle, premium, bio — .artist-card
-  [x] Follow button — .follow-btn
-  [x] Social links (Twitter, Bluesky, website) — .artist-socials
-  [x] Message button — .artist-socials
-  [x] Following count — .artist-stat-row
-  [x] Detail info (ID, type, resolution, pages, AI, restrict, dates, URLs, UID) — .detail-panel
-  [x] Translate button — .translate-strip
-  [x] Comments (avatar, name, text, stamp, time, like, reply, report) — .comments-block
-  [x] Comment reply preview — .comment-reply-preview
-  [ ] Comment input + sticker — removed (not fixed bottom bar)
-  [ ] Bottom bar quick-actions — removed
-  [x] Author's works scroll — .works-block
-  [x] Related works staggered grid + load more — .related-block
-  [x] Report/menu — .nav-bar
-  [x] Scroll progress — .scroll-progress
+  항상 표시:
+  [x] 히어로 이미지 (확대) — .hero
+  [x] 다중 페이지 배지 — .hero-badge.pages
+  [x] 다중 페이지 도트 — .hero-page-dots
+  [x] AI 생성 배지 — .hero-badge.ai-tag
+  [x] 이미지 해상도 — .hero-badge.dimensions
+  [x] 좋아요 + 수 — .cap-btn #likeBtn
+  [x] 북마크 + 수 — .cap-btn #bmBtn
+  [x] 공유 — .cap-btn share
+  [x] 다운로드/저장 — .cap-btn download
+  [x] 제목 — .hero-title
+  [x] 설명 — .desc-block
+  [x] 유형 / 날짜 / 페이지 수 메타 — .hero-meta-row
+  [x] 오리지널 배지 — .hero-badge-original
+  [x] 통계: 조회수, 좋아요, 북마크, 댓글 — .stats-row
+  [x] 태그 (작가 고정 vs 유저 추가, 번역 포함) — .tags-block
+  [x] 작가 카드: 배너, 아바타, 이름, 핸들, 프리미엄, 소개 — .artist-card
+  [x] 팔로우 버튼 — .follow-btn
+  [x] 소셜 링크 (Twitter, Bluesky, 웹사이트) — .artist-socials
+  [x] 메시지 버튼 — .artist-socials
+  [x] 팔로잉 수 — .artist-stat-row
+  [x] 상세 정보 (ID, 유형, 해상도, 페이지, AI, 제한, 날짜, URL, UID) — .detail-panel
+  [x] 번역 버튼 — .translate-strip
+  [x] 댓글 (아바타, 이름, 본문, 스탬프, 시간, 좋아요, 답글, 신고) — .comments-block
+  [x] 댓글 답글 미리보기 — .comment-reply-preview
+  [ ] 댓글 입력 + 스티커 — 제거됨 (고정 하단 바 아님)
+  [ ] 하단 바 빠른 액션 — 제거됨
+  [x] 작가의 작품 가로 스크롤 — .works-block
+  [x] 관련 작품 스태거드 그리드 + 더 불러오기 — .related-block
+  [x] 신고/메뉴 — .nav-bar
+  [x] 스크롤 진행률 — .scroll-progress
 
-  CONDITIONAL:
-  [x] Series nav — .series-strip
-  [x] Fanbox promo — .promo-row .fanbox
-  [x] Booth promo — .promo-row .booth
-  [x] YouTube embed — .promo-chip .yt
-  [x] Request/commission — .request-strip
-  [x] Contest banner — .contest-strip
-  [x] Poll/vote — .poll-box
-  [x] Image response — .response-box
-  [x] Unlisted indicator — .unlisted-strip
-  [x] Title/caption translation — translate-strip
+  조건부 표시:
+  [x] 시리즈 탐색 — .series-strip
+  [x] Fanbox 프로모션 — .promo-row .fanbox
+  [x] Booth 프로모션 — .promo-row .booth
+  [x] YouTube 임베드 — .promo-chip .yt
+  [x] 리퀘스트/커미션 — .request-strip
+  [x] 콘테스트 배너 — .contest-strip
+  [x] 투표 — .poll-box
+  [x] 이미지 응답 — .response-box
+  [x] 일부 공개 표시 — .unlisted-strip
+  [x] 제목/캡션 번역 — translate-strip
 -->
 
 </body>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Shaft</string>
+    <string name="app_name">Pixivanced</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -373,8 +373,8 @@
     <string name="string_95">主题</string>
     <string name="string_96">10000</string>
     <string name="string_97">简体中文</string>
-    <string name="string_98" translatable="false">/storage/emulated/0/Shaft/SingleImages</string>
-    <string name="string_99" translatable="false">/storage/emulated/0/Shaft/SingleImages</string>
+    <string name="string_98" translatable="false">/storage/emulated/0/Pixivanced/SingleImages</string>
+    <string name="string_99" translatable="false">/storage/emulated/0/Pixivanced/SingleImages</string>
     <string name="string_100">缓存</string>
     <string name="string_101">清除缩略图缓存</string>
     <string name="clear_original_cache">清除原图缓存</string>
@@ -569,7 +569,7 @@
     <string name="feed_count_range">%1$d–%2$d,共 %3$d</string>
     <string name="pivision_read_article">阅读特辑 ›</string>
     <string name="string_275">好P友的小说作品</string>
-    <string name="string_276" translatable="false">/storage/emulated/0/Shaft/SingleNovels</string>
+    <string name="string_276" translatable="false">/storage/emulated/0/Pixivanced/SingleNovels</string>
     <string name="string_277">导出TXT（文件夹中可查看）</string>
     <string name="string_278">导出TXT并分享</string>
     <string name="string_279">导出成功</string>
@@ -1717,7 +1717,7 @@
     <string name="download_path_title">下载路径 / 文件名</string>
     <string name="download_path_entry_desc">自定义不同类型作品的保存位置与文件名模板</string>
     <string name="download_path_presets_title">快捷预设</string>
-    <string name="download_path_preset_classic">Shaft 经典（兼容 4.5.8 之前）</string>
+    <string name="download_path_preset_classic">Pixivanced 经典（兼容 4.5.8 之前）</string>
     <string name="download_path_preset_modern">Shaft 现代（R18/AI 嵌套）</string>
     <string name="download_path_preset_flat">扁平（不按作者）</string>
     <string name="download_path_preset_by_date">按日期分组</string>
@@ -1863,7 +1863,7 @@
     <string name="download_path_teach_cond_series">属于系列时才加 "系列名/" 子目录</string>
 
     <string name="download_path_teach_section_examples">常见写法（点击套用到当前编辑的模板）</string>
-    <string name="download_path_teach_example_classic_label">Shaft 经典</string>
+    <string name="download_path_teach_example_classic_label">Pixivanced 经典</string>
     <string name="download_path_teach_example_by_author_label">按作者分组</string>
     <string name="download_path_teach_example_multi_page_group_label">多P建子文件夹，单P不建</string>
     <string name="download_path_teach_example_flat_label">扁平：所有作品平铺在一个目录</string>
@@ -3911,4 +3911,26 @@
     <string name="ai_results_stats_failed">统计失败</string>
     <string name="nana7mi_quota_dialog_title">人气排序额度已用完</string>
     <string name="nana7mi_quota_dialog_message">现在仅显示人气排序预览。要继续使用完整的人气排序，请在账号切换页面添加额度扩展账号。</string>
+    <string name="danbooru_ai_detect">Danbooru AI 检测</string>
+    <string name="danbooru_ai_detect_desc">若画师 Danbooru 维基包含 ai-generated 或 ai-assisted，则按 AI 作品同等标记与过滤</string>
+    <string name="danbooru_api_key_title">Danbooru API 密钥</string>
+    <string name="danbooru_api_key_desc">留空则以匿名方式请求；填写用户名和 API Key 可放宽速率限制</string>
+    <string name="danbooru_api_key_not_set">未设置（可选）</string>
+    <string name="danbooru_api_key_configured">已设置 (%1$s)</string>
+    <string name="danbooru_login_hint">Danbooru 用户名 (login)</string>
+    <string name="danbooru_api_key_hint">Danbooru API Key (api_key)</string>
+    <string name="danbooru_recheck_ai_detected">Danbooru 复查：该画师被判定为使用 AI</string>
+    <string name="danbooru_check_error">Danbooru AI 检测出错：%1$s</string>
+    <string name="danbooru_check_rate_limited">Danbooru 请求受限 (%1$d)，暂停重试</string>
+    <string name="danbooru_cache_manage_title">编辑已保存的画师缓存</string>
+    <string name="danbooru_cache_manage_desc">查看、修改或删除已缓存的 Danbooru AI 画师结果</string>
+    <string name="danbooru_cache_summary">%1$d 位（AI %2$d 位）</string>
+    <string name="danbooru_cache_empty">暂无已保存的画师缓存</string>
+    <string name="danbooru_cache_add_edit">添加 / 修改</string>
+    <string name="danbooru_cache_clear_all">清空全部</string>
+    <string name="danbooru_cache_toggle_to_ai">设为 AI 画师</string>
+    <string name="danbooru_cache_toggle_to_non_ai">设为非 AI 画师</string>
+    <string name="danbooru_cache_pixiv_id_hint">Pixiv 画师 ID（必填）</string>
+    <string name="danbooru_cache_danbooru_id_hint">Danbooru 画师 ID（可选）</string>
+    <string name="danbooru_cache_is_ai_label">使用 AI</string>
 </resources>

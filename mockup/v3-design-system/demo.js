@@ -7,7 +7,7 @@ const roleNames = ['bg', 'surface', 'surface-2', 'ink', 'muted', 'primary', 'pri
 
 function refreshTheme() {
   document.querySelectorAll('[data-toggle-theme]').forEach(button => {
-    const label = root.dataset.theme === 'dark' ? '切换浅色' : '切换深色';
+    const label = root.dataset.theme === 'dark' ? '라이트 모드' : '다크 모드';
     if (!button.classList.contains('v3-row')) button.textContent = label;
     button.setAttribute('aria-label', label);
   });
@@ -36,14 +36,14 @@ function showState(state) {
   const panel = document.querySelector('#state-preview');
   if (!panel) return;
   const states = {
-    empty: ['这里还没有任务', '空状态解释原因，给用户一个有意义的下一步。', '查看页面模板', ''],
-    loading: ['正在加载任务', '演示加载状态：此处没有发起请求，也不显示虚构的进度。', '', 'info'],
-    error: ['暂时无法加载', '保留用户上下文，说明可以重试；不要把网络失败显示为空列表。', '模拟重试', 'error'],
-    pending: ['推荐内容已提交', '演示审核状态：说明预计反馈时间，并提供查看记录的入口。', '查看示例记录', 'info'],
-    success: ['奖励已放进卡包', '演示成功状态：说明结果在哪里，以及是否还有下一步。', '查看示例结果', 'success']
+    empty: ['아직 미션이 없습니다', '빈 상태에서는 이유를 설명하고 사용자에게 의미 있는 다음 행동을 제시합니다.', '페이지 템플릿 보기', ''],
+    loading: ['미션을 불러오는 중', '로딩 상태 데모: 여기서는 실제 요청을 보내지 않으며 임의의 진행률을 표시하지 않습니다.', '', 'info'],
+    error: ['일시적으로 불러올 수 없습니다', '사용자 맥락을 유지하고 재시도 가능함을 안내하세요. 네트워크 오류를 빈 목록으로 표시하지 마세요.', '재시도 시뮬레이션', 'error'],
+    pending: ['추천 콘텐츠가 제출되었습니다', '심사 상태 데모: 예상 안내 일정을 밝히고 기록을 확인할 수 있는 경로를 제공합니다.', '예시 기록 보기', 'info'],
+    success: ['보상이 보관함에 저장되었습니다', '성공 상태 데모: 결과가 어디에 있는지, 그리고 다음 단계가 있는지 안내합니다.', '예시 결과 보기', 'success']
   };
   const [title, text, action, tone] = states[state];
-  panel.innerHTML = `<article class="v3-empty"><span class="v3-status ${tone}">${state === 'success' ? '✓ 已完成' : state === 'error' ? '! 加载失败' : state === 'loading' ? '◷ 加载中' : state === 'pending' ? '◷ 审核中' : '空状态'}</span><h3 style="margin-top:16px">${title}</h3><p>${text}</p>${action ? state === 'empty' ? `<a class="v3-button" href="starter.html">${action} →</a>` : `<button class="v3-button" ${state === 'error' ? 'data-retry-demo' : 'data-open-dialog'}>${action} →</button>` : ''}</article>`;
+  panel.innerHTML = `<article class="v3-empty"><span class="v3-status ${tone}">${state === 'success' ? '✓ 완료됨' : state === 'error' ? '! 불러오기 실패' : state === 'loading' ? '◷ 불러오는 중' : state === 'pending' ? '◷ 심사 중' : '빈 상태'}</span><h3 style="margin-top:16px">${title}</h3><p>${text}</p>${action ? state === 'empty' ? `<a class="v3-button" href="starter.html">${action} →</a>` : `<button class="v3-button" ${state === 'error' ? 'data-retry-demo' : 'data-open-dialog'}>${action} →</button>` : ''}</article>`;
   document.querySelectorAll('[data-state]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.state === state)));
 }
 
@@ -63,7 +63,7 @@ document.addEventListener('click', event => {
     dialog.showModal();
   }
   if (button.hasAttribute('data-close-dialog')) dialog?.close();
-  if (button.hasAttribute('data-confirm-demo')) dialog.querySelector('.v3-feedback').textContent = '示例操作完成。实际页面需在业务请求成功后更新状态。';
+  if (button.hasAttribute('data-confirm-demo')) dialog.querySelector('.v3-feedback').textContent = '예시 작업이 완료되었습니다. 실제 페이지에서는 비즈니스 요청이 성공한 뒤 상태를 업데이트해야 합니다.';
   if (button.dataset.preview) button.closest('.v3-card').querySelector('.v3-feedback').textContent = button.dataset.preview;
 });
 dialog?.addEventListener('close', () => { if (trigger?.isConnected) trigger.focus(); });

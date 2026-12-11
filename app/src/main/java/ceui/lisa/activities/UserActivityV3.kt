@@ -127,6 +127,7 @@ class UserActivityV3 : BaseActivity<ActivityUserV3Binding>() {
 
     override fun initBundle(bundle: Bundle) {
         userId = Params.getUserId(bundle)
+        ceui.pixiv.danbooru.DanbooruAiDetector.onArtistDetailOpened(userId)
     }
 
     override fun initModel() {
@@ -148,6 +149,7 @@ class UserActivityV3 : BaseActivity<ActivityUserV3Binding>() {
 
         ObjectPool.get<User>(userId).observe(this) { user ->
             updateFollowState(user)
+        updateDanbooruAiBadge()
         }
         // 「怎么关的」是另一半事实，有自己的通知渠道（user/follow/detail 补上私密关注时
         // is_followed 没变，上面那条不会响）。见 FollowVisibility.changes。
@@ -156,6 +158,15 @@ class UserActivityV3 : BaseActivity<ActivityUserV3Binding>() {
                 ObjectPool.get<User>(userId).value?.let { updateFollowState(it) }
             }
         }
+        ceui.pixiv.danbooru.DanbooruAiDetector.revisionLive.observe(this) {
+            updateDanbooruAiBadge()
+        }
+    }
+
+    private fun updateDanbooruAiBadge() {
+        if (baseBind == null) return
+        baseBind.badgeDanbooruAi.isVisible =
+            ceui.pixiv.danbooru.DanbooruAiDetector.isAiArtist(userId)
     }
 
     override fun initView() {

@@ -249,7 +249,11 @@ public class FragmentSettingsExperimental extends SettingsPageFragment<FragmentS
                 Shaft.sSettings.setFirebaseEnable(isChecked);
                 Local.setSettings(Shaft.sSettings);
                 Common.showToast(getString(R.string.string_428), 2);
-                FirebaseAnalytics.getInstance(mContext).setAnalyticsCollectionEnabled(isChecked);
+                try {
+                    FirebaseAnalytics.getInstance(mContext).setAnalyticsCollectionEnabled(isChecked);
+                } catch (Throwable ignored) {
+                    // Firebase may be unconfigured when built with a custom applicationId without google-services.json
+                }
             }
         });
         baseBind.isFirebaseEnableRela.setOnClickListener(v ->

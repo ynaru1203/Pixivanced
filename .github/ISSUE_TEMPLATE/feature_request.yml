@@ -1,26 +1,26 @@
-name: 🌟 Feature request / 功能建议
-description: Suggest a feature to improve this app / 为什么不加上这个？
+name: 🌟 Feature request / 기능 제안
+description: Suggest a feature to improve this app / 새로운 기능이나 개선 사항을 제안합니다
 labels: [enhancement]
 body:
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Acknowledgements / 确认事项
-      description: I acknowledge these / 我确认以下事项
+      label: Acknowledgements / 확인 사항
+      description: I acknowledge these / 아래 사항을 확인했습니다
       options:
-        - label: I have updated to the latest version of the app / 已经更新到最新版
+        - label: I have updated to the latest version of the app / 최신 버전으로 업데이트했습니다
           required: true
-        - label: I have tried the FAQ / 试过FAQ了. [FAQ](https://github.com/CeuiLiSA/Pixiv-Shaft/blob/master/FAQ.md)
+        - label: I have tried the FAQ / FAQ를 확인했습니다. [FAQ](https://github.com/ynaru1203/Pixivanced/blob/classic/FAQ.md)
           required: true
-        - label: I have searched the existing issues and this is new ticket **NOT** a duplicate or related to another issue / 搜索过其他issue，确实不是重复问题
+        - label: I have searched the existing issues and this is a new ticket **NOT** a duplicate or related to another issue / 기존 이슈를 검색했고 중복되지 않은 새 제안입니다
           required: true
-        - label: I will fill out the title and the information in this template / 填好标题和内容
+        - label: I will fill out the title and the information in this template / 제목과 본문 항목을 충실히 작성하겠습니다
           required: true
 
   - type: textarea
     id: feature-description
     attributes:
-      label: What feature should be added? / 需要加上什么功能
+      label: What feature should be added? / 어떤 기능을 추가했으면 좋겠나요?
       description: Explain why this should be added
     validations:
       required: true
@@ -28,16 +28,16 @@ body:
   - type: checkboxes
     id: official-support
     attributes:
-      label: Official support / 官方支持情况
+      label: Official support / 공식 앱 지원 여부
       options:
-        - label: Is this feature supported by the official pixiv app? / 官方App是否支持
+        - label: Is this feature supported by the official pixiv app? / 공식 pixiv 앱에서 지원하는 기능인가요?
 
   - type: input
     id: third-party-support
     attributes:
-      label: Is this feature supported by any other third-party pixiv app? / 第三方App是否支持
+      label: Is this feature supported by any other third-party pixiv app? / 다른 서드파티 pixiv 앱에서 지원하나요?
 
   - type: textarea
     id: other-info
     attributes:
-      label: Any other information can be help? / 其它信息
+      label: Any other information that can help? / 기타 참고 정보

@@ -39,7 +39,7 @@ fun saveImageToGallery(context: Context, imageFile: File, displayName: String) {
     runCatching {
         val handle = ceui.pixiv.download.DownloadsRegistry.downloads.openRaw(
             ceui.pixiv.download.model.Bucket.Illust,
-            ceui.pixiv.download.model.RelativePath.parse("ShaftImages/$displayName"),
+            ceui.pixiv.download.model.RelativePath.parse("PixivancedImages/$displayName"),
             // MediaStore.MIME_TYPE rejects wildcards on Q+, so resolve a concrete
             // type from the extension. Falls back to image/jpeg for unknown ones.
             mimeFromName(displayName),

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">PixShaft</string>
+    <string name="app_name">Pixivanced</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -351,8 +351,8 @@
     <string name="string_95">theme</string>
     <string name="string_96">10000</string>
     <string name="string_97">Simplified Chinese</string>
-    <string name="string_98">/storage/emulated/0/Shaft/SingleImages</string>
-    <string name="string_99">/storage/emulated/0/Shaft/SingleImages</string>
+    <string name="string_98">/storage/emulated/0/Pixivanced/SingleImages</string>
+    <string name="string_99">/storage/emulated/0/Pixivanced/SingleImages</string>
     <string name="string_100">Cache</string>
     <string name="string_101">Clear thumbnail cache</string>
     <string name="clear_original_cache">Clear original image cache</string>
@@ -547,7 +547,7 @@
     <string name="feed_count_range">%1$d–%2$d of %3$d</string>
     <string name="pivision_read_article">Read article ›</string>
     <string name="string_275">Novel of P Friends </string>
-    <string name="string_276">/storage/emulated/0/Shaft/SingleNovels</string>
+    <string name="string_276">/storage/emulated/0/Pixivanced/SingleNovels</string>
     <string name="string_277">Export as TXT (folder to view)</string>
     <string name="string_278">Export as TXT and Share</string>
     <string name="string_279">Export success</string>
@@ -1572,7 +1572,7 @@
     <string name="download_path_title">Download path / file name</string>
     <string name="download_path_entry_desc">Customize save locations and filename templates for different work types</string>
     <string name="download_path_presets_title">Quick presets</string>
-    <string name="download_path_preset_classic">Shaft classic (compatible with versions before 4.5.8)</string>
+    <string name="download_path_preset_classic">Pixivanced classic (compatible with versions before 4.5.8)</string>
     <string name="download_path_preset_modern">Shaft modern (R18/AI nested folders)</string>
     <string name="download_path_preset_flat">Flat (do not group by author)</string>
     <string name="download_path_preset_by_date">Group by date</string>
@@ -1714,7 +1714,7 @@
     <string name="download_path_teach_cond_not_r18">Add the &quot;safe/&quot; subfolder only for non-R18 works</string>
     <string name="download_path_teach_cond_series">Add the “series title/” subfolder only when the novel belongs to a series</string>
     <string name="download_path_teach_section_examples">Common templates (tap to apply to the current template)</string>
-    <string name="download_path_teach_example_classic_label">Shaft classic</string>
+    <string name="download_path_teach_example_classic_label">Pixivanced classic</string>
     <string name="download_path_teach_example_by_author_label">Group by author</string>
     <string name="download_path_teach_example_multi_page_group_label">Multi-page subfolder, no subfolder for single-page works</string>
     <string name="download_path_teach_example_flat_label">Flat: put all works in one folder</string>
@@ -3614,4 +3614,26 @@
     <string name="ai_results_stats_failed">Could not calculate size</string>
     <string name="nana7mi_quota_dialog_title">Popularity search limit reached</string>
     <string name="nana7mi_quota_dialog_message">Only popularity previews are shown for now. Add a quota extension account on the account switching screen to continue using full popularity search.</string>
+    <string name="danbooru_ai_detect">Danbooru AI detection</string>
+    <string name="danbooru_ai_detect_desc">Treat artists whose Danbooru wiki contains ai-generated or ai-assisted as AI works</string>
+    <string name="danbooru_api_key_title">Danbooru API key</string>
+    <string name="danbooru_api_key_desc">Leave blank for anonymous requests; providing username and API key relaxes rate limits</string>
+    <string name="danbooru_api_key_not_set">Not set (optional)</string>
+    <string name="danbooru_api_key_configured">Configured (%1$s)</string>
+    <string name="danbooru_login_hint">Danbooru username (login)</string>
+    <string name="danbooru_api_key_hint">Danbooru API key (api_key)</string>
+    <string name="danbooru_recheck_ai_detected">Danbooru recheck: this artist is flagged as using AI</string>
+    <string name="danbooru_check_error">Danbooru AI check error: %1$s</string>
+    <string name="danbooru_check_rate_limited">Danbooru rate limited (%1$d), pausing briefly</string>
+    <string name="danbooru_cache_manage_title">Edit saved artist cache</string>
+    <string name="danbooru_cache_manage_desc">View, edit, or remove cached Danbooru AI artist results</string>
+    <string name="danbooru_cache_summary">%1$d saved (AI %2$d)</string>
+    <string name="danbooru_cache_empty">No cached artists yet</string>
+    <string name="danbooru_cache_add_edit">Add / Edit</string>
+    <string name="danbooru_cache_clear_all">Clear all</string>
+    <string name="danbooru_cache_toggle_to_ai">Mark as AI artist</string>
+    <string name="danbooru_cache_toggle_to_non_ai">Mark as non-AI artist</string>
+    <string name="danbooru_cache_pixiv_id_hint">Pixiv artist ID (required)</string>
+    <string name="danbooru_cache_danbooru_id_hint">Danbooru artist ID (optional)</string>
+    <string name="danbooru_cache_is_ai_label">Uses AI</string>
 </resources>

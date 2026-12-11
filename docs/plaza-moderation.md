@@ -1,130 +1,95 @@
-# 广场举报（2026-09-16）
+# 광장 신고 (2026-09-16)
 
-帖子列表、详情顶栏和评论更多菜单均提供「举报帖子或评论」「举报作者」「屏蔽作者」。列表顶栏菜单增加「广场屏蔽名单」，可以解除屏蔽。举报成功展示服务端编号及待审核说明；重复提交已处理的举报会明确告知已处理。
+게시글 목록, 상세 상단 바, 댓글 더보기 메뉴 모두에서 「게시글 또는 댓글 신고」, 「작성자 신고」, 「작성자 차단」을 제공합니다. 목록 상단 바 메뉴에는 「광장 차단 목록」을 추가하여 차단을 해제할 수 있습니다. 신고에 성공하면 서버 번호와 검토 대기 안내를 표시하며, 이미 처리된 신고를 중복 제출하면 처리 완료 상태임을 명확히 안내합니다.
 
-举报表单为独立的 V3 页面（`TemplateRoute.PLAZA_REPORT`），复用 V3Palette 和 Montserrat。十类原因包含「广告内容」，原因必选但不预选；补充说明最多 1000 字，所有原因均可留空。输入框有主题背景、168dp 最小高度和五行空间。可选最多三张照片，使用系统 Photo Picker，不申请全相册权限。SavedStateHandle 保存目标、账号、原因、说明、照片及上传恢复信息；失败重试复用已上传媒体，成功回执可在重建后恢复。内容可滚动、宽屏限制 720dp，底部提交按钮保持可达，成功状态在页面内展示。屏蔽作者保留确认弹窗；屏蔽名单使用独立的 feeds 管理页面。
+신고 양식은 독립된 V3 페이지(`TemplateRoute.PLAZA_REPORT`)로, V3Palette와 Montserrat를 재사용합니다. 10가지 사유에는 「광고성 콘텐츠」가 포함되며, 사유는 필수 선택이지만 기본 선택은 없습니다. 추가 설명은 최대 1000자까지 입력할 수 있고 모든 사유에서 비워 둘 수 있습니다. 입력창에는 테마 배경, 168dp 최소 높이, 5줄 공간이 적용됩니다. 사진은 최대 3장까지 선택할 수 있으며, 전체 앨범 권한을 요청하지 않고 시스템 Photo Picker를 사용합니다. `SavedStateHandle`에 대상, 계정, 사유, 설명, 사진 및 업로드 복구 정보를 저장해 실패 후 재시도 시 이미 업로드한 미디어를 재사용하고, 성공 접수 내역도 화면 재생성 후 복구할 수 있습니다. 콘텐츠는 스크롤 가능하며 와이드 화면에서는 720dp로 너비를 제한하고, 하단 제출 버튼은 항상 접근 가능하게 유지하며 성공 상태는 페이지 내부에 표시합니다. 작성자 차단은 확인 팝업을 유지하고, 차단 목록은 독립된 feeds 관리 페이지를 사용합니다.
 
-首次发帖/评论前需同意 2026-09-16 版广场规则，明确禁止色情、儿童性虐待/剥削、暴力、仇恨、骚扰、侵犯隐私、诈骗等内容。用户同意后才调用上传/发布流程。规则版本随 CreatePost 提交，后端强制校验。
+첫 게시글 또는 댓글 작성 전에는 2026-09-16 버전 광장 규칙에 동의해야 하며, 음란물, 아동 성학대/착취, 폭력, 혐오, 괴롭힘, 개인정보 침해, 사기 등의 콘텐츠를 명시적으로 금지합니다. 사용자가 동의한 뒤에만 업로드/게시 흐름을 호출합니다. 규칙 버전은 CreatePost와 함께 제출되며 백엔드에서 강제 검증합니다.
 
-屏蔽/解除屏蔽请求结束后：刷新广场安全修订号、清除请求所属账号的可观察帖子缓存、切换该账号的首屏磁盘缓存命名空间；即使切换账号或丢失响应也执行失效，因为服务端可能已完成写入。迟到的磁盘读取和图片 URL 刷新不能重新显示旧内容；旧修订号请求的 404 也不能移除刚恢复可见的帖子。API 在列表、详情、评论预览、回复计数和互动入口执行双向屏蔽。
+차단/차단 해제 요청이 종료되면 광장 안전 리비전 번호를 갱신하고, 요청이 속한 계정의 관찰 가능한 게시글 캐시를 비우며, 해당 계정의 첫 화면 디스크 캐시 네임스페이스를 전환합니다. 계정을 전환하거나 응답이 유실된 경우에도 서버 측 쓰기가 이미 완료되었을 수 있으므로 무효화를 실행합니다. 늦게 도착한 디스크 읽기나 이미지 URL 갱신이 이전 콘텐츠를 다시 표시해서는 안 되며, 이전 리비전 번호 요청의 404 응답이 방금 다시 보이게 된 게시글을 제거해서도 안 됩니다. API는 목록, 상세, 댓글 미리보기, 답글 수, 상호작용 진입점에서 양방향 차단을 적용합니다.
 
-## 原始版本验证（以下为当时记录）
+## 초기 버전 검증 (당시 기록)
 
-- Google 渠道 `:app:testGoogleDebugUnitTest --tests 'ceui.pixiv.plaza.ui.*'`：81 项测试通过（含 Kotlin 编译）。
-- `:app:lintGoogleDebug` 通过，未修改 baseline；现有 baseline 外仍有 393 项警告，包含举报编号的复数候选和规则版本日期的排版误报，并非零警告。
-- 新增模型测试覆盖连续点击、网络失败保留输入与重试、账号切换、已处理举报回执、其他原因校验、屏蔽后缓存失效。
-- 新增 DialogFragment 测试覆盖正常和 320dp 深色/200% 字体环境、无默认选择、可滚动、48dp 原因热区，以及 Activity 重建后原因和说明恢复。
-- 新增磁盘读取竞态测试：屏蔽发生后才返回的旧缓存不得恢复。
-- Launch review 新增 4 项竞态回归，修复前全部失败、修复后全部通过：屏蔽完成时切换账号、屏蔽响应丢失、旧图片请求 404、旧详情请求 404。
-- Console 已以本地模拟数据运行 Playwright：1440/390/320px、深浅色、150% 字体和长文案、确认审核和历史列表。无水平溢出或页面 JS 异常。
-- 尚未安装新 APK 到真机或执行生产举报/审核联调。
+- Google 채널 `:app:testGoogleDebugUnitTest --tests 'ceui.pixiv.plaza.ui.*'`: 81개 테스트 통과 (Kotlin 컴파일 포함).
+- `:app:lintGoogleDebug` 통과, baseline 미수정; 기존 baseline 외에 393개 경고가 남아 있으며 여기에는 신고 번호의 복수형 후보와 규칙 버전 날짜의 조판 오탐이 포함되어 있어 0 경고는 아님.
+- 연속 클릭, 네트워크 실패 시 입력 유지 및 재시도, 계정 전환, 처리 완료 신고 접수증, 기타 사유 검증, 차단 후 캐시 무효화를 다루는 모델 테스트 추가.
+- 일반 환경과 320dp 다크 모드/200% 글꼴 환경, 기본 선택 없음, 스크롤 가능 여부, 48dp 사유 터치 영역, Activity 재생성 후 사유 및 설명 복구를 다루는 DialogFragment 테스트 추가.
+- 디스크 읽기 경합 테스트 추가: 차단이 발생한 뒤 반환된 이전 캐시는 복구되어서는 안 됨.
+- Launch review에서 4가지 경합 회귀 테스트 추가, 수정 전 전체 실패 후 수정 후 전체 통과: 차단 완료 시 계정 전환, 차단 응답 유실, 이전 이미지 요청 404, 이전 상세 요청 404.
+- Console은 로컬 모의 데이터로 Playwright 실행 완료: 1440/390/320px, 라이트/다크 모드, 150% 글꼴 및 긴 문구, 검토 확인 및 이력 목록 검증. 가로 오버플로나 페이지 JS 예외 없음.
+- 아직 새 APK를 실기기에 설치하거나 프로덕션 신고/검토 연동을 수행하지는 않음.
 
-## Launch review 修复范围
+## Launch review 수정 범위
 
-仅审查本次举报/屏蔽/审核链路，没有纳入其他会话的贴纸改动。Android 本轮修复文件：
+이번 신고/차단/검토 흐름만 검토했으며 다른 세션의 스티커 변경 사항은 포함하지 않았습니다. 이번 라운드의 Android 수정 파일:
 
-- `app/src/main/java/ceui/pixiv/plaza/ui/PlazaModerationDialog.kt`：屏蔽/解除屏蔽请求在 finally 中使所属账号缓存失效。
-- `app/src/main/java/ceui/pixiv/plaza/ui/PlazaFeedSource.kt`、`PlazaTimelineViewModel.kt`（同目录）：在错误回写前验证修订号。
-- `app/src/test/java/ceui/pixiv/plaza/ui/PlazaModerationModelTest.kt`、`PlazaFeedSourceTest.kt`、`PlazaStateTest.kt`（同目录）：上述回归测试。
-- `app/src/main/res/values-ja/plaza_moderation.xml`、`values-ko/plaza_moderation.xml`、`values-ru/plaza_moderation.xml`、`values-tr/plaza_moderation.xml`、`values-zh-rTW/plaza_moderation.xml`（均在 res 下）：补齐 5 种语言的 21 条文案和 9 类原因，消除 MissingTranslation 门禁错误。
-- 本文档：记录验证结果。后端性能修复及文件范围见下方审核运维说明。
+- `app/src/main/java/ceui/pixiv/plaza/ui/PlazaModerationDialog.kt`: 차단/차단 해제 요청 시 `finally`에서 소속 계정의 캐시를 무효화.
+- `app/src/main/java/ceui/pixiv/plaza/ui/PlazaFeedSource.kt`, `PlazaTimelineViewModel.kt`(동일 디렉터리): 오류를 다시 기록하기 전에 리비전 번호 검증.
+- `app/src/test/java/ceui/pixiv/plaza/ui/PlazaModerationModelTest.kt`, `PlazaFeedSourceTest.kt`, `PlazaStateTest.kt`(동일 디렉터리): 위 회귀 테스트.
+- `app/src/main/res/values-ja/plaza_moderation.xml`, `values-ko/plaza_moderation.xml`, `values-ru/plaza_moderation.xml`, `values-tr/plaza_moderation.xml`, `values-zh-rTW/plaza_moderation.xml`(모두 res 하위): 5개 언어의 21개 문구와 9가지 사유를 보완하여 MissingTranslation 게이트 오류 해소.
+- 본 문서: 검증 결과 기록. 백엔드 성능 수정 및 파일 범위는 아래 검토 운영 안내 참조.
 
-检查了 DialogFragment 重建/后台完成请求、协程取消、缓存账号隔离、审核权限、幂等/冲突及证据保留。本地自动化范围内未发现尚待修复的确定性崩溃；本次没有 commit、push 或生产部署。
+DialogFragment 재생성/백그라운드 요청 완료, 코루틴 취소, 캐시 계정 격리, 검토 권한, 멱등성/충돌 및 증거 보존을 점검했습니다. 로컬 자동화 범위 내에서는 아직 수정해야 할 확정적 크래시가 발견되지 않았으며, 이번에는 commit, push 또는 프로덕션 배포를 진행하지 않았습니다.
 
-第二轮 review 再次检查了上述 Android 路径，未确认新的 Android 缺陷；编译、81 项相关测试及 Lint 增量门禁通过（代码未变化，任务复用上一轮结果）。本轮修复后端签名期间屏蔽造成的回复计数不一致，以及 console 长处理说明使确认按钮超出屏幕的问题；后端 317 项测试和 console 构建、长说明浏览器验证通过，详见相邻仓库审核运维说明。仅本文档在 Android 仓库更新。
+2차 review에서 위 Android 경로를 다시 점검했으며 새로운 Android 결함은 확인되지 않았습니다. 컴파일, 81개 관련 테스트 및 Lint 증분 게이트를 통과했습니다(코드 변경이 없어 작업은 이전 라운드 결과를 재사용). 이번 라운드에서는 백엔드 서명 중 차단으로 인한 답글 수 불일치와, console의 긴 처리 설명으로 인해 확인 버튼이 화면 밖으로 밀려나는 문제를 수정했습니다. 백엔드 317개 테스트와 console 빌드, 긴 설명 브라우저 검증을 통과했으며 자세한 내용은 인접 저장소 검토 운영 안내를 참고하세요. Android 저장소에서는 본 문서만 업데이트했습니다.
 
-后端部署配置、迁移、两机 console 转接和上架运营事项见相邻仓库 [审核运维说明](../../pixshaft-api/docs/plaza-moderation.md)。原始举报功能与公共规范、主 console 队列已完成两机部署；本次页面与照片扩展的验证见后续记录。
+백엔드 배포 설정, 마이그레이션, 두 서버 간 console 전환 및 스토어 출시 운영 사항은 인접 저장소의 [검토 운영 안내](../../pixshaft-api/docs/plaza-moderation.md)를 참고하세요. 초기 신고 기능과 공용 규범, 메인 console 큐는 두 서버 모두 배포를 완료했으며, 이번 페이지 및 사진 확장의 검증은 후속 기록에 있습니다.
 
-政策依据：[Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en)、[儿童安全标准](https://support.google.com/googleplay/android-developer/answer/14747720?hl=en)。代码覆盖本次广场举报链路，上架仍须核实实际审核值班、隐私披露、内容分级和适用的儿童安全申报。
+정책 근거: [Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en), [아동 안전 표준](https://support.google.com/googleplay/android-developer/answer/14747720?hl=en). 코드는 이번 광장 신고 흐름을 포괄하며, 스토어 출시 시 실제 검토 당직 운영, 개인정보 고지, 콘텐츠 등급 및 해당 아동 안전 신고 사항을 반드시 확인해야 합니다.
 
-## 独立页面与照片扩展
+## 독립 페이지 및 사진 확장
 
-- 原因必选，新增「广告内容」；所有原因的说明均可为空。可选最多三张证据照片，已完成上传在失败重试与重建后复用，成功回执保存于 SavedStateHandle。
-- Google Debug 构建、88 项广场/路由测试与 Lint 门禁通过。Lint 有 396 项既有及建议类警告，未修改 baseline。页面测试覆盖 320dp 深色/200% 字体、常规与 840dp 宽屏，以及无默认原因、输入框背景/最小高度、重建保留草稿和菜单跳转。
-- Pixel 8 已安装并启动本轮 Google Debug APK；真机后续有其他操作切换到其他应用，已停止交互，未完成本轮举报页面的真机视觉验收。未提交生产测试举报。
-- 后端全量 318 项通过；console 本地模拟验证 320/390/1440px、深浅主题、广告原因、空说明、三张附件来源与按需加载通过。
-- Tokyo 举报模块与两端 console 静态资源已更新，备份只包含所改代码和 HTML。主 API 不重启、PID 保持 3684335，公网健康、ping、旧配置及认证队列均返回 200，匿名队列返回 401。
+- 사유는 필수 선택이며 「광고성 콘텐츠」가 추가되었고, 모든 사유에서 설명을 비워 둘 수 있습니다. 증거 사진은 최대 3장까지 선택할 수 있으며 업로드 완료분은 실패 재시도 및 재생성 후에도 재사용되고, 성공 접수 내역은 `SavedStateHandle`에 저장됩니다.
+- Google Debug 빌드, 88개 광장/라우팅 테스트 및 Lint 게이트 통과. Lint에는 396개의 기존 및 권장 경고가 있으며 baseline은 수정하지 않았습니다. 페이지 테스트는 320dp 다크 모드/200% 글꼴, 일반 및 840dp 와이드 화면과 함께 기본 사유 없음, 입력창 배경/최소 높이, 재생성 시 임시저장 유지 및 메뉴 이동을 검증했습니다.
+- Pixel 8에 이번 라운드의 Google Debug APK를 설치하고 실행했으나, 이후 다른 작업으로 인해 실기기에서 다른 앱으로 전환되어 상호작용이 중단되었기 때문에 이번 신고 페이지의 실기기 시각적 검수는 완료하지 못했습니다. 프로덕션 테스트 신고는 제출하지 않았습니다.
+- 백엔드 전체 318개 테스트 통과; console 로컬 모의 검증에서 320/390/1440px, 라이트/다크 테마, 광고 사유, 빈 설명, 3장의 첨부 출처 및 온디맨드 로딩 통과.
+- Tokyo 신고 모듈과 양쪽 console 정적 리소스가 업데이트되었으며, 백업에는 수정된 코드와 HTML만 포함되었습니다. 메인 API는 재시작하지 않아 PID 3684335를 유지했고, 공용 헬스 체크, ping, 이전 설정 및 인증 큐 모두 200을 반환하며 익명 큐는 401을 반환했습니다.
 
-## 独立页面 Launch review
+## 독립 페이지 Launch review
 
-标的为 Android `d63a298fc` 与后端 `8ea5e33` 的独立举报页面、可选说明与照片扩展；没有审查其他会话的图标/作品页修改。检查调用入口、路由参数、ViewModel 生命周期、取消传播、照片上传与账号隔离、回执去重、旧请求/快照、服务端附件归属以及 console 证据展示，未确认需要修改业务代码的新缺陷。
+대상은 Android `d63a298fc`와 백엔드 `8ea5e33`의 독립 신고 페이지, 선택적 설명 및 사진 확장이며, 다른 세션의 아이콘/작품 페이지 수정은 검토하지 않았습니다. 호출 진입점, 라우트 파라미터, ViewModel 생명주기, 취소 전파, 사진 업로드 및 계정 격리, 접수 내역 중복 제거, 이전 요청/스냅샷, 서버 측 첨부파일 소유권 및 console 증거 표시를 점검했으며 비즈니스 코드 수정이 필요한 새 결함은 확인되지 않았습니다.
 
-补充两项模型测试：上传失败不提交部分举报，重建后使用同一上传授权；上传期间切换账号后停止后续照片和举报提交。Kotlin 编译、90 项广场/路由测试与 Lint 门禁通过（396 项警告，未改 baseline）。新增测试在本次检查期间被另一会话的已推送提交 `5e75f24eb` 一并收录；保留既有历史，不 amend 或重复提交。
+모델 테스트 2건을 추가했습니다: 업로드 실패 시 부분 신고를 제출하지 않고 재생성 후 동일한 업로드 권한을 사용하며, 업로드 중 계정을 전환하면 이후 사진 및 신고 제출을 중단합니다. Kotlin 컴파일, 90개 광장/라우팅 테스트 및 Lint 게이트를 통과했습니다(396개 경고, baseline 미수정). 새로 추가한 테스트는 이번 점검 중 다른 세션의 이미 푸시된 커밋 `5e75f24eb`에 함께 수록되었으며, 기존 이력을 유지하기 위해 amend하거나 중복 커밋하지 않았습니다.
 
-后端新增旧快照没有 attachmentMediaIds 的回归；全量 319 项和 console 生产构建通过。本轮只增加测试与记录，生产业务代码及静态构建产物未变化，无需重新部署。真机页面视觉验收仍沿用上节的未完成状态，本轮未操作 Pixel 8，也未提交生产举报。
+백엔드에는 이전 스냅샷에 `attachmentMediaIds`가 없는 경우의 회귀 테스트를 추가했고, 전체 319개 테스트와 console 프로덕션 빌드를 통과했습니다. 이번 라운드에서는 테스트와 기록만 추가했으며 프로덕션 비즈니스 코드 및 정적 빌드 산출물은 변경되지 않아 재배포할 필요가 없습니다. 실기기 페이지 시각적 검수는 이전 절의 미완료 상태를 그대로 유지하며, 이번 라운드에서는 Pixel 8을 조작하지 않았고 프로덕션 신고도 제출하지 않았습니다.
 
-## 广场屏蔽名单完整页面
+## 광장 차단 목록 전체 페이지
 
-`TemplateRoute.PLAZA_BLOCKS` 打开 `PlazaBlockedUsersFragment : FeedFragment`，复用广场的标准顶栏与 720dp 限宽容器；`PlazaBlocksController` 实现 `FeedSource<Unit>`，现有 API 返回完整列表，nextCursor 为 null。首屏骨架、下拉刷新、空列表、网络错误与重试、条目复用和列表生命周期由 feeds 负责，不再维护独立列表 Adapter 或加载状态机。
+`TemplateRoute.PLAZA_BLOCKS`는 `PlazaBlockedUsersFragment : FeedFragment`를 열며 광장의 표준 상단 바와 720dp 너비 제한 컨테이너를 재사용합니다. `PlazaBlocksController`는 `FeedSource<Unit>`를 구현하고 기존 API가 전체 목록을 반환하며 `nextCursor`는 `null`입니다. 첫 화면 스켈레톤, 당겨서 새로고침, 빈 목록, 네트워크 오류 및 재시도, 항목 재사용과 목록 생명주기는 feeds가 담당하므로 별도의 목록 Adapter나 로딩 상태 머신을 유지하지 않습니다.
 
-条目显示用户名、UID 和解除按钮，复用 Montserrat、V3Palette、22dp 卡片与 48dp 胶囊。长名称自然换行，itemAnimator 关闭。解除请求防重复，确认成功后直接通过 feeds 移除对应项；刷新和解除串行，旧请求不会恢复已解除的记录。网络失败保留条目并恢复操作，继续沿用广场错误说明；请求完成后使原账号安全缓存失效。数据源在请求前后检查账号，恢复到已切换账号的页面时清空旧记录。
+항목에는 사용자 이름, UID, 해제 버튼이 표시되며 Montserrat, V3Palette, 22dp 카드와 48dp 캡슐을 재사용합니다. 긴 이름은 자연스럽게 줄바꿈되고 `itemAnimator`는 비활성화됩니다. 차단 해제 요청은 중복 호출을 방지하며, 확인에 성공하면 feeds를 통해 해당 항목을 즉시 제거합니다. 새로고침과 해제는 직렬로 처리되어 이전 요청이 이미 해제된 기록을 복원하지 않습니다. 네트워크 실패 시 항목을 유지하고 조작을 복구하며 기존 광장 오류 안내를 계속 사용합니다. 요청 완료 후에는 원래 계정의 안전 캐시를 무효화합니다. 데이터 소스는 요청 전후로 계정을 확인하며, 이미 계정이 전환된 페이지로 복귀할 경우 이전 기록을 비웁니다.
 
-本轮验收：Google Debug 构建、25 项屏蔽名单/举报/路由测试与 Lint 门禁通过，未修改 baseline。新增 8 项测试覆盖 feeds 失败重试、刷新与解除并发、连续点击、解除失败后的恢复、账号切换和原生文字渲染下的长用户名（常规、320dp 深色/200% 字体、840dp）。Pixel 8 实测由广场顶栏打开完整页面并显示既有屏蔽记录，下拉刷新正常，崩溃缓冲区为空；未操作真实用户的解除屏蔽。真机截图位于本机 `/tmp/plaza-blocks-feed-pixel8.png`，深色和大字体使用自动化布局验证。
+이번 라운드 검수: Google Debug 빌드, 25개 차단 목록/신고/라우팅 테스트 및 Lint 게이트 통과, baseline 미수정. 새로 추가한 8개 테스트는 feeds 실패 재시도, 새로고침과 해제 동시 실행, 연속 클릭, 해제 실패 후 복구, 계정 전환, 네이티브 텍스트 렌더링 환경의 긴 사용자 이름(일반, 320dp 다크 모드/200% 글꼴, 840dp)을 검증합니다. Pixel 8 실측에서는 광장 상단 바에서 전체 페이지를 열어 기존 차단 기록이 표시되고 당겨서 새로고침이 정상 동작하며 크래시 버퍼가 비어 있음을 확인했습니다. 실제 사용자에 대한 차단 해제는 실행하지 않았습니다. 실기기 스크린샷은 로컬 `/tmp/plaza-blocks-feed-pixel8.png`에 있으며, 다크 모드와 큰 글꼴은 자동화 레이아웃으로 검증했습니다.
 
-## 屏蔽名单 feeds 页面 Launch review
+## 차단 목록 feeds 페이지 Launch review
 
-标的是本会话未提交的屏蔽名单完整页面、入口与路由、旧 Dialog/Model 中名单逻辑的迁移，以及对应资源和测试；此前已审过的举报/照片与后端不重复审查。核对 feeds 的加载、刷新、列表提交与销毁契约、全部举报/屏蔽入口调用方、账号校验、取消传播、安全缓存失效及已有路由 key，未确认新的业务缺陷。
+대상은 이번 세션에서 아직 커밋되지 않은 차단 목록 전체 페이지, 진입점과 라우트, 기존 Dialog/Model의 목록 로직 마이그레이션, 그리고 대응 리소스 및 테스트입니다. 이전에 이미 검토한 신고/사진과 백엔드는 중복 검토하지 않았습니다. feeds의 로드, 새로고침, 목록 제출 및 소멸 계약, 모든 신고/차단 진입점 호출자, 계정 검증, 취소 전파, 안전 캐시 무효화 및 기존 라우트 key를 대조한 결과 새로운 비즈니스 결함은 확인되지 않았습니다.
 
-本轮仅在 `app/src/test/java/ceui/pixiv/plaza/ui/PlazaBlockedUsersTest.kt` 增加三项回归：旧名单弹窗恢复后只跳转一次并移除自身；Activity 重建保留同一个 feeds ViewModel，进行中的解除完成后进入空态且不重复拉取；退出时取消进行中的请求，即使期间切换账号，也只使原账号安全缓存失效。没有为测试修改生产代码。
+이번 라운드에서는 `app/src/test/java/ceui/pixiv/plaza/ui/PlazaBlockedUsersTest.kt`에만 3가지 회귀 테스트를 추가했습니다: 기존 목록 팝업 복구 후 한 번만 이동하고 자신을 제거함, Activity 재생성 시 동일한 feeds ViewModel을 유지하며 진행 중인 해제가 완료되면 빈 상태로 전환되고 중복 조회하지 않음, 종료 시 진행 중인 요청을 취소하며 그사이 계정이 전환되더라도 원래 계정의 안전 캐시만 무효화함. 테스트를 위해 프로덕션 코드를 수정하지는 않았습니다.
 
-`compileGoogleDebugKotlin`、28 项屏蔽名单/举报/路由测试与 `lintGoogleDebug` 通过；Lint 有 396 项既有/建议类警告，baseline 未改。日志位于本机 `/tmp/plaza-blocks-launch-review.log`。local 模式保留工作区改动，未自动 commit/push，也未改动服务器。
+`compileGoogleDebugKotlin`, 28개 차단 목록/신고/라우팅 테스트 및 `lintGoogleDebug`를 통과했습니다(Lint에는 396개의 기존/권장 경고가 있으며 baseline 미수정). 로그는 로컬 `/tmp/plaza-blocks-launch-review.log`에 있습니다. local 모드로 작업 디렉터리 변경 사항을 유지했으며 자동으로 commit/push하지 않았고 서버도 변경하지 않았습니다.
 
-## 举报页与屏蔽名单视觉重做（2026-09-17）
+## 신고 페이지 및 차단 목록 시각 리뉴얼 (2026-09-17)
 
-只动呈现层，举报/屏蔽的数据流、账号校验、缓存失效与回执语义一律不变：`PlazaModerationModel`、
-`PlazaBlocksController`、`PlazaApi` 和后端没有改动。视觉规则写在
-[V3 设计哲学](v3-design-philosophy.md) 的广场段落，这里只记实现落点与验收。
+표현 계층만 수정했으며 신고/차단의 데이터 흐름, 계정 검증, 캐시 무효화 및 접수 내역 의미는 일절 변경하지 않았습니다: `PlazaModerationModel`, `PlazaBlocksController`, `PlazaApi` 및 백엔드는 수정하지 않았습니다. 시각 규칙은 [V3 디자인 철학](v3-design-philosophy.md)의 광장 절에 기록되어 있으며, 여기서는 구현 지점과 검수 결과만 기록합니다.
 
-新增 `app/src/main/java/ceui/pixiv/plaza/ui/PlazaModerationViews.kt`，放三页共用的 V3 构件：
-17/17/17/7 图标容器、分区标题加「必选 / 选填」小标、单选行末端指示器（`StateListDrawable`：
-未选描边圈 / 选中实心圆加对勾）、86dp 成功徽章、说明卡、等分方格容器、虚线添加槽、首字母头像、
-行内小号胶囊。`PlazaReportFragment` 与 `PlazaBlockedUsersFragment` 只组合这些构件。
+`app/src/main/java/ceui/pixiv/plaza/ui/PlazaModerationViews.kt`를 새로 추가해 세 페이지에서 공용으로 쓰는 V3 컴포넌트를 배치했습니다: 17/17/17/7 아이콘 컨테이너, 섹션 제목 + 「필수 / 선택」 소형 배지, 단일 선택 행 끝단 인디케이터(`StateListDrawable`: 미선택 외곽선 원 / 선택 채워진 원 + 체크표시), 86dp 성공 배지, 안내 카드, 균등 분할 정사각형 그리드 컨테이너, 점선 추가 슬롯, 이니셜 아바타, 행 내부 소형 캡슐. `PlazaReportFragment`와 `PlazaBlockedUsersFragment`는 이 컴포넌트들만 조합해 사용합니다.
 
-- **举报页**：原因行改为连通分段行加末端指示器，`buttonDrawable = null` 去掉系统圆点但仍是
-  `RadioButton`，读屏、分组和 `RadioGroup` 状态恢复不变。补充说明的卡片底挪到外层容器
-  （`plaza_report_details_card`），输入框自身透明，字数计数进卡内右下。证据照片改成三个等分
-  方格，下一个空位就是添加槽（`plaza_report_add_photos` 挪到这个槽上），独立的添加胶囊删除。
-  提交区上方加 hairline。提交成功整页换成成功徽章 + 标题 + 举报编号。
-- **文案**：`plaza_report_{reason,details,photos}_title` 改名为 `*_label` 并去掉括号里的条件，
-  条件改由小标承担；新增 `plaza_report_target_label`、`plaza_form_required`、`plaza_form_optional`、
-  `plaza_report_target_author`（举报作者时不再显示无关的帖子编号），七种语言同步。已无引用的
-  `plaza_report_details` 删除。
-- **屏蔽名单**：新增 `fragment_plaza_blocks.xml`（`plaza_column` 改竖排），列表之上常驻说明卡，
-  空态因此简化为 `plaza_blocks_empty` 一句。条目改成横排：首字母头像 + 用户名/UID + 末端解除胶囊，
-  骨架同步改成同构的行。`PlazaBlockedUserView.onMeasure` 给胶囊设行宽上限（卡内宽度 42%），
-  只改 LayoutParams 字段不调 `setLayoutParams`，量尺寸期间不触发 `requestLayout`，判据不随调整
-  变化所以不会来回翻转。
-- **屏蔽确认弹窗**：内容换成同一套图标容器 + 说明，确认动作用 `ACTION_PROP_POSITIVE`
-  （屏蔽可解除，不是不可逆操作，不用 danger 样式）；错误时状态行转 danger 色。
-- **配色**：说明性正文从主题派生的 `textSecondary` 换成中性 `v3_text_2`。主题色只留给主操作、
-  选中态和图标容器——长段落染成主题色在真机上读起来像链接。
+- **신고 페이지**: 사유 행을 연결형 세그먼트 행 + 끝단 인디케이터로 변경하고, `buttonDrawable = null`로 시스템 원형 버튼을 제거하되 `RadioButton`은 유지하여 스크린 리더, 그룹화 및 `RadioGroup` 상태 복원을 그대로 유지합니다. 추가 설명의 카드 배경은 바깥쪽 컨테이너(`plaza_report_details_card`)로 옮기고 입력창 자체는 투명 처리했으며 글자 수 카운터는 카드 내부 우측 하단으로 넣었습니다. 증거 사진은 3개의 균등 분할 정사각형 칸으로 변경해 다음 빈 자리가 곧 추가 슬롯(`plaza_report_add_photos`를 이 슬롯으로 이동)이 되도록 했고 독립된 추가 캡슐은 삭제했습니다. 제출 영역 위에는 hairline을 추가했습니다. 제출 성공 시 페이지 전체가 성공 배지 + 제목 + 신고 번호로 전환됩니다.
+- **문구**: `plaza_report_{reason,details,photos}_title`을 `*_label`로 개명하고 괄호 안의 조건 표기를 제거해 조건 표기는 소형 배지가 담당하도록 했습니다. `plaza_report_target_label`, `plaza_form_required`, `plaza_form_optional`, `plaza_report_target_author`(작성자 신고 시 무관한 게시글 번호를 더 이상 표시하지 않음)를 추가해 7개 언어에 동기화했습니다. 더 이상 참조되지 않는 `plaza_report_details`는 삭제했습니다.
+- **차단 목록**: `fragment_plaza_blocks.xml`을 추가(`plaza_column`을 세로 배치로 변경)하고 목록 위에 안내 카드를 상시 배치했으며, 이에 따라 빈 상태 문구는 `plaza_blocks_empty` 한 문장으로 단순화했습니다. 항목은 가로 배치(이니셜 아바타 + 사용자 이름/UID + 끝단 해제 캡슐)로 바꾸고 스켈레톤도 동일 구조의 행으로 맞췄습니다. `PlazaBlockedUserView.onMeasure`에서 캡슐의 행 너비 상한(카드 내부 너비의 42%)을 설정할 때 `setLayoutParams`를 호출하지 않고 `LayoutParams` 필드만 수정하여 측정 중 `requestLayout`을 유발하지 않으며, 판정 기준이 조정에 따라 변하지 않으므로 왕복 진동이 발생하지 않습니다.
+- **차단 확인 팝업**: 내용을 동일한 아이콘 컨테이너 + 설명으로 교체하고 확인 동작에는 `ACTION_PROP_POSITIVE`(차단은 해제 가능하므로 비가역 작업이 아니며 danger 스타일을 쓰지 않음)를 적용했습니다. 오류 시 상태 행은 danger 색상으로 전환됩니다.
+- **배색**: 설명성 본문을 테마 파생 `textSecondary`에서 중립 `v3_text_2`로 변경했습니다. 테마 색상은 주 동작, 선택 상태 및 아이콘 컨테이너에만 남겨 긴 문단이 테마 색으로 물들어 실기기에서 링크처럼 보이는 현상을 방지했습니다.
 
-验收：`:app:testGoogleDebugUnitTest --tests 'ceui.pixiv.plaza.ui.*' --tests 'ceui.pixiv.ui.navigation.*'`
-101 项通过；`:app:lintGoogleDebug` 通过，0 error、397 warning，baseline 未改（新增的两条是
-`fragment_plaza_blocks.xml` 的 Overdraw/UselessParent，与既有 `fragment_plaza_feed.xml` 同型）。
-测试同步更新：举报页改为断言卡片容器带主题底、添加槽可点且带无障碍描述、选中后只有一项被选；
-屏蔽条目补断言用户名列在 200% 字体 / 320dp 下仍留得住至少 64dp。
+검수: `:app:testGoogleDebugUnitTest --tests 'ceui.pixiv.plaza.ui.*' --tests 'ceui.pixiv.ui.navigation.*'` 101개 통과; `:app:lintGoogleDebug` 통과, 0 error, 397 warning, baseline 미수정(새로 추가된 2건은 `fragment_plaza_blocks.xml`의 Overdraw/UselessParent로 기존 `fragment_plaza_feed.xml`과 동일 유형). 테스트도 함께 업데이트했습니다: 신고 페이지는 카드 컨테이너의 테마 배경, 추가 슬롯 클릭 가능 여부와 접근성 설명, 선택 후 단 하나의 항목만 선택되는지를 검증하도록 수정했고, 차단 항목에는 200% 글꼴 / 320dp 환경에서도 사용자 이름 열이 최소 64dp 이상 확보되는지 검증하는 단언을 보강했습니다.
 
-Pixel 8 实测（github debug）：举报帖子 / 举报作者两种模式、原因选中态、补充说明与证据格、
-屏蔽名单（含既有记录）在浅色与深色下各截图核对。为了在不发生产举报的前提下打开未导出的
-`TemplateActivity`，构建期临时给它加过 `android:exported="true"`，验完已还原并重装，
-`am start` 现在按预期被 Permission Denial 拒掉。屏蔽确认弹窗因为当前账号的广场列表为空
-（自身 UID 在屏蔽名单里）没有真机路径，只过了编译与单测，未做真机视觉核对。
-未提交任何生产举报，未改动服务器。
+Pixel 8 실측(github debug): 게시글 신고 / 작성자 신고 두 가지 모드, 사유 선택 상태, 추가 설명과 증거 칸, 차단 목록(기존 기록 포함)을 라이트 모드와 다크 모드에서 각각 스크린샷으로 대조 확인했습니다. 프로덕션 신고를 보내지 않고 미내보내기 상태의 `TemplateActivity`를 열기 위해 빌드 시 임시로 `android:exported="true"`를 추가했다가 검증 후 원복하고 재설치했으며, 현재 `am start`는 예상대로 Permission Denial로 거부됩니다. 차단 확인 팝업은 현재 계정의 광장 목록이 비어 있어(자신의 UID가 차단 목록에 있음) 실기기 진입 경로가 없었으므로 컴파일과 단위 테스트만 통과하고 실기기 시각적 대조는 수행하지 못했습니다. 프로덕션 신고는 일절 제출하지 않았으며 서버도 변경하지 않았습니다.
 
-### 本轮 launch review 修掉的四条
+### 이번 라운드 launch review에서 수정한 네 가지
 
-1. **辅助文字对比度不够**：「必选 / 选填」小标、举报对象标签、字数计数、输入框提示原本用
-   `v3_text_3`（33% alpha），合成后实测 **2.05:1**，远低于规范要求的 4.5:1，真机上几乎读不出来。
-   四处改为 `v3_text_2`（约 4.3:1）；规则写回 V3 设计哲学。
-2. **证据缩略图在宽屏上糊**：格子宽度改成跟着列宽走以后，`Glide.override(dp(160))` 这个写死的解码
-   尺寸在 720dp 宽屏列（每格约 220dp）下不够用——审核人员最需要看清的那张图反而是糊的。
-   去掉 override，交给 Glide 按 View 实测尺寸取。
-3. **成功徽章顶角被裁**：徽章转了 -8°，画出来的范围比 layout 框上下各多约 6dp，而父容器默认
-   `clipChildren` + `clipToPadding` 会沿 32dp 顶部 padding 边把那两个角削平。容器关掉两个 clip。
-4. **骨架与真实条目对不齐**：屏蔽名单骨架只算了列表 20dp padding、漏了卡片 16dp padding，
-   解除胶囊比真实位置往右多 16dp，加载完成时会看到它左跳一下。左右各按 36dp 起算。
+1. **보조 텍스트 대비 부족**: 「필수 / 선택」 소형 배지, 신고 대상 라벨, 글자 수 카운터, 입력창 힌트가 원래 `v3_text_3`(33% alpha)을 사용해 합성 후 실측 **2.05:1**로 규범 기준인 4.5:1보다 훨씬 낮아 실기기에서 거의 읽히지 않았습니다. 네 곳 모두 `v3_text_2`(약 4.3:1)로 변경하고 규칙을 V3 디자인 철학에 반영했습니다.
+2. **와이드 화면에서 증거 썸네일 흐림**: 칸 너비가 열 너비를 따르도록 바뀐 뒤 고정 디코딩 크기인 `Glide.override(dp(160))`가 720dp 와이드 화면 열(칸당 약 220dp)에서는 부족해져, 검토자가 가장 선명하게 봐야 할 이미지가 오히려 흐려졌습니다. override를 제거하고 Glide가 View 실측 크기에 맞춰 가져오도록 맡겼습니다.
+3. **성공 배지 상단 모서리 잘림**: 배지가 -8° 회전하면서 실제 그려지는 범위가 layout 박스 위아래로 각각 약 6dp 더 나가는데, 부모 컨테이너의 기본값인 `clipChildren` + `clipToPadding`이 32dp 상단 padding 경계를 따라 그 두 모서리를 깎아냈습니다. 컨테이너에서 두 clip 속성을 껐습니다.
+4. **스켈레톤과 실제 항목 정렬 불일치**: 차단 목록 스켈레톤이 목록의 20dp padding만 계산하고 카드의 16dp padding을 누락하여 해제 캡슐이 실제 위치보다 오른쪽으로 16dp 더 치우쳐 있었고, 로딩 완료 시 왼쪽으로 한 번 튀는 현상이 보였습니다. 좌우 각각 36dp부터 계산하도록 수정했습니다.
 
-修完重跑：`compileGoogleDebugKotlin` 通过，101 项测试通过，`lintGoogleDebug` 0 error / 397 warning
-（baseline 未改）。Pixel 8 复验三张证据照片在去掉 override 后正常加载、小标与计数已能读清。
-成功徽章仍没有真机路径（要真发一条生产举报才到得了），裁切修复只有代码层依据。
+수정 후 재실행: `compileGoogleDebugKotlin` 통과, 101개 테스트 통과, `lintGoogleDebug` 0 error / 397 warning(baseline 미수정). Pixel 8 재검증에서 override 제거 후 증거 사진 3장이 정상 로드되고 소형 배지와 카운터가 선명하게 읽히는 것을 확인했습니다. 성공 배지는 여전히 실기기 진입 경로가 없어(실제 프로덕션 신고를 1건 보내야 도달 가능) 잘림 수정은 코드 레벨 근거만 확보했습니다.

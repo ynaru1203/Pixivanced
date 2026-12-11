@@ -1,30 +1,30 @@
-name: 🐞 Bug report / 问题反馈
-description: Report a bug / 至少不应该是这样…
+name: 🐞 Bug report / 버그 제보
+description: Report a bug / 예상과 다르게 동작하는 문제를 제보합니다
 labels: [bug]
 body:
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Acknowledgements / 确认事项
-      description: I acknowledge these / 我确认以下事项
+      label: Acknowledgements / 확인 사항
+      description: I acknowledge these / 아래 사항을 확인했습니다
       options:
-        - label: I have updated to the latest version of the app / 已经更新到最新版
+        - label: I have updated to the latest version of the app / 최신 버전으로 업데이트했습니다
           required: true
-        - label: I have tried the FAQ / 试过FAQ了. [FAQ](https://github.com/CeuiLiSA/Pixiv-Shaft/blob/master/FAQ.md)
+        - label: I have tried the FAQ / FAQ를 확인했습니다. [FAQ](https://github.com/ynaru1203/Pixivanced/blob/classic/FAQ.md)
           required: true
-        - label: I have searched the existing issues and this is new ticket **NOT** a duplicate or related to another issue / 搜索过其他issue，确实不是重复问题
+        - label: I have searched the existing issues and this is a new ticket **NOT** a duplicate or related to another issue / 기존 이슈를 검색했고 중복되지 않은 새 제보입니다
           required: true
-        - label: I will fill out the title and the information in this template / 填好标题和内容
+        - label: I will fill out the title and the information in this template / 제목과 본문 항목을 충실히 작성하겠습니다
           required: true
 
   - type: markdown
     attributes:
       value: |
-        Device information / 设备信息
+        Device information / 기기 정보
   - type: input
-    id: shaft-version
+    id: pixivanced-version
     attributes:
-      label: Shaft app version
+      label: Pixivanced app version
     validations:
       required: true
   - type: input
@@ -43,17 +43,17 @@ body:
   - type: checkboxes
     id: network-info
     attributes:
-      label: Network information (if necessary) / 如果需要（无法看图之类），请提交网络信息
+      label: Network information (if necessary) / 네트워크 정보 (이미지 로딩 등 문제 시 작성)
       options:
-        - label: Can directly access to pixiv website / 可直接访问网页版pixiv
-        - label: Use proxy / 使用了代理
-        - label: Settings-Direct open enabled / 开启直连
-        - label: Settings-Use pixivcat enabled / 开启使用pixivcat代理
+        - label: Can directly access pixiv website / pixiv 웹페이지에 직접 접속 가능
+        - label: Use proxy / 프록시(VPN) 사용 중
+        - label: Settings - Direct connection enabled / 설정 - 직접 연결 사용 켜짐
+        - label: Settings - Use PixivCat enabled / 설정 - PixivCat 프록시 사용 켜짐
 
   - type: textarea
     id: reproduce-steps
     attributes:
-      label: Steps to reproduce / 复现步骤
+      label: Steps to reproduce / 재현 방법
       placeholder: |
         Example:
           1. First step
@@ -65,7 +65,7 @@ body:
   - type: textarea
     id: expected-behavior
     attributes:
-      label: Expected behavior / 期望行为
+      label: Expected behavior / 기대 동작
       description: Describe what should have happened
     validations:
       required: true
@@ -73,7 +73,7 @@ body:
   - type: textarea
     id: actual-behavior
     attributes:
-      label: Actual behavior / 实际行为
+      label: Actual behavior / 실제 동작
       description: Describe what happens instead
     validations:
       required: true
@@ -81,12 +81,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Provide a logcat record (if necessary) / 如果需要，请提交日志
+        Provide a logcat record (if necessary) / 필요 시 logcat 로그를 첨부해 주세요
         You can collect it by using the [following app](https://play.google.com/store/apps/details?id=com.dp.logcatapp) and [instruction](https://help.getpocket.com/article/1073-retrieving-a-pocket-crash-log-on-android)
 
   - type: textarea
     id: other-details
     attributes:
-      label: Other details / 其它细节
+      label: Other details / 기타 사항
       placeholder: |
         Additional details and attachments.

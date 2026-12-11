@@ -7,7 +7,7 @@
     <string name="referral_heading">앱 추천 프로그램</string>
     <string name="referral_intro">추천 미션을 완료하면 PRO 또는 MAX 체험권을 받습니다.</string>
     <string name="referral_hero_tag">PRO / MAX 7일 체험권</string>
-    <string name="referral_hero_title">Pixiv-Shaft를 추천하고\nPRO 체험권 받기</string>
+    <string name="referral_hero_title">Pixivanced를 추천하고\nPRO 체험권 받기</string>
     <string name="referral_hero_body">친구를 초대하거나 앱 추천 콘텐츠를 게시하세요.\n해당 미션을 완료하면 받을 수 있습니다.</string>
     <string name="referral_invite_action">친구 초대</string>
     <string name="referral_hero_note">첫 초대가 조건을 충족하면\n두 사람 모두 PRO 7일</string>
@@ -64,7 +64,7 @@
     <string name="referral_status_claimed">보상이 보관함에 저장되었습니다</string>
     <string name="referral_how">완료 조건</string>
     <string name="referral_preview_notice">현재는 기능 미리보기입니다. 미션과 보상은 예시이며 계정 혜택에 영향을 주지 않습니다.</string>
-    <string name="referral_rejected_note">보완 필요: Pixiv-Shaft 이름을 명확히 표시하고, 유효한 앱 다운로드 링크와 프로그램 보상 설명을 추가해 주세요.</string>
+    <string name="referral_rejected_note">보완 필요: Pixivanced 이름을 명확히 표시하고, 유효한 앱 다운로드 링크와 프로그램 보상 설명을 추가해 주세요.</string>
     <string name="referral_review_note">영업일 기준 2일 이내에 결과를 안내할 예정이며, 심사 통과 후 보상을 받을 수 있습니다. 현재는 데모 심사입니다.</string>
     <string name="referral_form_title">추천 콘텐츠 제출</string>
     <string name="referral_form_lead">공개 링크와 콘텐츠 설명을 입력해 주세요. 심사는 영업일 기준 2일 이내에 완료될 예정입니다.</string>
@@ -107,7 +107,7 @@
     <string name="referral_ok">확인</string>
     <string name="referral_action_unavailable">상태가 변경되었습니다. 페이지로 돌아가 확인해 주세요.</string>
     <string name="referral_invite_title_task">첫 친구 초대</string>
-    <string name="referral_invite_title">친구를 Pixiv-Shaft에 초대</string>
+    <string name="referral_invite_title">친구를 Pixivanced에 초대</string>
     <string name="referral_invite_lead">첫 초대가 조건을 충족하면 두 사람 모두 PRO 7일을 받습니다.\n친구는 신규 사용자여야 하며 결제는 필요하지 않습니다.</string>
     <string name="referral_invite_benefit">두 사람 모두 PRO 7일</string>
     <string name="referral_invite_condition_task">첫 유효 초대만 해당합니다. 친구의 결제는 필요하지 않으며 신규 사용자는 한 명의 초대자에게만 연결할 수 있습니다. 링크 복사만 하거나 다운로드 후 사용하지 않으면 완료로 인정되지 않습니다.</string>
@@ -127,7 +127,7 @@
     <string name="referral_material3">03 / 친구 초대</string>
     <string name="referral_material3_desc">앱의 용도를 소개하고 초대 링크와 이용 조건을 첨부하세요.</string>
     <string name="referral_copy_template">추천 게시물 개요 복사</string>
-    <string name="referral_template">Pixiv-Shaft 사용 후기\n기능: [실제로 써 본 기능]\n사용감: [장점, 아쉬운 점, 어울리는 사람]\n스크린샷: [앱 화면 첨부]\n다운로드: [공식 다운로드 또는 내 초대 링크]\n이벤트 안내: App 추천 프로그램에서 심사를 통과하면 멤버십 체험권을 받습니다.</string>
+    <string name="referral_template">Pixivanced 사용 후기\n기능: [실제로 써 본 기능]\n사용감: [장점, 아쉬운 점, 어울리는 사람]\n스크린샷: [앱 화면 첨부]\n다운로드: [공식 다운로드 또는 내 초대 링크]\n이벤트 안내: App 추천 프로그램에서 심사를 통과하면 멤버십 체험권을 받습니다.</string>
     <string name="referral_week_caption">7일 이용</string>
     <string name="referral_day_unit">일</string>
     <string name="referral_pass_badge">PRO</string>
@@ -135,18 +135,18 @@
     <string name="referral_invite_category">친구 초대</string>
     <string name="referral_invite_description">친구가 앱을 설치하고 이용 조건을 충족하면 두 사람 모두 PRO 7일을 받습니다.</string>
     <string name="referral_invite_caption">이용 조건을 충족한 친구</string>
-    <string name="referral_invite_steps">앱을 사용해 본 적이 없는 친구에게 Pixiv-Shaft 전용 초대 링크를 공유하세요.\n친구가 앱을 설치하고 로그인한 후 직접 초대를 연결하고, %1$d일 이내에 서로 다른 날짜에 %2$d일 동안 핵심 기능을 사용하며 북마크를 한 번 이상 해야 합니다.\n시스템 확인을 통과하면 나와 친구가 각각 7일 체험권을 받습니다.</string>
+    <string name="referral_invite_steps">앱을 사용해 본 적이 없는 친구에게 Pixivanced 전용 초대 링크를 공유하세요.\n친구가 앱을 설치하고 로그인한 후 직접 초대를 연결하고, %1$d일 이내에 서로 다른 날짜에 %2$d일 동안 핵심 기능을 사용하며 북마크를 한 번 이상 해야 합니다.\n시스템 확인을 통과하면 나와 친구가 각각 7일 체험권을 받습니다.</string>
     <string name="referral_recommend_title">앱 추천 게시물 작성</string>
     <string name="referral_recommend_category">콘텐츠 추천</string>
     <string name="referral_recommend_description">이용 후기에 앱 스크린샷과 다운로드 링크를 첨부하세요. 심사를 통과하면 PRO 7일을 받을 수 있습니다.</string>
     <string name="referral_recommend_caption">앱 추천 게시물 심사</string>
-    <string name="referral_recommend_steps">홍보를 허용하는 소셜 플랫폼이나 공개 커뮤니티에 Pixiv-Shaft 앱 추천 게시물을 작성하세요.\n앱 이름, 100자 이상의 실제 이용 후기, 앱 기능 스크린샷 1장, 공식 다운로드 또는 전용 초대 링크를 포함하세요.\n보상 관계를 밝히고 게시물의 공개 링크를 제출하세요. 심사 통과 후 수령할 수 있으며 좋아요 수나 팔로워 수 조건은 없습니다.</string>
+    <string name="referral_recommend_steps">홍보를 허용하는 소셜 플랫폼이나 공개 커뮤니티에 Pixivanced 앱 추천 게시물을 작성하세요.\n앱 이름, 100자 이상의 실제 이용 후기, 앱 기능 스크린샷 1장, 공식 다운로드 또는 전용 초대 링크를 포함하세요.\n보상 관계를 밝히고 게시물의 공개 링크를 제출하세요. 심사 통과 후 수령할 수 있으며 좋아요 수나 팔로워 수 조건은 없습니다.</string>
     <string name="referral_recommend_condition">소개가 사실에 부합하는지, 다운로드 링크가 유효한지, 콘텐츠가 원본이며 공개적으로 접근 가능한지 확인합니다. 영업일 기준 2일 이내에 결과를 안내할 예정입니다.</string>
     <string name="referral_tutorial_title">앱 사용 가이드 게시</string>
     <string name="referral_tutorial_category">사용 가이드</string>
     <string name="referral_tutorial_description">글이나 영상으로 설치와 사용법을 소개하세요. 승인되면 MAX 7일.</string>
     <string name="referral_tutorial_caption">앱 가이드 심사</string>
-    <string name="referral_tutorial_steps">Pixiv-Shaft가 누구에게 적합한지, 다운로드와 설치 방법, 핵심 기능 하나의 실제 사용법을 소개하세요.\n직접 작성한 이미지 포함 글(300자 이상 및 앱 사용 스크린샷 3장) 또는 60초 이상의 앱 시연 영상을 게시하세요.\n공식 다운로드 또는 전용 초대 링크를 첨부하고 보상 관계를 밝힌 뒤 공개 링크를 제출하여 심사를 받으세요.</string>
+    <string name="referral_tutorial_steps">Pixivanced가 누구에게 적합한지, 다운로드와 설치 방법, 핵심 기능 하나의 실제 사용법을 소개하세요.\n직접 작성한 이미지 포함 글(300자 이상 및 앱 사용 스크린샷 3장) 또는 60초 이상의 앱 시연 영상을 게시하세요.\n공식 다운로드 또는 전용 초대 링크를 첨부하고 보상 관계를 밝힌 뒤 공개 링크를 제출하여 심사를 받으세요.</string>
     <string name="referral_tutorial_condition">플랫폼 제한이 없으며 긍정적인 평가나 좋아요 수를 요구하지 않습니다. 가이드는 사실에 부합하고 재현 가능해야 하며 추천 게시물 미션과 같은 콘텐츠를 사용할 수 없습니다. 영업일 기준 2일 이내에 결과를 안내할 예정입니다.</string>
     <string name="referral_circle_title">활동 중인 친구 3명 초대</string>
     <string name="referral_circle_category">꾸준한 이용</string>
@@ -194,7 +194,7 @@
     <string name="referral_error_not_ready">아직 수령 조건을 충족하지 않았습니다. 미션 진행도를 확인하세요.</string>
     <string name="referral_error_pending">이 콘텐츠는 심사 중이며 심사 기간에는 수정할 수 없습니다.</string>
     <string name="referral_error_self">자신의 초대 코드는 사용할 수 없습니다.</string>
-    <string name="referral_invite_share_text">Pixiv-Shaft로 pixiv 일러스트를 보고 있어요. 추천합니다.\n이 링크로 설치해서 평소처럼 쓰면 서로 7일 PRO 체험을 받습니다:\n%1$s\n(초대 코드: %2$s — 설치 후 앱에서 입력하세요.)</string>
+    <string name="referral_invite_share_text">Pixivanced로 pixiv 일러스트를 보고 있어요. 추천합니다.\n이 링크로 설치해서 평소처럼 쓰면 서로 7일 PRO 체험을 받습니다:\n%1$s\n(초대 코드: %2$s — 설치 후 앱에서 입력하세요.)</string>
     <string name="referral_loading">불러오는 중…</string>
     <string name="referral_retry">다시 시도</string>
     <string name="referral_task_disabled">이번 회차에는 이 미션이 열려 있지 않습니다.</string>

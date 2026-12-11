@@ -1,4 +1,4 @@
 interface:
-  display_name: "Genupdate · Pixiv-Shaft 发版"
-  short_description: "Pixiv-Shaft 发版：版本、精简日志、标签与 CI 自动发布"
-  default_prompt: "使用 $genupdate，按 Pixiv-Shaft 当前发版流程准备版本和精简更新日志，并完成已授权的发布步骤。"
+  display_name: "Genupdate · Pixivanced 릴리스"
+  short_description: "Pixivanced 릴리스: 버전, 요약 변경 로그, 태그 및 CI 자동 배포"
+  default_prompt: "$genupdate를 사용하여 Pixivanced의 현재 릴리스 절차에 따라 버전과 요약 변경 로그를 준비하고 승인된 배포 단계를 완료하세요."

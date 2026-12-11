@@ -24,26 +24,26 @@ import ceui.pixiv.snapshot.AutoSnapshotQuota;
 public class Settings {
 
     //只包含1P图片的下载路径
-    public static final String FILE_PATH_SINGLE = PathUtils.getExternalPicturesPath() + "/ShaftImages";
-    public static final String FILE_PATH_NOVEL = PathUtils.getExternalDownloadsPath() + "/ShaftNovels";
-    public static final String FILE_PATH_SINGLE_R18 = PathUtils.getExternalPicturesPath() + "/ShaftImages-R18";
+    public static final String FILE_PATH_SINGLE = PathUtils.getExternalPicturesPath() + "/PixivancedImages";
+    public static final String FILE_PATH_NOVEL = PathUtils.getExternalDownloadsPath() + "/PixivancedNovels";
+    public static final String FILE_PATH_SINGLE_R18 = PathUtils.getExternalPicturesPath() + "/PixivancedImages-R18";
 
     //下载的GIF 压缩包存放在这里
     public static final String FILE_GIF_PATH = PathUtils.getExternalDownloadsPath();
 
     //log日志，
-    public static final String FILE_LOG_PATH = PathUtils.getExternalDownloadsPath() + "/ShaftFiles";
+    public static final String FILE_LOG_PATH = PathUtils.getExternalDownloadsPath() + "/PixivancedFiles";
 
     //下载的GIF 压缩包解压之后的结果存放在这里
     public static final String FILE_GIF_CHILD_PATH = PathUtils.getExternalAppCachePath();
 
     //已制作好的GIF存放在这里
-    public static final String FILE_GIF_RESULT_PATH = PathUtils.getExternalPicturesPath() + "/ShaftGIFs";
+    public static final String FILE_GIF_RESULT_PATH = PathUtils.getExternalPicturesPath() + "/PixivancedGIFs";
 
     //WEB下载
-    public static final String WEB_DOWNLOAD_PATH = PathUtils.getExternalPicturesPath() + "/ShaftWeb";
+    public static final String WEB_DOWNLOAD_PATH = PathUtils.getExternalPicturesPath() + "/PixivancedWeb";
 
-    public static final String FILE_PATH_BACKUP = PathUtils.getExternalDownloadsPath() + "/ShaftBackups";
+    public static final String FILE_PATH_BACKUP = PathUtils.getExternalDownloadsPath() + "/PixivancedBackups";
 
     private int themeIndex;
 

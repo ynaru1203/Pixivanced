@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-accent="violet">
+<html lang="ko" data-theme="light" data-accent="violet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shaft · 平板画廊设计</title>
+<title>Pixivanced · 태블릿 갤러리 디자인</title>
 <link rel="stylesheet" href="style.css">
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -20,36 +20,36 @@
 <symbol id="book" viewBox="0 0 24 24"><path d="M4 4h6l2 2 2-2h6v16h-6l-2 1-2-1H4ZM12 6v15"/></symbol>
 </defs></svg>
 <div class="app">
- <nav class="rail" aria-label="主导航">
-  <a href="index.html" class="brand" aria-label="Shaft 首页">s<span>•</span></a>
+ <nav class="rail" aria-label="주 내비게이션">
+  <a href="index.html" class="brand" aria-label="Pixivanced 홈">p<span>•</span></a>
   <div class="destinations">
-   <button class="nav active" data-route="推荐" aria-current="page"><svg><use href="#spark"/></svg><span>推荐</span></button>
-   <button class="nav" data-route="发现"><svg><use href="#compass"/></svg><span>发现</span></button>
-   <button class="nav" data-route="动态"><svg><use href="#activity"/></svg><span>动态</span></button>
+   <button class="nav active" data-route="추천" aria-current="page"><svg><use href="#spark"/></svg><span>추천</span></button>
+   <button class="nav" data-route="발견"><svg><use href="#compass"/></svg><span>발견</span></button>
+   <button class="nav" data-route="피드"><svg><use href="#activity"/></svg><span>피드</span></button>
    <div class="rail-line"></div>
-   <button class="nav" data-route="收藏"><svg><use href="#heart"/></svg><span>收藏</span></button>
-   <button class="nav" id="downloads"><svg><use href="#download"/></svg><span>下载</span></button>
+   <button class="nav" data-route="컬렉션"><svg><use href="#heart"/></svg><span>컬렉션</span></button>
+   <button class="nav" id="downloads"><svg><use href="#download"/></svg><span>다운로드</span></button>
   </div>
-  <div class="rail-bottom"><button class="icon" id="theme" aria-label="切换深浅主题"><svg><use href="#moon"/></svg></button><button class="avatar" id="account" aria-label="原型说明">S</button></div>
+  <div class="rail-bottom"><button class="icon" id="theme" aria-label="라이트/다크 테마 전환"><svg><use href="#moon"/></svg></button><button class="avatar" id="account" aria-label="프로토타입 안내">P</button></div>
  </nav>
  <div class="workspace">
-  <header class="topbar"><div class="wordmark">Pixiv-Shaft</div><label class="search"><svg><use href="#search-icon"/></svg><input id="search" type="search" placeholder="搜索作品、标签或作品 ID" aria-label="搜索示例作品"><kbd>/</kbd></label><button class="concept" id="preview-settings">预览设置</button></header>
+  <header class="topbar"><div class="wordmark">Pixivanced</div><label class="search"><svg><use href="#search-icon"/></svg><input id="search" type="search" placeholder="작품, 태그 또는 작품 ID 검색" aria-label="예시 작품 검색"><kbd>/</kbd></label><button class="concept" id="preview-settings">미리보기 설정</button></header>
   <div class="content" id="content">
    <main class="feed" id="feed">
-    <div class="page-heading"><div><div class="eyebrow" id="eyebrow">ARTWORK FEED</div><h1 id="page-title">推荐作品</h1><p id="subtitle">浏览作品，选择后查看详情。</p></div><div class="density"><svg><use href="#grid"/></svg><select id="density" aria-label="图片密度"><option value="normal">舒适</option><option value="compact">紧凑</option><option value="large">大图</option></select></div></div>
-    <div class="filterbar"><div class="tabs" role="group" aria-label="作品排序"><button class="tab active" data-tab="全部">为你推荐</button><button class="tab" data-tab="热门">热门作品</button></div><span class="count" id="count"></span></div>
-    <div class="chips" role="group" aria-label="作品标签"><button class="chip active" data-tag="全部">全部</button><button class="chip" data-tag="风景">风景</button><button class="chip" data-tag="人物">人物</button><button class="chip" data-tag="幻想">幻想</button><span class="quiet">本地示例</span></div>
+    <div class="page-heading"><div><div class="eyebrow" id="eyebrow">ARTWORK FEED</div><h1 id="page-title">추천 작품</h1><p id="subtitle">작품을 둘러보고 선택해 상세 정보를 확인하세요.</p></div><div class="density"><svg><use href="#grid"/></svg><select id="density" aria-label="이미지 밀도"><option value="normal">보통</option><option value="compact">조밀하게</option><option value="large">큰 이미지</option></select></div></div>
+    <div class="filterbar"><div class="tabs" role="group" aria-label="작품 정렬"><button class="tab active" data-tab="전체">맞춤 추천</button><button class="tab" data-tab="인기">인기 작품</button></div><span class="count" id="count"></span></div>
+    <div class="chips" role="group" aria-label="작품 태그"><button class="chip active" data-tag="전체">전체</button><button class="chip" data-tag="풍경">풍경</button><button class="chip" data-tag="인물">인물</button><button class="chip" data-tag="판타지">판타지</button><span class="quiet">로컬 예시</span></div>
     <div class="preview-state" id="preview-state" role="status" hidden></div>
     <div class="gallery" id="gallery"></div>
-    <div class="empty" id="empty" hidden><svg><use href="#heart"/></svg><h2>暂无作品</h2><p>可清除筛选或查看全部作品。</p><button class="v3-button tonal" id="clear-filters">查看全部作品</button></div>
-    <footer><a href="magazine.html">发现页原型 ↗</a> <span>本地交互原型 · 标题与分类为演示数据</span></footer>
+    <div class="empty" id="empty" hidden><svg><use href="#heart"/></svg><h2>작품이 없습니다</h2><p>필터를 초기화하거나 전체 작품을 확인해 보세요.</p><button class="v3-button tonal" id="clear-filters">전체 작품 보기</button></div>
+    <footer><a href="magazine.html">발견 페이지 프로토타입 ↗</a> <span>로컬 인터랙티브 프로토타입 · 제목과 분류는 데모 데이터입니다</span></footer>
    </main>
-   <aside class="detail" id="detail" aria-label="作品详情" hidden></aside>
+   <aside class="detail" id="detail" aria-label="작품 상세 정보" hidden></aside>
   </div>
  </div>
 </div>
-<dialog class="viewer" id="viewer" aria-label="作品查看器"><div class="viewer-top"><span id="viewer-title"></span><button class="icon" id="exit-viewer" aria-label="退出沉浸看图"><svg><use href="#close"/></svg></button></div><div class="viewer-canvas"><img id="viewer-image" alt="作品大图"></div><div class="viewer-bottom"><button class="icon" id="prev" aria-label="上一幅"><svg class="reverse"><use href="#arrow"/></svg></button><span id="viewer-index"></span><button class="icon" id="next" aria-label="下一幅"><svg><use href="#arrow"/></svg></button><button id="zoom" class="pill">放大</button></div></dialog>
-<dialog class="info-dialog" id="info" aria-label="预览设置"><button id="close-info" class="icon close-info" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="info-body"></div></dialog>
+<dialog class="viewer" id="viewer" aria-label="작품 뷰어"><div class="viewer-top"><span id="viewer-title"></span><button class="icon" id="exit-viewer" aria-label="전체 화면 보기 종료"><svg><use href="#close"/></svg></button></div><div class="viewer-canvas"><img id="viewer-image" alt="작품 큰 이미지"></div><div class="viewer-bottom"><button class="icon" id="prev" aria-label="이전 작품"><svg class="reverse"><use href="#arrow"/></svg></button><span id="viewer-index"></span><button class="icon" id="next" aria-label="다음 작품"><svg><use href="#arrow"/></svg></button><button id="zoom" class="pill">확대</button></div></dialog>
+<dialog class="info-dialog" id="info" aria-label="미리보기 설정"><button id="close-info" class="icon close-info" aria-label="닫기"><svg><use href="#close"/></svg></button><div id="info-body"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="preview.js"></script><script src="data.js"></script><script src="app.js"></script>
 </body></html>

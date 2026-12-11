@@ -43,7 +43,7 @@ class NovelSeriesMergeTemplateTest {
     @Test fun `default merge template reproduces the legacy series filename`() {
         val t = Template.compile(DefaultTemplates.NOVEL_SERIES)
         assertEquals(
-            "Shaft/Novels/NovelSeries_987654_Chapter_1~12_My Series.txt",
+            "Pixivanced/Novels/NovelSeries_987654_Chapter_1~12_My Series.txt",
             t.render(mergeMeta(), "txt", OFF).joinTo(),
         )
     }
@@ -157,7 +157,7 @@ class NovelSeriesMergeTemplateTest {
 
         val bySeries = ConfigPresets.bySeries(images, downloads)
         assertEquals(
-            "Shaft/Novels/[?series:{series}/{series_order} ]{title} {id}.txt",
+            "Pixivanced/Novels/[?series:{series}/{series_order} ]{title} {id}.txt",
             bySeries.resolve(Bucket.Novel).template,
         )
         assertEquals(images, bySeries.resolve(Bucket.Illust).storage)
@@ -176,7 +176,7 @@ class NovelSeriesMergeTemplateTest {
         val preview = TemplateSamples.preview(DefaultTemplates.NOVEL_SERIES, Bucket.NovelSeries)
         assertTrue(preview is TemplateSamples.Preview.Ok)
         assertEquals(
-            "Shaft/Novels/NovelSeries_1234567_Chapter_1~12_Example Series.txt",
+            "Pixivanced/Novels/NovelSeries_1234567_Chapter_1~12_Example Series.txt",
             (preview as TemplateSamples.Preview.Ok).cleaned.joinTo(),
         )
     }

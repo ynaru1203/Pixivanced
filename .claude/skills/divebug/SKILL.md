@@ -1,159 +1,159 @@
 ---
 name: divebug
-description: "[Pixiv-Shaft] 拿到一个 bug（issue 链接 / issue 号 / 崩溃栈）后的完整闭环：拉全 issue → 定位代码路径 → 钉死 root cause → 最小最佳实践修复 → 编译校验 → 按项目约定 commit/push → 收尾报告（并把一句中文摘要钉到状态栏）。当用户丢来一个 bug 让你「理解这个 bug，找到 root cause，最佳实践修复」时使用。"
+description: "[Pixivanced] 버그(이슈 링크 / 이슈 번호 / 크래시 스택)를 받았을 때의 전체 해결 사이클: 이슈 전체 조회 → 코드 경로 추적 → 근본 원인 확정 → 최소 모범 사례 수정 → 빌드 검증 → 프로젝트 규칙에 따른 commit/push → 마무리 보고(및 상태 표시줄에 한 줄 요약 고정). 사용자가 버그를 전달하며 '이 버그를 이해하고 근본 원인을 찾아 모범 사례로 수정'해 달라고 할 때 사용합니다."
 ---
 
-# /divebug — 一个 bug 的完整下潜
+# /divebug — 버그 완전 분석 및 수정
 
-形状：**拉全 → 看懂 → 钉死 → 最小修 → 校验 → 落地 → 汇报**。
+흐름: **전체 조회 → 이해 → 원인 확정 → 최소 수정 → 검증 → 반영 → 보고**.
 
-每一步都能悄无声息地糊过去，这个 skill 的全部价值就是**拒绝跳步**。
+모든 단계는 슬쩍 건너뛸 수 있지만, 이 skill의 존재 이유 전부는 **단계를 건너뛰지 않는 것**입니다.
 
-约束（项目偏好，别违反）：
-- **直接 push 到 `classic`**，不开 PR、不开 feature branch（和 `/genupdate` 一致）
-- commit message 用中文：`fix(scope): 一句话说清改了什么 (#N)`，scope 照抄 git log 里已有的（`image` / `download` / `net` / `novel` / `user` / `chat` / `search` / `lint` / `res` …）
-- **改动范围必须等于 bug 范围**，不夹带顺手重构
+제약 사항(프로젝트 선호 사항이므로 위반하지 마세요):
+- **`classic`에 직접 push**하며 PR이나 feature branch를 열지 않습니다(`/genupdate`와 동일)
+- 커밋 메시지는 `fix(scope): 변경 내용을 한 줄로 설명 (#N)` 형식으로 작성하며, scope는 git log에 있는 기존 값(`image` / `download` / `net` / `novel` / `user` / `chat` / `search` / `lint` / `res` …)을 그대로 따릅니다
+- **변경 범위는 반드시 버그 범위와 일치**해야 하며, 겸사겸사 리팩토링을 끼워 넣지 않습니다
 
 ---
 
-## Phase 1 — 把 issue 拉全
+## Phase 1 — 이슈 전체 조회
 
-别只信标题，也别只信最后一条评论。
+제목만 믿지 말고, 마지막 댓글만 믿지도 마세요.
 
 ```bash
-gh issue view <N> --repo CeuiLiSA/Pixiv-Shaft --json title,body,state,createdAt,labels,comments
+gh issue view <N> --repo ynaru1203/Pixivanced --json title,body,state,createdAt,labels,comments
 ```
 
-- **读 body**，不是读标题。复现步骤、期望 vs 实际、截图、崩溃栈全在 body 里。
-- **读评论，但要分辨噪音**。路人评论经常在描述*另一个*问题；**原报告人的 body 才是唯一事实源**。
-- **截图必须看**：`curl -sL <url> -o /tmp/divebug-<N>-1.png` 然后用 `Read` 打开。视觉证据经常直接推翻文字描述。
-- **崩溃栈要看清是哪个变体**：`applicationIdSuffix` 是 `.cshaft` = debug 包，`.pshaft` = release 包；`IS_LITE` 为 true 表示 google(Play) 渠道。
-- **记下报告人的 app 版本**。对着一个早就修过的版本报 bug 是常态 —— 先 `git log --oneline <tag>..HEAD -- <相关目录>` 看看是不是已经修了。
-- issue 也可能其实是个外部 PR（本仓有活跃外部贡献者）。是 PR 就走 `gh pr view <N>`，先看它的 diff 再决定是补它还是自己重写。
+- **제목이 아니라 body를 읽으세요.** 재현 단계, 기대 동작 vs 실제 동작, 스크린샷, 크래시 스택이 모두 body에 있습니다.
+- **댓글도 읽되 노이즈를 구분하세요.** 지나가던 사용자의 댓글은 종종 *다른* 문제를 설명합니다. **원래 보고자의 body만이 유일한 사실 출처**입니다.
+- **스크린샷은 반드시 확인하세요**: `curl -sL <url> -o /tmp/divebug-<N>-1.png`로 내려받은 뒤 `Read`로 열어 보세요. 시각적 증거가 텍스트 설명을 정면으로 뒤집는 경우가 많습니다.
+- **크래시 스택에서 어떤 빌드 변형인지 확인하세요**: `applicationId`가 `com.pixivanced.app.debug`(또는 기본 suffix `.cshaft`)면 debug 빌드, `com.pixivanced.app`(또는 `.pshaft`)면 release 빌드이며, `IS_LITE`가 true면 google(Play) 채널입니다.
+- **보고자의 앱 버전을 기록하세요.** 이미 오래전에 수정된 버전에 대해 버그를 보고하는 경우가 흔하므로 먼저 `git log --oneline <tag>..HEAD -- <관련 디렉터리>`로 이미 수정되었는지 확인하세요.
+- 이슈가 사실은 외부 PR일 수도 있습니다(이 저장소에는 활발한 외부 기여자가 있습니다). PR이면 `gh pr view <N>`으로 diff를 먼저 확인한 뒤 보완할지 직접 다시 작성할지 결정하세요.
 
-body 稀到没法动手（只有一句「用不了」）→ **停下来问清楚**，不要猜着修。
+body가 너무 부실해서 손을 댈 수 없다면(「안 돼요」 한 마디뿐인 경우) → **멈추고 명확히 물어보세요**. 추측으로 수정하지 마세요.
 
-**把一句中文摘要钉到状态栏。** 读完 issue 后，写一句「症状」（不是 root cause）到 `/tmp/divebug-summary-<N>.txt`，一行、≤ 30 字左右、大白话：
+**상태 표시줄에 한 줄 요약을 고정하세요.** 이슈를 다 읽은 뒤, (근본 원인이 아닌) 「증상」을 30자 안팎의 쉬운 말로 한 줄 작성해 `/tmp/divebug-summary-<N>.txt`에 저장하세요:
 
 ```bash
-echo '旧版下载的图片在新版里识别不出已下载状态' > /tmp/divebug-summary-953.txt
+echo '구버전에서 다운로드한 이미지를 신버전에서 다운로드 완료로 인식하지 못함' > /tmp/divebug-summary-953.txt
 ```
 
-`statusline.sh` 会把它显示成状态栏第一行（绿色），第二行是可点的 issue 链接 —— 整个 run 里「我在修什么」都摆在眼前。
+`statusline.sh`가 이를 상태 표시줄 첫 번째 줄(초록색)에 표시하고, 두 번째 줄에는 클릭 가능한 이슈 링크를 보여줍니다 — 전체 실행 내내 「지금 무엇을 고치고 있는지」가 눈앞에 보입니다.
 
 ---
 
-## Phase 2 — 追代码路径
+## Phase 2 — 코드 경로 추적
 
-定位到**产生症状的那一行 file:line**。不要从架构推，要从真实代码推。
+**증상을 일으키는 바로 그 `file:line`**을 찾아내세요. 아키텍처에서 추론하지 말고 실제 코드에서 추적하세요.
 
-- grep 截图里的用户可见文案（`画师ID:`、报错文案、日志行），或 body 里提到的 `strings.xml` key / resource id。
-- 从「功能入口 → 渲染 → 行为」一路跟到底，别停在入口。
-- **⚠️ 本项目有 V2 / V3 两套 UI 并存，先搞清用户在哪一套上。** 这是本仓最高频的误修来源：
-  - 老那套在 `ceui/lisa/`（`UActivity`、`FragmentSingleIllust`…），新那套在 `ceui/pixiv/`（`UserActivityV3`、`ArtworkV3Fragment`、`ui/search/v3/`…）
-  - 路由开关是 `Shaft.sSettings.isUseArtworkV3`（例：`app/src/main/java/ceui/lisa/activities/UActivity.kt:134` 命中就直接转 `UserActivityV3` 并 `finish()`）
-  - 用户截图长什么样、有没有说「新界面/旧界面」，决定你该改哪棵树。**两棵都有同样的 bug 是常态 —— 见 Phase 3。**
-- 涉及文案改动时记得 `values-en / -ja / -ko / -ru / -tr / -zh-rTW` 这几套 locale，`scripts/find_missing_used_strings.py` 能帮你查漏。
-
----
-
-## Phase 3 — 钉死 root cause
-
-**动手之前，先用一句话把 root cause 说出来**：*「`file.kt:LINE` 用 Y 做了 X，但 Y 在 Z 情况下是错的。」*
-
-说不出这句话，就是还没找到，继续 Phase 2。
-
-- **读这几行的 git 历史**：`git log -L /pattern/,+5:<file>` 或 `git log --oneline -- <file>`。上一次「修复」引入本次 bug 是常态；知道它当时在修什么，才不会把*上一个* bug 修回来。
-- **找同模式的姐妹文件。** copy-paste 的 UI 代码里跨文件传播是默认情况：
-  - V2 有 → 去 V3 找同名对应物（反之亦然）
-  - 一个 holder / fragment / adapter 有 → grep 出所有兄弟一起看
-  - **一次 commit 修全部实例**。修一半 = 用户第二次来报同一个 bug。
-- 看 memory（`MEMORY.md`）里有没有约束这次修法的项目惯例。
+- 스크린샷에 보이는 사용자 노출 문구(`画师ID:`, 에러 문구, 로그 라인)나 body에 언급된 `strings.xml` key / resource id를 grep하세요.
+- 「기능 진입점 → 렌더링 → 동작」까지 끝까지 따라가세요. 진입점에서 멈추지 마세요.
+- **⚠️ 이 프로젝트는 V2 / V3 두 세트의 UI가 공존하므로 사용자가 어느 쪽에 있는지 먼저 파악하세요.** 이 저장소에서 가장 잦은 오수정 원인입니다:
+  - 구버전은 `ceui/lisa/`(`UActivity`, `FragmentSingleIllust`…), 신버전은 `ceui/pixiv/`(`UserActivityV3`, `ArtworkV3Fragment`, `ui/search/v3/`…)에 있습니다.
+  - 라우팅 스위치는 `Shaft.sSettings.isUseArtworkV3`입니다(예: `app/src/main/java/ceui/lisa/activities/UActivity.kt:134`에서 조건에 맞으면 즉시 `UserActivityV3`로 전환하고 `finish()`합니다).
+  - 사용자 스크린샷의 모습이나 「신규 UI/구 UI」 언급 여부에 따라 어느 트리를 수정할지 결정합니다. **양쪽 트리에 모두 같은 버그가 있는 경우가 흔합니다 — Phase 3을 참고하세요.**
+- 문구 수정이 포함될 때는 `values-en / -ja / -ko / -ru / -tr / -zh-rTW` 로케일 세트를 확인하세요. `scripts/find_missing_used_strings.py`로 누락을 찾을 수 있습니다.
 
 ---
 
-## Phase 4 — 最小修复
+## Phase 3 — 근본 원인 확정
 
-修复的尺寸要等于 bug 的尺寸。
+**손을 대기 전에, 먼저 한 문장으로 근본 원인을 말로 정리하세요**: *「`file.kt:LINE`에서 Y를 사용해 X를 처리하지만, Z 상황에서 Y가 잘못된다.」*
 
-- **不夹带顺手重构。** 一个 commit 只讲一件事。
-- **优先删掉坏代码，而不是给它打补丁。** 某个 Span / fallback / 分支就是 bug 源头且没有明确价值 → 删。视觉结果等价 + 代码更少 + 少一个未来的回归点。
-- **删代码就顺手删掉随之失效的 import / 变量**，别留半截清理。
-- **别为了修一行 bug 新造 feature flag / 抽象层 / helper。**
-- **别给「不该发生」的路径加 try-catch 兜底** —— 那是把下一个 bug 藏起来。本仓已经吃过一次「兜底吞异常」的教训（见 `fix(net): review 回补——守卫挂最外层、放行 CancellationException`），要兜就兜在正确的层，且**永远放行 `CancellationException`**。
-- 调平台 API 时注意 `minSdk 24 / compileSdk 36`：**lint 的 `NewApi` 是 fatal**，越版本调用在编译期无感、只在老机器上炸成 `NoSuchMethodError`。
+이 문장을 말할 수 없다면 아직 찾지 못한 것이므로 Phase 2를 계속하세요.
+
+- **해당 줄들의 git 히스토리를 읽으세요**: `git log -L /pattern/,+5:<file>` 또는 `git log --oneline -- <file>`. 이전의 「수정」이 이번 버그를 유입시킨 경우가 흔합니다. 그때 무엇을 고치려 했는지 알아야 *이전* 버그를 다시 되살리지 않습니다.
+- **같은 패턴의 자매 파일을 찾으세요.** copy-paste된 UI 코드에서는 파일 간 전파가 기본입니다:
+  - V2에 있으면 → V3에서 같은 이름의 대응 파일을 찾으세요(반대도 마찬가지).
+  - 하나의 holder / fragment / adapter에 있으면 → 모든 형제 파일을 grep해서 함께 확인하세요.
+  - **한 번의 commit으로 모든 인스턴스를 수정하세요.** 절반만 고치면 사용자가 두 번째로 같은 버그를 다시 보고하게 됩니다.
+- memory(`MEMORY.md`)에 이번 수정 방식과 관련된 프로젝트 관례가 있는지 확인하세요.
 
 ---
 
-## Phase 5 — 校验
+## Phase 4 — 최소 수정
 
-Agent shell 里 `gradlew` 大概率找不到 Java，先给它一个 JDK：
+수정의 크기는 버그의 크기와 같아야 합니다.
+
+- **겸사겸사 리팩토링을 끼워 넣지 마세요.** 하나의 commit은 한 가지 일만 다룹니다.
+- **패치를 덧대기보다 망가진 코드를 삭제하는 것을 우선하세요.** 특정 Span / fallback / 분기가 버그의 원인이고 명확한 가치가 없다면 → 삭제하세요. 시각적 결과는 동일하고 + 코드는 더 적어지며 + 미래의 회귀 지점도 하나 줄어듭니다.
+- **코드를 삭제할 때는 그로 인해 불필요해진 import / 변수도 함께 지우세요.** 반쪽짜리 정리를 남기지 마세요.
+- **한 줄짜리 버그를 고치려고 새 feature flag / 추상화 계층 / helper를 만들지 마세요.**
+- **「발생해서는 안 되는」 경로에 try-catch 방어 코드를 추가하지 마세요** — 그건 다음 버그를 숨기는 행위입니다. 이 저장소는 이미 「예외를 삼키는 방어 코드」로 한 번 크게 덴 적이 있습니다(`fix(net): review 回补——守卫挂最外层、放行 CancellationException` 참고). 방어해야 한다면 올바른 계층에서 처리하고, **항상 `CancellationException`은 통과시키세요**.
+- 플랫폼 API를 호출할 때는 `minSdk 24 / compileSdk 36`을 주의하세요: **lint의 `NewApi`는 fatal**이며, 버전이 높은 API 호출은 컴파일 타임에는 아무 표시가 나지 않다가 구형 기기에서만 `NoSuchMethodError`로 터집니다.
+
+---
+
+## Phase 5 — 검증
+
+Agent shell에서 `gradlew`가 Java를 찾지 못할 가능성이 크므로 먼저 JDK를 지정하세요:
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ```
 
-按改动性质选（github 渠道 = 用户实际装的那个）：
+변경 성격에 따라 선택하세요(github 채널 = 사용자가 실제로 설치하는 빌드):
 
-| 改了什么 | 跑什么 |
+| 수정한 내용 | 실행할 명령 |
 |---|---|
-| 任何 Kotlin/Java 代码 | `./gradlew :app:compileGithubDebugKotlin` |
-| 碰了平台 API / 新 framework 调用 | 追加 `./gradlew :app:lintGithubDebug`（`NewApi` fatal，存量在 `lint-baseline.xml`） |
-| 纯逻辑（下载/网络/feed/websocket 等有测试覆盖的） | `./gradlew :app:testGithubDebugUnitTest`，并考虑**补一个复现该 bug 的测试** |
-| 纯 UI / 布局 | 编译过 ≠ 长得对 —— **明确告诉用户你没有真机渲染验证过** |
+| 모든 Kotlin/Java 코드 | `./gradlew :app:compileGithubDebugKotlin` |
+| 플랫폼 API / 새 framework 호출을 건드린 경우 | `./gradlew :app:lintGithubDebug` 추가 실행(`NewApi` fatal, 기존 항목은 `lint-baseline.xml`에 있음) |
+| 순수 로직(다운로드/네트워크/feed/websocket 등 테스트가 있는 영역) | `./gradlew :app:testGithubDebugUnitTest`, 그리고 **해당 버그를 재현하는 테스트 추가** 고려 |
+| 순수 UI / 레이아웃 | 컴파일 통과 ≠ 화면이 제대로 보임 — **사용자에게 실기기 렌더링 검증을 하지 못했음을 명확히 알리세요** |
 
-提交前 `git diff` 自己的改动，专门找：误碰的无关文件、忘删的调试 log、漏清的 import。
+커밋 전에 자신의 변경 사항을 `git diff`로 확인하여, 실수로 건드린 무관한 파일, 지우지 않은 디버그 로그, 정리하지 않은 import가 있는지 집중 점검하세요.
 
 ---
 
-## Phase 6 — 落地
+## Phase 6 — 반영
 
 ```bash
-git status                       # 先看有没有无关的脏文件
-git add <file1> <file2>          # 按显式路径 stage,永远不要 git add -A
-git commit -m "fix(scope): 中文一句话 (#N)"   # 末尾带 Co-Authored-By,见全局约定
+git status                       # 먼저 무관한 dirty 파일이 있는지 확인
+git add <file1> <file2>          # 명시적 경로로 stage, 절대 git add -A 사용 금지
+git commit -m "fix(scope): 한 줄 요약 (#N)"   # 끝에 Co-Authored-By 포함, 전역 규칙 참고
 git push origin classic
 ```
 
-- **`git add -A` 会把用户手上的在做工作静默打包进你的 bugfix commit。** 显式路径，每次。
-- **commit subject 里带上 issue 号** `(#N)`，GitHub 才会自动关联。
-- **不 amend 已 push 的 commit**。修错了就再推一个。
-- **不用 `--no-verify` 绕 hook**，hook 挂了就去修 hook。
-- 修完想让用户装包验证 → 让他本机 build，**不要替他跑 `assembleGithubRelease`**（耗时长 + 签名钥匙在他手里，和 `/genupdate` 同一条约定）。
+- **`git add -A`는 사용자가 작업 중이던 내용을 조용히 버그 수정 커밋에 함께 묶어 버립니다.** 매번 명시적 경로를 사용하세요.
+- **commit 제목에 이슈 번호 `(#N)`을 포함해야** GitHub에서 자동으로 연결됩니다.
+- **이미 push한 commit을 amend하지 마세요.** 잘못 고쳤으면 새 커밋을 다시 push하세요.
+- **`--no-verify`로 hook을 우회하지 마세요.** hook이 실패하면 hook 문제를 고치세요.
+- 수정 후 사용자에게 설치해서 검증받으려면 → 사용자가 로컬에서 빌드하도록 안내하세요. **`assembleGithubRelease`를 대신 실행하지 마세요**(시간이 오래 걸리고 + 서명 키가 사용자에게 있음, `/genupdate`와 동일한 규칙).
 
 ---
 
-## Phase 7 — 收尾报告
+## Phase 7 — 마무리 보고
 
-一次 run 结束时，给一个一眼能看完的落地小结，顺序固定：
+한 번의 실행이 끝나면 한눈에 읽히는 고정 순서의 결과 요약을 제공하세요:
 
-1. **一句话 root cause**（`file:line` + 为什么错）
-2. **改了哪些文件**，姐妹文件是一起修了还是确认过不受影响
-3. **校验状态**：哪个 gradle 任务绿了；UI 改动要明写「未真机渲染验证」
-4. **落地位置**：`已 push → classic @ <短 sha>`；没推就写 `未推送（原因）`，不要留空
-5. **最后一行**，单独一行，完整可点的 issue 链接（不要写成裸 `#N`，不可点）：
+1. **한 줄 근본 원인**(`file:line` + 왜 잘못되었는지)
+2. **수정한 파일 목록**, 자매 파일도 함께 고쳤는지 또는 영향이 없음을 확인했는지
+3. **검증 상태**: 어떤 gradle 작업이 통과했는지; UI 변경은 「실기기 렌더링 검증 미실시」를 명시
+4. **반영 위치**: `push 완료 → classic @ <짧은 sha>`; push하지 않았다면 `미푸시(사유)`를 적고 비워두지 않음
+5. **마지막 줄**에는 단독 줄로 클릭 가능한 전체 이슈 링크(클릭되지 않는 단순 `#N`으로 쓰지 마세요):
 
 ```
-🔗 https://github.com/CeuiLiSA/Pixiv-Shaft/issues/953
+🔗 https://github.com/ynaru1203/Pixivanced/issues/953
 ```
 
 ---
 
-## 反模式（都踩过）
+## 안티패턴(모두 겪어본 실수들)
 
-- 「标题说 X 坏了，那我修 X」—— 不读 body 的话，X 可能只是报告人描述的真问题 Y 的下游表现。
-- 「最新那条评论说 Z」—— 非报告人的评论基本都是另一件事。以 body 为准。
-- 「这 bug 只在一个文件里」—— copy-paste 的 UI 几乎一定有孪生兄弟，**必 grep**。V2/V3 两套树尤其如此。
-- 只修了 V3 忘了 V2（或反过来），用户一关 `isUseArtworkV3` 就复现。
-- 为了「保留原设计意图」而选了个别扭的修法 —— 有时候原设计本身就是 bug，删掉才是修。
-- 把 bugfix 和本地在做的改动一起 commit。`git diff --stat` 先看，只 stage 自己的。
-- 加个 catch 把异常吞掉当修复。
+- 「제목에 X가 망가졌다고 하니 X를 고치자」 — body를 읽지 않으면 X는 보고자가 설명한 진짜 문제 Y의 하위 증상일 뿐일 수 있습니다.
+- 「최신 댓글에 Z라고 적혀 있네」 — 보고자가 아닌 사람의 댓글은 대부분 다른 이야기입니다. body를 기준으로 삼으세요.
+- 「이 버그는 이 파일 하나에만 있을 거야」 — copy-paste된 UI에는 거의 반드시 쌍둥이 형제가 있으므로 **반드시 grep**하세요. V2/V3 두 트리는 특히 그렇습니다.
+- V3만 고치고 V2를 잊거나(또는 그 반대로 해서) 사용자가 `isUseArtworkV3`를 끄면 바로 재현되는 경우.
+- 「원래 설계 의도를 보존」하려고 어색한 우회 수정을 선택하는 경우 — 때로는 원래 설계 자체가 버그이며 삭제하는 것이 올바른 수정입니다.
+- 버그 수정과 로컬에서 진행 중이던 작업을 함께 commit하는 것. `git diff --stat`을 먼저 확인하고 자신의 파일만 stage하세요.
+- catch를 추가해 예외를 삼켜버리고 수정했다고 치는 것.
 
 ---
 
-## 卡住了
+## 막혔을 때
 
-两种情况值得**停下来问**，而不是硬猜：
+억지로 추측하지 말고 **멈춰서 물어봐야 할** 두 가지 상황:
 
-1. **复现不出 body 里描述的路径** —— 问用户走的哪个 UI 入口、V2 还是 V3、哪个渠道/版本号。
-2. **找到了坏的那一行，但判断不出正确值该是什么** —— 别推一个猜测。要么问，要么推一个**只加日志的诊断 commit**，让下一份 bug 报告带更多数据回来。
+1. **body에 설명된 경로가 재현되지 않을 때** — 사용자에게 어떤 UI 진입점을 탔는지, V2인지 V3인지, 어떤 채널/버전 번호인지 물어보세요.
+2. **잘못된 줄을 찾았지만 올바른 값이 무엇이어야 할지 판단할 수 없을 때** — 추측을 push하지 마세요. 물어보거나 **로그만 추가하는 진단 commit**을 push하여 다음 버그 리포트에서 더 많은 데이터를 확보하세요.

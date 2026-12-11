@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pixiv Shaft — UI Mockup</title>
+<title>Pixivanced — UI 목업</title>
 <style>
 /* =============================================
-   PIXIV SHAFT — INTERACTIVE UI MOCKUP
-   Design System & Prototype
+   PIXIVANCED — 인터랙티브 UI 목업
+   디자인 시스템 및 프로토타입
    ============================================= */
 
-/* --- 1. Design Tokens --- */
+/* --- 1. 디자인 토큰 --- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -62,11 +62,10 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur: 200ms;
   --dur-slow: 350ms;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
 }
 
-/* --- 2. Dark Mode --- */
+/* --- 2. 다크 모드 --- */
 :root.dark {
   --bg: #0e0e12;
   --bg-elevated: #18181f;
@@ -89,7 +88,7 @@
   --primary-bg-strong: rgba(104,107,221,0.22);
 }
 
-/* --- 3. Body --- */
+/* --- 3. 기본 레이아웃 --- */
 body {
   font-family: var(--font-sans);
   background:
@@ -104,7 +103,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* --- 4. Sidebar --- */
+/* --- 4. 사이드바 --- */
 #sidebar {
   width: var(--sidebar-w);
   min-width: var(--sidebar-w);
@@ -205,7 +204,7 @@ body {
   width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
 }
 
-/* Sidebar footer */
+/* 사이드바 하단 */
 .sb-footer {
   padding: 12px 16px 4px;
   border-top: 1px solid var(--border);
@@ -257,7 +256,7 @@ body {
   font-size: 10px; font-weight: 600;
 }
 
-/* --- 5. Hamburger (mobile) --- */
+/* --- 5. 햄버거 메뉴 (모바일) --- */
 #hamburger {
   display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
   width: 40px; height: 40px; border-radius: var(--r-sm);
@@ -282,7 +281,7 @@ body {
   #main { width: 100%; }
 }
 
-/* --- 6. Main Area --- */
+/* --- 6. 메인 영역 --- */
 #main {
   flex: 1; display: flex; align-items: center; justify-content: center;
   height: 100vh; overflow: auto; padding: 20px;
@@ -292,7 +291,7 @@ body {
   transition: background var(--dur) var(--ease);
 }
 
-/* --- 7. Phone Frame --- */
+/* --- 7. 디바이스 프레임 --- */
 .phone {
   width: var(--phone-w); height: var(--phone-h);
   border-radius: var(--phone-r); background: var(--bg);
@@ -307,7 +306,7 @@ body {
 .phone.visible { display: block; animation: phoneIn var(--dur-slow) var(--ease) both; }
 @keyframes phoneIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } }
 
-/* Dynamic Island */
+/* 다이내믹 아일랜드 */
 .phone::before {
   content: ''; position: absolute;
   top: 11px; left: 50%; transform: translateX(-50%);
@@ -321,7 +320,7 @@ body {
   position: relative;
 }
 
-/* Home indicator */
+/* 홈 인디케이터 */
 .phone > .screen::after {
   content: ''; position: absolute; bottom: 6px; left: 50%;
   transform: translateX(-50%);
@@ -329,7 +328,7 @@ body {
   background: var(--text-01); opacity: 0.15; z-index: 50;
 }
 
-/* --- 8. Status Bar --- */
+/* --- 8. 상태 바 --- */
 .sbar {
   height: var(--statusbar-h); display: flex;
   align-items: flex-end; justify-content: space-between;
@@ -339,7 +338,7 @@ body {
 .sbar-icons { display: flex; align-items: center; gap: 5px; }
 .sbar-icons svg { width: 16px; height: 16px; fill: var(--text-01); }
 
-/* --- 9. Navigation Bar --- */
+/* --- 9. 내비게이션 바 --- */
 .navbar {
   height: var(--navbar-h); display: flex; align-items: center;
   padding: 0 16px; gap: 12px; flex-shrink: 0;
@@ -357,7 +356,7 @@ body {
 }
 .nav-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-/* --- 10. Sub Tabs --- */
+/* --- 10. 서브 탭 --- */
 .sub-tabs {
   display: flex; gap: 0; padding: 0 16px;
   border-bottom: 1px solid var(--border); flex-shrink: 0;
@@ -371,14 +370,14 @@ body {
 .sub-tab:hover { color: var(--text-02); }
 .sub-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-/* --- 11. Content Area --- */
+/* --- 11. 콘텐츠 영역 --- */
 .content {
   flex: 1; overflow-y: auto; padding: 12px 16px 16px;
   -webkit-overflow-scrolling: touch;
 }
 .content::-webkit-scrollbar { display: none; }
 
-/* --- 12. Bottom Tab Bar --- */
+/* --- 12. 하단 탭 바 --- */
 .tab-bar {
   display: flex; align-items: center; justify-content: space-around;
   padding: 6px 0 2px;
@@ -399,7 +398,7 @@ body {
 .tab-item.active .ti-icon svg { stroke-width: 2.2; }
 .tab-item .ti-text { font-size: 10px; font-weight: 600; }
 
-/* --- 13. Cards --- */
+/* --- 13. 카드 --- */
 .card {
   background: var(--surface); border-radius: var(--r-md);
   box-shadow: var(--shadow-xs); overflow: hidden;
@@ -408,7 +407,7 @@ body {
 }
 .card:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
-/* --- 14. Waterfall Grid --- */
+/* --- 14. 워터폴 그리드 --- */
 .waterfall { column-count: 2; column-gap: 10px; }
 .wf-card {
   break-inside: avoid; margin-bottom: 10px;
@@ -449,7 +448,7 @@ body {
 .wf-heart { font-size: 14px; color: var(--bookmark-off); cursor: pointer; line-height: 1; }
 .wf-heart.liked { color: var(--bookmark); }
 
-/* --- 15. Art Gradients (illustration placeholders) --- */
+/* --- 15. 일러스트 그라데이션 (플레이스홀더) --- */
 .art { position: relative; }
 .g1 { background: linear-gradient(135deg, #667eea, #764ba2); }
 .g2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
@@ -468,12 +467,12 @@ body {
 .g15 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
 .g16 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
 
-/* Height utilities */
+/* 높이 유틸리티 */
 .h120 { height: 120px; } .h140 { height: 140px; } .h160 { height: 160px; }
 .h180 { height: 180px; } .h200 { height: 200px; } .h220 { height: 220px; }
 .h240 { height: 240px; } .h260 { height: 260px; } .h280 { height: 280px; }
 
-/* --- 16. List Items --- */
+/* --- 16. 리스트 아이템 --- */
 .list-item {
   display: flex; align-items: center; gap: 12px;
   padding: 12px 14px; background: var(--surface);
@@ -492,7 +491,7 @@ body {
 .list-item .li-sub { font-size: 12px; color: var(--text-03); margin-top: 2px; }
 .list-item .li-end { font-size: 12px; color: var(--text-03); flex-shrink: 0; }
 
-/* --- 17. Tags --- */
+/* --- 17. 태그 --- */
 .tag-flow { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
   padding: 5px 12px; border-radius: var(--r-full);
@@ -507,11 +506,11 @@ body {
   border: 1px solid var(--border); color: var(--text-02);
 }
 
-/* --- 18. Progress Bar --- */
+/* --- 18. 진행률 바 --- */
 .progress { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .progress-fill { height: 100%; border-radius: 2px; background: var(--primary); transition: width var(--dur-slow) var(--ease); }
 
-/* --- 19. Settings Menu --- */
+/* --- 19. 설정 메뉴 --- */
 .menu-group {
   background: var(--surface); border-radius: var(--r-md);
   box-shadow: var(--shadow-xs); margin-bottom: 12px; overflow: hidden;
@@ -533,7 +532,7 @@ body {
 .menu-row .mr-value { font-size: 13px; color: var(--text-03); }
 .menu-row .mr-arrow { color: var(--text-03); font-size: 14px; }
 
-/* --- 20. Inputs --- */
+/* --- 20. 입력 필드 --- */
 .input-field {
   width: 100%; height: 48px; border-radius: var(--r-md);
   border: 1.5px solid var(--border); padding: 0 16px;
@@ -549,7 +548,7 @@ body {
   display: block; margin-bottom: 6px;
 }
 
-/* --- 21. Buttons --- */
+/* --- 21. 버튼 --- */
 .btn-primary {
   width: 100%; height: 48px; border-radius: var(--r-xl);
   background: var(--primary); color: white; border: none;
@@ -580,14 +579,14 @@ body {
   font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
 }
 
-/* --- 22. Section Label --- */
+/* --- 22. 섹션 라벨 --- */
 .section-label {
   font-size: 11px; font-weight: 700; color: var(--text-03);
   text-transform: uppercase; letter-spacing: 0.8px;
   margin: 16px 0 8px; padding: 0 2px;
 }
 
-/* --- 23. Horizontal Scroll --- */
+/* --- 23. 가로 스크롤 --- */
 .h-scroll {
   display: flex; gap: 10px; overflow-x: auto;
   padding: 4px 2px 4px; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
@@ -596,7 +595,7 @@ body {
 }
 .h-scroll::-webkit-scrollbar { display: none; }
 
-/* --- 24. Splash / Auth Screen --- */
+/* --- 24. 스플래시 / 로그인 화면 --- */
 .auth-screen {
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -1383,7 +1382,7 @@ body {
   border-radius: 24px;
 }
 
-/* --- 25. Gallery Mode --- */
+/* --- 25. 갤러리 모드 --- */
 #main.gallery .phone {
   display: block !important;
   flex-shrink: 0;
@@ -1403,7 +1402,7 @@ body {
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* --- 26. Screen Transition --- */
+/* --- 26. 화면 전환 애니메이션 --- */
 .phone .screen-inner {
   animation: screenFadeIn var(--dur-slow) var(--ease) both;
 }
@@ -1412,7 +1411,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- 27. Utility --- */
+/* --- 27. 유틸리티 클래스 --- */
 .flex { display: flex; }
 .flex-col { display: flex; flex-direction: column; }
 .flex-center { display: flex; align-items: center; justify-content: center; }
@@ -1426,18 +1425,18 @@ body {
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-navigate] { cursor: pointer; }
 
-/* --- 28. Print --- */
+/* --- 28. 인쇄 --- */
 @media print {
   #sidebar, #hamburger, #sidebar-overlay { display: none !important; }
   #main { padding: 0; }
   .phone { box-shadow: 0 0 0 1px #ccc !important; page-break-inside: avoid; margin: 16px; }
 }
 
-/* --- 29. Responsive Gallery Zoom --- */
+/* --- 29. 반응형 갤러리 줌 --- */
 #main.gallery.zoom-sm .phone { transform: scale(0.6); transform-origin: top center; }
 #main.gallery.zoom-md .phone { transform: scale(0.8); transform-origin: top center; }
 
-/* --- 30. Global Visual Refresh --- */
+/* --- 30. 전역 비주얼 리프레시 --- */
 #sidebar {
   background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,247,252,0.92));
   backdrop-filter: blur(22px);
@@ -1701,71 +1700,71 @@ body {
 </head>
 <body>
 
-<!-- Mobile hamburger -->
+<!-- 모바일 햄버거 메뉴 -->
 <button id="hamburger" onclick="toggleSidebar()">&#9776;</button>
 <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-<!-- ==================== SIDEBAR ==================== -->
+<!-- ==================== 사이드바 ==================== -->
 <aside id="sidebar">
   <div class="sb-brand">
-    <div class="sb-logo">S</div>
-    <div class="sb-brand-text">Pixiv Shaft <small>UI Mockup</small></div>
+    <div class="sb-logo">P</div>
+    <div class="sb-brand-text">Pixivanced <small>UI 목업</small></div>
   </div>
 
   <div class="sb-search">
     <span class="sb-search-icon">&#128269;</span>
-    <input type="text" id="sb-filter" placeholder="Filter screens..." oninput="filterScreens(this.value)">
+    <input type="text" id="sb-filter" placeholder="화면 검색..." oninput="filterScreens(this.value)">
   </div>
 
   <div class="sb-gallery" data-screen="__all__">
-    &#9638; Show All Screens <span class="sb-count" id="screen-count"></span>
+    &#9638; 모든 화면 보기 <span class="sb-count" id="screen-count"></span>
   </div>
 
   <div class="sb-nav" id="sb-nav">
     <div class="sb-section" data-section="onboarding">
-      <div class="sb-section-title" onclick="toggleSection(this)">Onboarding <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">온보딩 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item active" data-screen="splash"><span class="dot" style="background:var(--primary)"></span> Splash</div>
-        <div class="sb-item" data-screen="login"><span class="dot" style="background:var(--primary)"></span> Login</div>
+        <div class="sb-item active" data-screen="splash"><span class="dot" style="background:var(--primary)"></span> 스플래시</div>
+        <div class="sb-item" data-screen="login"><span class="dot" style="background:var(--primary)"></span> 로그인</div>
       </div>
     </div>
     <div class="sb-section" data-section="home">
-      <div class="sb-section-title" onclick="toggleSection(this)">Home <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">홈 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item" data-screen="recommend"><span class="dot" style="background:var(--success)"></span> Recommend</div>
-        <div class="sb-item" data-screen="discover"><span class="dot" style="background:var(--success)"></span> Discover</div>
-        <div class="sb-item" data-screen="following"><span class="dot" style="background:var(--success)"></span> Following</div>
+        <div class="sb-item" data-screen="recommend"><span class="dot" style="background:var(--success)"></span> 추천</div>
+        <div class="sb-item" data-screen="discover"><span class="dot" style="background:var(--success)"></span> 발견</div>
+        <div class="sb-item" data-screen="following"><span class="dot" style="background:var(--success)"></span> 팔로잉</div>
       </div>
     </div>
     <div class="sb-section" data-section="browse">
-      <div class="sb-section-title" onclick="toggleSection(this)">Browse <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">탐색 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item" data-screen="search"><span class="dot" style="background:var(--info)"></span> Search</div>
-        <div class="sb-item" data-screen="ranking"><span class="dot" style="background:var(--info)"></span> Ranking</div>
-        <div class="sb-item" data-screen="trending"><span class="dot" style="background:var(--info)"></span> Trending Tags</div>
+        <div class="sb-item" data-screen="search"><span class="dot" style="background:var(--info)"></span> 검색</div>
+        <div class="sb-item" data-screen="ranking"><span class="dot" style="background:var(--info)"></span> 랭킹</div>
+        <div class="sb-item" data-screen="trending"><span class="dot" style="background:var(--info)"></span> 인기 태그</div>
       </div>
     </div>
     <div class="sb-section" data-section="content">
-      <div class="sb-section-title" onclick="toggleSection(this)">Content <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">콘텐츠 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item" data-screen="illust-detail"><span class="dot" style="background:var(--warning)"></span> Illust Detail</div>
-        <div class="sb-item" data-screen="user-profile"><span class="dot" style="background:var(--warning)"></span> User Profile</div>
-        <div class="sb-item" data-screen="novel-reader"><span class="dot" style="background:var(--warning)"></span> Novel Reader</div>
+        <div class="sb-item" data-screen="illust-detail"><span class="dot" style="background:var(--warning)"></span> 일러스트 상세</div>
+        <div class="sb-item" data-screen="user-profile"><span class="dot" style="background:var(--warning)"></span> 작가 프로필</div>
+        <div class="sb-item" data-screen="novel-reader"><span class="dot" style="background:var(--warning)"></span> 소설 리더</div>
       </div>
     </div>
     <div class="sb-section" data-section="library">
-      <div class="sb-section-title" onclick="toggleSection(this)">Library <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">보관함 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item" data-screen="bookmarks"><span class="dot" style="background:#E91E63"></span> Bookmarks</div>
-        <div class="sb-item" data-screen="downloads"><span class="dot" style="background:#E91E63"></span> Downloads</div>
-        <div class="sb-item" data-screen="history"><span class="dot" style="background:#E91E63"></span> History</div>
+        <div class="sb-item" data-screen="bookmarks"><span class="dot" style="background:#E91E63"></span> 북마크</div>
+        <div class="sb-item" data-screen="downloads"><span class="dot" style="background:#E91E63"></span> 다운로드</div>
+        <div class="sb-item" data-screen="history"><span class="dot" style="background:#E91E63"></span> 열람 기록</div>
       </div>
     </div>
     <div class="sb-section" data-section="prefs">
-      <div class="sb-section-title" onclick="toggleSection(this)">Preferences <span class="chev">&#9660;</span></div>
+      <div class="sb-section-title" onclick="toggleSection(this)">환경설정 <span class="chev">&#9660;</span></div>
       <div class="sb-items">
-        <div class="sb-item" data-screen="settings"><span class="dot" style="background:var(--text-03)"></span> Settings</div>
-        <div class="sb-item" data-screen="theme"><span class="dot" style="background:var(--text-03)"></span> Theme Picker</div>
+        <div class="sb-item" data-screen="settings"><span class="dot" style="background:var(--text-03)"></span> 설정</div>
+        <div class="sb-item" data-screen="theme"><span class="dot" style="background:var(--text-03)"></span> 테마 선택</div>
       </div>
     </div>
   </div>
@@ -1773,19 +1772,19 @@ body {
   <div class="sb-footer">
     <div class="sb-themes" id="theme-dots"></div>
     <div class="sb-dark-toggle" id="dark-toggle" onclick="toggleDark()">
-      <span id="dark-label">Dark Mode</span>
+      <span id="dark-label">다크 모드</span>
       <div class="toggle-track"><div class="toggle-thumb"></div></div>
     </div>
     <div class="sb-shortcuts">
-      <kbd>&#8592;</kbd><kbd>&#8594;</kbd> Navigate &nbsp; <kbd>D</kbd> Dark mode &nbsp; <kbd>G</kbd> Gallery
+      <kbd>&#8592;</kbd><kbd>&#8594;</kbd> 이동 &nbsp; <kbd>D</kbd> 다크 모드 &nbsp; <kbd>G</kbd> 전체 보기
     </div>
   </div>
 </aside>
 
-<!-- ==================== MAIN ==================== -->
+<!-- ==================== 메인 ==================== -->
 <main id="main">
 
-<!-- SVG Icon Sprite -->
+<!-- SVG 아이콘 스프라이트 -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
@@ -1813,220 +1812,220 @@ body {
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 
-<!-- Status bar template reused via JS -->
+<!-- JS에서 재사용하는 상태 바 템플릿 -->
 
-<!-- ========== SCREEN: SPLASH ========== -->
-<div class="phone no-tab visible" id="screen-splash" data-label="Splash">
+<!-- ========== 화면: 스플래시 ========== -->
+<div class="phone no-tab visible" id="screen-splash" data-label="스플래시">
   <div class="screen">
     <div class="splash-stage">
       <div class="splash-orbit o1"></div>
       <div class="splash-orbit o2"></div>
       <div class="splash-wordmark">Illustration Engine</div>
-      <div class="splash-badge"><span style="font-size:40px;font-weight:800;color:#fff;">S</span></div>
-      <div class="splash-title">Pixiv Shaft</div>
-      <div class="splash-subtitle">Collect, discover and read through a richer Pixiv client experience with a more editorial visual tone.</div>
+      <div class="splash-badge"><span style="font-size:40px;font-weight:800;color:#fff;">P</span></div>
+      <div class="splash-title">Pixivanced</div>
+      <div class="splash-subtitle">더 깊이 있는 에디토리얼 무드로 일러스트를 수집하고, 발견하고, 감상하는 새로운 Pixiv 경험.</div>
       <div class="splash-loader"></div>
-      <div class="splash-footer"><span>v4.4.3</span><span>Launching</span></div>
+      <div class="splash-footer"><span>v4.4.3</span><span>실행 중</span></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: LOGIN ========== -->
-<div class="phone no-tab" id="screen-login" data-label="Login">
+<!-- ========== 화면: 로그인 ========== -->
+<div class="phone no-tab" id="screen-login" data-label="로그인">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
     <div class="content auth-screen auth-premium">
       <div class="auth-hero">
-        <div class="auth-chip">Private Beta Access</div>
+        <div class="auth-chip">프라이빗 베타 액세스</div>
         <div class="auth-brand">
-          <div class="auth-brand-mark">S</div>
+          <div class="auth-brand-mark">P</div>
           <div class="auth-brand-copy">
-            <small>Welcome back</small>
-            <strong>Log Into Your Gallery</strong>
-            <p>Sync bookmarks, curated follows and reading history across your Pixiv workflow.</p>
+            <small>다시 오신 것을 환영합니다</small>
+            <strong>나만의 갤러리 로그인</strong>
+            <p>북마크, 팔로우 작가, 열람 기록을 Pixivanced 워크플로우에 안전하게 동기화하세요.</p>
           </div>
         </div>
       </div>
       <div class="auth-panel">
         <div class="input-stack" style="margin-bottom:14px;">
-          <label class="input-label">Email or Pixiv ID</label>
+          <label class="input-label">이메일 또는 Pixiv ID</label>
           <input class="input-field" placeholder="user@example.com">
         </div>
         <div class="input-stack" style="margin-bottom:8px;">
-          <label class="input-label">Password</label>
+          <label class="input-label">비밀번호</label>
           <input class="input-field" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" value="password123">
         </div>
         <div style="text-align:right;margin-bottom:18px;">
-          <span style="font-size:12px;color:var(--primary);font-weight:700;cursor:pointer;">Forgot Password?</span>
+          <span style="font-size:12px;color:var(--primary);font-weight:700;cursor:pointer;">비밀번호를 잊으셨나요?</span>
         </div>
-        <button class="btn-primary" data-navigate="recommend">Sign In</button>
+        <button class="btn-primary" data-navigate="recommend">로그인</button>
         <div style="text-align:center;color:var(--text-03);font-size:12px;margin:18px 0 14px;position:relative;">
-          <span style="background:rgba(255,255,255,0.9);padding:0 12px;position:relative;z-index:1;">or continue with</span>
+          <span style="background:rgba(255,255,255,0.9);padding:0 12px;position:relative;z-index:1;">또는 다음으로 계속</span>
           <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(104,107,221,0.1);"></div>
         </div>
         <div class="auth-socials">
           <button class="social-btn">Google</button>
           <button class="social-btn">Apple</button>
         </div>
-        <div class="auth-footnote"><span>Encrypted sign-in</span><span>v4.4.3</span></div>
+        <div class="auth-footnote"><span>암호화 로그인</span><span>v4.4.3</span></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: RECOMMEND ========== -->
-<div class="phone" id="screen-recommend" data-label="Recommend">
+<!-- ========== 화면: 추천 ========== -->
+<div class="phone" id="screen-recommend" data-label="추천">
   <div class="screen recommend-screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
     <div class="navbar">
-      <h1 class="nav-title" style="font-size:26px;">&#25512;&#33616;</h1>
+      <h1 class="nav-title" style="font-size:26px;">추천</h1>
       <div class="nav-btn" data-navigate="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg></div>
     </div>
     <div class="content content-rich">
       <div class="editorial-hero">
-        <div class="eyebrow">Curated For You</div>
-        <div class="hero-title">A More Cinematic Daily Feed</div>
-        <div class="hero-copy">Hand-picked illustrations, soft-ranked tags and artists that match your reading, download and bookmark patterns.</div>
-        <div class="hero-stats"><span>24 picks</span><span>98% match</span><span>3 new artists</span></div>
+        <div class="eyebrow">맞춤 큐레이션</div>
+        <div class="hero-title">더 시네마틱한 데일리 피드</div>
+        <div class="hero-copy">열람, 다운로드, 북마크 패턴을 바탕으로 엄선한 일러스트와 추천 태그, 작가를 만나보세요.</div>
+        <div class="hero-stats"><span>24선</span><span>98% 일치</span><span>신규 작가 3명</span></div>
       </div>
       <div class="filter-row">
-        <div class="filter-chip active">&#25554;&#30011;</div>
-        <div class="filter-chip">&#28459;&#30011;</div>
-        <div class="filter-chip">&#23567;&#35828;</div>
-        <div class="filter-chip">&#28909;&#38376;&#26631;&#31614;</div>
+        <div class="filter-chip active">일러스트</div>
+        <div class="filter-chip">만화</div>
+        <div class="filter-chip">소설</div>
+        <div class="filter-chip">인기 태그</div>
       </div>
       <div class="gallery-hero">
         <div class="hero-mini glass-panel">
-          <div class="label">Today Spotlight</div>
-          <div class="value">&#26143;&#31354;&#12398;&#24444;&#26041;</div>
-          <div class="meta">A luminous editorial selection mixing sci-fi atmospheres, city dusk palettes and melodic character work.</div>
+          <div class="label">오늘의 스포트라이트</div>
+          <div class="value">별빛 하늘 너머</div>
+          <div class="meta">SF 분위기와 노을 진 도시 색감, 서정적인 캐릭터 표현이 어우러진 에디토리얼 셀렉션입니다.</div>
         </div>
         <div class="hero-mini glass-panel">
-          <div class="label">Fresh Drop</div>
+          <div class="label">새로운 작품</div>
           <div class="value">+126</div>
-          <div class="meta">New works aligned to your follows and saved tags in the last 8 hours.</div>
+          <div class="meta">최근 8시간 동안 팔로우 및 저장한 태그와 일치하는 신규 작품이 올라왔습니다.</div>
         </div>
       </div>
       <div class="editorial-grid">
         <div class="editorial-card tall art g1" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">3P Story</span><div class="card-title">&#26143;&#31354;&#12398;&#24444;&#26041;</div><div class="card-meta"><div class="orb"></div><span>sakura_art</span></div></div>
+          <div class="card-copy"><span class="card-tag">3P 스토리</span><div class="card-title">별빛 하늘 너머</div><div class="card-meta"><div class="orb"></div><span>sakura_art</span></div></div>
         </div>
         <div class="editorial-card art g6" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">Landscape</span><div class="card-title">&#39080;&#26223; Sunset Valley</div><div class="card-meta"><div class="orb"></div><span>landscape_jp</span></div></div>
+          <div class="card-copy"><span class="card-tag">풍경</span><div class="card-title">풍경 · 석양의 계곡</div><div class="card-meta"><div class="orb"></div><span>landscape_jp</span></div></div>
         </div>
         <div class="editorial-card art g2" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">Color Burst</span><div class="card-title">&#22799;&#12398;&#32066;&#12431;&#12426;</div><div class="card-meta"><div class="orb"></div><span>pixel_master</span></div></div>
+          <div class="card-copy"><span class="card-tag">컬러 버스트</span><div class="card-title">여름의 끝자락</div><div class="card-meta"><div class="orb"></div><span>pixel_master</span></div></div>
         </div>
         <div class="editorial-card tall art g10" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">Series</span><div class="card-title">&#33457;&#12392;&#22818; Flowers and Dreams</div><div class="card-meta"><div class="orb"></div><span>yuki_illust</span></div></div>
+          <div class="card-copy"><span class="card-tag">시리즈</span><div class="card-title">꽃과 꿈의 이야기</div><div class="card-meta"><div class="orb"></div><span>yuki_illust</span></div></div>
         </div>
         <div class="editorial-card art g4" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">Vocaloid</span><div class="card-title">&#21021;&#38899;&#12511;&#12463; Neon</div><div class="card-meta"><div class="orb"></div><span>&#26143;&#37326;&#12417;&#12368;&#12415;</span></div></div>
+          <div class="card-copy"><span class="card-tag">보컬로이드</span><div class="card-title">하츠네 미쿠 네온</div><div class="card-meta"><div class="orb"></div><span>호시노 메구미</span></div></div>
         </div>
         <div class="editorial-card art g14" data-navigate="illust-detail">
-          <div class="card-copy"><span class="card-tag">Night Walk</span><div class="card-title">&#22812;&#12398;&#34903;&#35282;</div><div class="card-meta"><div class="orb"></div><span>night_city</span></div></div>
+          <div class="card-copy"><span class="card-tag">밤 산책</span><div class="card-title">밤의 골목길</div><div class="card-meta"><div class="orb"></div><span>night_city</span></div></div>
         </div>
       </div>
     </div>
     <div class="tab-bar">
-      <div class="tab-item active" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">&#25512;&#33616;</div></div>
-      <div class="tab-item" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">&#21457;&#29616;</div></div>
-      <div class="tab-item" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">&#21160;&#24577;</div></div>
+      <div class="tab-item active" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">추천</div></div>
+      <div class="tab-item" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">발견</div></div>
+      <div class="tab-item" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">팔로잉</div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: DISCOVER ========== -->
-<div class="phone" id="screen-discover" data-label="Discover">
+<!-- ========== 화면: 발견 ========== -->
+<div class="phone" id="screen-discover" data-label="발견">
   <div class="screen discover-screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
     <div class="navbar">
-      <h1 class="nav-title" style="font-size:26px;">&#21457;&#29616;</h1>
+      <h1 class="nav-title" style="font-size:26px;">발견</h1>
       <div class="nav-btn" data-navigate="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg></div>
     </div>
     <div class="content content-rich">
       <div class="discover-banner" data-navigate="trending">
         <div class="eyebrow">PixiVision</div>
-        <div class="hero-title" style="font-size:24px;">Weekly Illustration Spotlight</div>
-        <div class="hero-copy">Trend maps, themed rankings and a more story-led route into the ecosystem.</div>
+        <div class="hero-title" style="font-size:24px;">주간 일러스트 스포트라이트</div>
+        <div class="hero-copy">트렌드 맵과 테마별 랭킹, 스토리 중심의 에디토리얼 컬렉션을 탐색해 보세요.</div>
       </div>
       <div class="discover-grid">
         <div class="discover-tile glass-panel">
           <div class="tile-art art g2 flex-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-image"/></svg></div>
-          <div class="tile-title">&#25554;&#30011; Selections</div>
-          <div class="tile-copy">Curated image collections and hand-picked visual moods.</div>
+          <div class="tile-title">일러스트 셀렉션</div>
+          <div class="tile-copy">큐레이션된 작품 컬렉션과 분위기별 추천 모음.</div>
         </div>
         <div class="discover-tile glass-panel">
           <div class="tile-art art g4 flex-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-book"/></svg></div>
-          <div class="tile-title">&#23567;&#35828; Stories</div>
-          <div class="tile-copy">Reader-oriented picks with stronger editorial framing.</div>
+          <div class="tile-title">소설 스토리</div>
+          <div class="tile-copy">읽기 편한 에디토리얼 구성의 추천 소설 모음.</div>
         </div>
         <div class="discover-tile glass-panel" data-navigate="ranking">
           <div class="tile-art art g6 flex-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-trophy"/></svg></div>
-          <div class="tile-title">&#25490;&#34892;&#27036; Ranking</div>
-          <div class="tile-copy">Daily, weekly and themed lists in one cleaner surface.</div>
+          <div class="tile-title">랭킹 차트</div>
+          <div class="tile-copy">일간, 주간, 테마별 인기 순위를 한눈에 확인.</div>
         </div>
         <div class="discover-tile glass-panel">
           <div class="tile-art art g8 flex-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-grid"/></svg></div>
-          <div class="tile-title">&#30011;&#24266; Gallery</div>
-          <div class="tile-copy">Browse moods, formats and color-driven collections.</div>
+          <div class="tile-title">갤러리</div>
+          <div class="tile-copy">분위기, 포맷, 색감 중심의 작품 컬렉션 탐색.</div>
         </div>
       </div>
-      <div class="section-label">&#28909;&#38376;&#26631;&#31614; Trending Tags</div>
+      <div class="section-label">인기 태그</div>
       <div class="discover-carousel">
-        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g9"></div><div class="body"><strong>&#12458;&#12522;&#12472;&#12490;&#12523;</strong><span>Original / rising</span></div></div>
-        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g3"></div><div class="body"><strong>&#21021;&#38899;&#12511;&#12463;</strong><span>Music visuals</span></div></div>
-        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g11"></div><div class="body"><strong>&#26481;&#26041;Project</strong><span>Fan favorite</span></div></div>
-        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g15"></div><div class="body"><strong>&#39080;&#26223;</strong><span>Landscape edits</span></div></div>
+        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g9"></div><div class="body"><strong>오리지널</strong><span>창작 / 급상승</span></div></div>
+        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g3"></div><div class="body"><strong>하츠네 미쿠</strong><span>뮤직 비주얼</span></div></div>
+        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g11"></div><div class="body"><strong>동방Project</strong><span>인기 팬아트</span></div></div>
+        <div class="discover-pill glass-panel" data-navigate="trending"><div class="cover art g15"></div><div class="body"><strong>풍경</strong><span>배경 일러스트</span></div></div>
       </div>
-      <div class="section-label">&#25512;&#33616;&#29992;&#25143; Recommended Users</div>
+      <div class="section-label">추천 작가</div>
       <div class="people-row">
-        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g1"></div><strong>sakura</strong><span>Dream palettes</span></div>
-        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g5"></div><strong>mizuki</strong><span>Warm gradients</span></div>
-        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g10"></div><strong>hiro_art</strong><span>Urban concept</span></div>
-        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g7"></div><strong>yuki_d</strong><span>Character focus</span></div>
-        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g12"></div><strong>night_px</strong><span>City moods</span></div>
+        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g1"></div><strong>sakura</strong><span>몽환적 색감</span></div>
+        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g5"></div><strong>mizuki</strong><span>따뜻한 그라데이션</span></div>
+        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g10"></div><strong>hiro_art</strong><span>도시 콘셉트</span></div>
+        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g7"></div><strong>yuki_d</strong><span>캐릭터 중심</span></div>
+        <div class="people-card glass-panel" data-navigate="user-profile"><div class="avatar art g12"></div><strong>night_px</strong><span>야경 무드</span></div>
       </div>
     </div>
     <div class="tab-bar">
-      <div class="tab-item" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">&#25512;&#33616;</div></div>
-      <div class="tab-item active" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">&#21457;&#29616;</div></div>
-      <div class="tab-item" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">&#21160;&#24577;</div></div>
+      <div class="tab-item" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">추천</div></div>
+      <div class="tab-item active" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">발견</div></div>
+      <div class="tab-item" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">팔로잉</div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: FOLLOWING ========== -->
-<div class="phone" id="screen-following" data-label="Following">
+<!-- ========== 화면: 팔로잉 ========== -->
+<div class="phone" id="screen-following" data-label="팔로잉">
   <div class="screen following-screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
     <div class="navbar">
-      <h1 class="nav-title" style="font-size:26px;">&#21160;&#24577;</h1>
+      <h1 class="nav-title" style="font-size:26px;">팔로잉</h1>
       <div class="nav-btn" data-navigate="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg></div>
     </div>
     <div class="content content-rich">
       <div class="filter-row">
-        <div class="filter-chip active">Latest</div>
-        <div class="filter-chip">Illustrations</div>
-        <div class="filter-chip">Novels</div>
-        <div class="filter-chip">Friends</div>
+        <div class="filter-chip active">최신</div>
+        <div class="filter-chip">일러스트</div>
+        <div class="filter-chip">소설</div>
+        <div class="filter-chip">마이픽</div>
       </div>
       <div class="feed-card glass-panel" data-navigate="illust-detail">
         <div class="feed-head">
           <div class="feed-avatar art g1" data-navigate="user-profile"></div>
-          <div class="feed-copy"><strong>sakura_art</strong><span>Posted new illustration · 2h ago</span></div>
+          <div class="feed-copy"><strong>sakura_art</strong><span>새 일러스트 투고 · 2시간 전</span></div>
         </div>
         <div class="feed-cover large art g5"></div>
         <div class="feed-body">
-          <div class="feed-title">&#26149;&#12398;&#35370;&#12428; Spring Arrival</div>
-          <div class="feed-desc">A soft seasonal scene with a warmer palette and stronger cinematic contrast than your average feed card.</div>
+          <div class="feed-title">봄의 방문</div>
+          <div class="feed-desc">따뜻한 색감과 시네마틱한 명암 대비가 돋보이는 부드러운 계절감의 일러스트입니다.</div>
           <div class="feed-stats"><span>&#9829; 1,284</span><span>&#128065; 5,621</span><span>&#128278; 342</span></div>
         </div>
       </div>
       <div class="feed-card glass-panel" data-navigate="illust-detail">
         <div class="feed-head">
           <div class="feed-avatar art g10"></div>
-          <div class="feed-copy"><strong>hiro_concept</strong><span>Posted 3 illustrations · 5h ago</span></div>
+          <div class="feed-copy"><strong>hiro_concept</strong><span>일러스트 3장 투고 · 5시간 전</span></div>
         </div>
         <div class="feed-cover grid">
           <div class="art g3"></div>
@@ -2034,223 +2033,223 @@ body {
           <div class="art g7" style="position:relative;"><div style="position:absolute;inset:0;background:rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;">+1</div></div>
         </div>
         <div class="feed-body">
-          <div class="feed-title">Cyberpunk Cityscape Series</div>
-          <div class="feed-desc">A tighter multi-card composition with cleaner spacing and more gallery-like rhythm.</div>
+          <div class="feed-title">사이버펑크 시티스케이프 시리즈</div>
+          <div class="feed-desc">깔끔한 여백과 갤러리 같은 리듬감으로 구성된 멀티 카드 작품입니다.</div>
           <div class="feed-stats"><span>&#9829; 892</span><span>&#128065; 3,104</span></div>
         </div>
       </div>
       <div class="feed-card glass-panel" data-navigate="novel-reader">
         <div class="feed-head">
           <div class="feed-avatar art g6"></div>
-          <div class="feed-copy"><strong>&#26376;&#35501;&#12415;</strong><span>Published new novel chapter · 8h ago</span></div>
+          <div class="feed-copy"><strong>츠키요미</strong><span>소설 새 챕터 공개 · 8시간 전</span></div>
         </div>
         <div class="novel-panel">
-          <div class="feed-title" style="font-size:15px;">&#22812;&#26126;&#12369;&#12398;&#29289;&#35486; Ch.12</div>
-          <div class="quote">&#12300;&#12354;&#12394;&#12383;&#12399;&#12393;&#12371;&#12395;&#12418;&#34892;&#12363;&#12394;&#12356;&#12301;&#12392;&#24444;&#22899;&#12399;&#35328;&#12387;&#12383;...</div>
+          <div class="feed-title" style="font-size:15px;">새벽의 이야기 제12화</div>
+          <div class="quote">「당신은 어디에도 가지 않을 거예요」라고 그녀는 조용히 말했다...</div>
         </div>
         <div class="feed-body" style="padding-top:12px;">
-          <div class="feed-stats"><span>&#9829; 256</span><span>&#128278; 89</span><span>4,200 words</span></div>
+          <div class="feed-stats"><span>&#9829; 256</span><span>&#128278; 89</span><span>4,200자</span></div>
         </div>
       </div>
     </div>
     <div class="tab-bar">
-      <div class="tab-item" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">&#25512;&#33616;</div></div>
-      <div class="tab-item" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">&#21457;&#29616;</div></div>
-      <div class="tab-item active" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">&#21160;&#24577;</div></div>
+      <div class="tab-item" data-navigate="recommend"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-star"/></svg></div><div class="ti-text">추천</div></div>
+      <div class="tab-item" data-navigate="discover"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg></div><div class="ti-text">발견</div></div>
+      <div class="tab-item active" data-navigate="following"><div class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div><div class="ti-text">팔로잉</div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: SEARCH ========== -->
-<div class="phone no-tab" id="screen-search" data-label="Search">
+<!-- ========== 화면: 검색 ========== -->
+<div class="phone no-tab" id="screen-search" data-label="검색">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
     <div class="search-shell">
       <div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div>
-      <div class="search-bar-pro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-03)" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg><span style="font-size:14px;font-weight:700;color:var(--text-01);">&#21021;&#38899;&#12511;&#12463;</span><span style="margin-left:auto;font-size:12px;color:var(--primary);font-weight:700;">&#215;</span></div>
+      <div class="search-bar-pro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-03)" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg><span style="font-size:14px;font-weight:700;color:var(--text-01);">하츠네 미쿠</span><span style="margin-left:auto;font-size:12px;color:var(--primary);font-weight:700;">&#215;</span></div>
     </div>
     <div class="content content-rich">
       <div class="editorial-hero">
-        <div class="eyebrow">Search Result</div>
-        <div class="hero-title" style="font-size:24px;">Miku Universe</div>
-        <div class="hero-copy">Neon vocaloid studies, glossy performance posters and cooler night palettes gathered into one result stream.</div>
+        <div class="eyebrow">검색 결과</div>
+        <div class="hero-title" style="font-size:24px;">미쿠 유니버스</div>
+        <div class="hero-copy">네온 보컬로이드 아트, 감각적인 라이브 포스터, 차가운 밤 색감의 작품들을 한곳에 모았습니다.</div>
       </div>
       <div class="filter-row">
-        <div class="filter-chip active">&#25554;&#30011;</div>
-        <div class="filter-chip">&#23567;&#35828;</div>
-        <div class="filter-chip">&#29992;&#25143;</div>
-        <div class="filter-chip">Trending</div>
+        <div class="filter-chip active">일러스트</div>
+        <div class="filter-chip">소설</div>
+        <div class="filter-chip">작가</div>
+        <div class="filter-chip">인기순</div>
       </div>
       <div class="editorial-grid">
-        <div class="editorial-card tall art g3" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">Append</span><div class="card-title">&#21021;&#38899;&#12511;&#12463; Append</div><div class="card-meta"><div class="orb"></div><span>miku_love39</span></div></div></div>
-        <div class="editorial-card art g8" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">Track Art</span><div class="card-title">&#38651;&#23376;&#12398;&#27468;</div><div class="card-meta"><div class="orb"></div><span>vocaloid_art</span></div></div></div>
-        <div class="editorial-card art g11" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">4P</span><div class="card-title">&#12511;&#12463; Neon Night</div><div class="card-meta"><div class="orb"></div><span>neon_draw</span></div></div></div>
-        <div class="editorial-card tall art g14" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">Seasonal</span><div class="card-title">Snow Miku 2025</div><div class="card-meta"><div class="orb"></div><span>snow_miku</span></div></div></div>
-        <div class="editorial-card art g5" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">V4X</span><div class="card-title">&#39173;&#38899;&#12511;&#12463; V4X</div><div class="card-meta"><div class="orb"></div><span>v4x_fan</span></div></div></div>
-        <div class="editorial-card art g7" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">Future</span><div class="card-title">&#26410;&#26469;&#12398;&#38899;</div><div class="card-meta"><div class="orb"></div><span>future_snd</span></div></div></div>
+        <div class="editorial-card tall art g3" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">어펜드</span><div class="card-title">하츠네 미쿠 Append</div><div class="card-meta"><div class="orb"></div><span>miku_love39</span></div></div></div>
+        <div class="editorial-card art g8" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">트랙 아트</span><div class="card-title">전자의 노래</div><div class="card-meta"><div class="orb"></div><span>vocaloid_art</span></div></div></div>
+        <div class="editorial-card art g11" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">4P</span><div class="card-title">미쿠 네온 나이트</div><div class="card-meta"><div class="orb"></div><span>neon_draw</span></div></div></div>
+        <div class="editorial-card tall art g14" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">시즌</span><div class="card-title">스노우 미쿠 2025</div><div class="card-meta"><div class="orb"></div><span>snow_miku</span></div></div></div>
+        <div class="editorial-card art g5" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">V4X</span><div class="card-title">하츠네 미쿠 V4X</div><div class="card-meta"><div class="orb"></div><span>v4x_fan</span></div></div></div>
+        <div class="editorial-card art g7" data-navigate="illust-detail"><div class="card-copy"><span class="card-tag">미래</span><div class="card-title">미래의 소리</div><div class="card-meta"><div class="orb"></div><span>future_snd</span></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: ILLUST DETAIL ========== -->
-<div class="phone no-tab" id="screen-illust-detail" data-label="Illust Detail">
+<!-- ========== 화면: 일러스트 상세 ========== -->
+<div class="phone no-tab" id="screen-illust-detail" data-label="일러스트 상세">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">Illustration</h1><div class="nav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-more"/></svg></div></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">일러스트</h1><div class="nav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-more"/></svg></div></div>
     <div class="content content-rich">
-      <div class="detail-hero art g1"><div class="detail-overlay"><span class="eyebrow">1 / 3 Story Frame</span><div class="hero-title" style="font-size:24px;">&#26143;&#31354;&#12398;&#24444;&#26041;</div><div class="hero-copy">A cinematic sky-study with soft bloom, distant city light and layered midnight gradients.</div></div></div>
-      <div class="copy-panel glass-panel" style="margin-top:16px;" data-navigate="user-profile"><div class="flex gap-12"><div class="art g5" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:16px;font-weight:800;color:var(--text-00);">sakura_art</div><div style="font-size:12px;color:var(--text-03);margin-top:4px;">Tokyo illustrator · 1,234 followers · commissions open</div></div><button class="btn-sm">Follow</button></div></div>
-      <div class="action-row" style="margin-top:12px;"><div class="action-chip">&#9829; 12.8K Likes</div><div class="action-chip">&#128278; 342 Saves</div><div class="action-chip">&#128065; 56K Views</div></div>
-      <div class="quote-card" style="margin-top:14px;"><div class="section-label" style="margin-top:0;">Artist Note</div><div style="font-size:14px;font-weight:800;color:var(--text-00);">Flowers and city lights meeting at the edge of dawn.</div><div style="font-size:13px;line-height:1.7;color:var(--text-02);margin-top:8px;">Built as a three-page sequence: wide establishing frame, character silhouette, then a warmer atmospheric close-up.</div></div>
-      <div class="tag-flow" style="margin-top:14px;"><span class="tag">#original</span><span class="tag">#nightscape</span><span class="tag">#cinematic</span><span class="tag">#3pages</span></div>
-      <div class="editorial-grid" style="margin-top:14px;"><div class="editorial-card art g10"><div class="card-copy"><span class="card-tag">Preview 02</span><div class="card-title">Quiet City Frame</div></div></div><div class="editorial-card art g6"><div class="card-copy"><span class="card-tag">Preview 03</span><div class="card-title">Warm Bloom</div></div></div></div>
+      <div class="detail-hero art g1"><div class="detail-overlay"><span class="eyebrow">1 / 3 스토리 프레임</span><div class="hero-title" style="font-size:24px;">별빛 하늘 너머</div><div class="hero-copy">부드러운 빛 번짐과 아득한 도시 불빛, 깊은 자정의 그라데이션이 어우러진 시네마틱 하늘 습작입니다.</div></div></div>
+      <div class="copy-panel glass-panel" style="margin-top:16px;" data-navigate="user-profile"><div class="flex gap-12"><div class="art g5" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:16px;font-weight:800;color:var(--text-00);">sakura_art</div><div style="font-size:12px;color:var(--text-03);margin-top:4px;">도쿄 일러스트레이터 · 팔로워 1,234명 · 커미션 가능</div></div><button class="btn-sm">팔로우</button></div></div>
+      <div class="action-row" style="margin-top:12px;"><div class="action-chip">&#9829; 좋아요 12.8K</div><div class="action-chip">&#128278; 북마크 342</div><div class="action-chip">&#128065; 조회수 56K</div></div>
+      <div class="quote-card" style="margin-top:14px;"><div class="section-label" style="margin-top:0;">작가 코멘트</div><div style="font-size:14px;font-weight:800;color:var(--text-00);">새벽녘 끝자락에서 만나는 꽃과 도시의 불빛.</div><div style="font-size:13px;line-height:1.7;color:var(--text-02);margin-top:8px;">광활한 배경 컷, 인물의 실루엣, 그리고 따뜻한 대기감이 감도는 클로즈업까지 총 3페이지 시퀀스로 구성했습니다.</div></div>
+      <div class="tag-flow" style="margin-top:14px;"><span class="tag">#오리지널</span><span class="tag">#야경</span><span class="tag">#시네마틱</span><span class="tag">#3페이지</span></div>
+      <div class="editorial-grid" style="margin-top:14px;"><div class="editorial-card art g10"><div class="card-copy"><span class="card-tag">미리보기 02</span><div class="card-title">고요한 도시 프레임</div></div></div><div class="editorial-card art g6"><div class="card-copy"><span class="card-tag">미리보기 03</span><div class="card-title">따뜻한 빛 번짐</div></div></div></div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.84);border-top:1px solid rgba(104,107,221,0.08);"><div style="flex:1;height:40px;border-radius:999px;background:rgba(104,107,221,0.06);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--text-03);">Add comment...</div><div class="nav-btn" style="background:var(--bookmark);border-color:var(--bookmark);color:white;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><use href="#i-heart"/></svg></div><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-download"/></svg></div><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-share"/></svg></div></div>
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.84);border-top:1px solid rgba(104,107,221,0.08);"><div style="flex:1;height:40px;border-radius:999px;background:rgba(104,107,221,0.06);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--text-03);">댓글 남기기...</div><div class="nav-btn" style="background:var(--bookmark);border-color:var(--bookmark);color:white;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><use href="#i-heart"/></svg></div><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-download"/></svg></div><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-share"/></svg></div></div>
   </div>
 </div>
 
-<!-- ========== SCREEN: USER PROFILE ========== -->
-<div class="phone no-tab" id="screen-user-profile" data-label="User Profile">
+<!-- ========== 화면: 작가 프로필 ========== -->
+<div class="phone no-tab" id="screen-user-profile" data-label="작가 프로필">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">Creator</h1><div class="nav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-more"/></svg></div></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">크리에이터</h1><div class="nav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-more"/></svg></div></div>
     <div class="content content-rich">
-      <div class="profile-hero"><div class="flex gap-12" style="align-items:flex-end;position:relative;z-index:1;"><div class="art g5" style="width:76px;height:76px;border-radius:24px;"></div><div style="flex:1;"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.72);">Tokyo Illustrator</div><div style="font-size:26px;font-weight:800;letter-spacing:-0.9px;">sakura_art</div><div style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.8);margin-top:6px;">Dream-lit city scenes, atmospheric color studies and commissioned concept work.</div></div></div></div>
-      <div class="stat-row"><div class="stat-pill glass-panel"><strong>342</strong><span>Works</span></div><div class="stat-pill glass-panel"><strong>1.2K</strong><span>Followers</span></div><div class="stat-pill glass-panel"><strong>89</strong><span>Following</span></div></div>
-      <div class="filter-row" style="margin-top:14px;"><div class="filter-chip active">&#25554;&#30011;</div><div class="filter-chip">&#28459;&#30011;</div><div class="filter-chip">&#23567;&#35828;</div><div class="filter-chip">&#25910;&#34255;</div></div>
-      <div class="copy-panel glass-panel"><div style="font-size:13px;font-weight:700;color:var(--text-00);">About</div><div style="font-size:12px;line-height:1.7;color:var(--text-02);margin-top:6px;">Commissions open. Focused on twilight cityscapes, music-key visual work and emotionally charged original series.</div></div>
+      <div class="profile-hero"><div class="flex gap-12" style="align-items:flex-end;position:relative;z-index:1;"><div class="art g5" style="width:76px;height:76px;border-radius:24px;"></div><div style="flex:1;"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.72);">도쿄 일러스트레이터</div><div style="font-size:26px;font-weight:800;letter-spacing:-0.9px;">sakura_art</div><div style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.8);margin-top:6px;">몽환적인 빛의 도시 풍경, 대기감 있는 색채 습작, 콘셉트 아트 작업을 하고 있습니다.</div></div></div></div>
+      <div class="stat-row"><div class="stat-pill glass-panel"><strong>342</strong><span>작품</span></div><div class="stat-pill glass-panel"><strong>1.2K</strong><span>팔로워</span></div><div class="stat-pill glass-panel"><strong>89</strong><span>팔로잉</span></div></div>
+      <div class="filter-row" style="margin-top:14px;"><div class="filter-chip active">일러스트</div><div class="filter-chip">만화</div><div class="filter-chip">소설</div><div class="filter-chip">북마크</div></div>
+      <div class="copy-panel glass-panel"><div style="font-size:13px;font-weight:700;color:var(--text-00);">소개</div><div style="font-size:12px;line-height:1.7;color:var(--text-02);margin-top:6px;">커미션 접수 중입니다. 황혼 무렵의 도시 풍경, 음악 키 비주얼, 감성적인 오리지널 시리즈를 주로 그립니다.</div></div>
       <div class="profile-grid"><div class="art g1"></div><div class="art g2"></div><div class="art g7"></div><div class="art g4"></div><div class="art g10"></div><div class="art g5"></div><div class="art g6"></div><div class="art g14"></div><div class="art g3"></div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: NOVEL READER ========== -->
-<div class="phone no-tab" id="screen-novel-reader" data-label="Novel Reader">
+<!-- ========== 화면: 소설 리더 ========== -->
+<div class="phone no-tab" id="screen-novel-reader" data-label="소설 리더">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="following"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:14px;">Ch.12 &#22812;&#26126;&#12369;&#12398;&#29289;&#35486;</h1><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-settings"/></svg></div></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="following"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:14px;">제12화 새벽의 이야기</h1><div class="nav-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-settings"/></svg></div></div>
     <div class="progress" style="margin:0 16px;"><div class="progress-fill" style="width:42%;"></div></div>
     <div class="content content-rich" style="padding-left:22px;padding-right:22px;">
       <div class="quote-card">
-        <div class="eyebrow" style="background:rgba(104,107,221,0.08);color:var(--primary-dark);">Reading Session</div>
-        <div style="font-size:14px;font-weight:800;color:var(--text-00);margin-top:14px;">Ch.12 &#22812;&#26126;&#12369;&#12398;&#29289;&#35486;</div>
-        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:12px;text-align:justify;">&#12288;&#31379;&#12398;&#22806;&#12395;&#12399;&#12289;&#12414;&#12384;&#26263;&#12356;&#31354;&#12364;&#24195;&#12364;&#12387;&#12390;&#12356;&#12383;&#12290;&#26143;&#12383;&#12385;&#12399;&#23569;&#12375;&#12378;&#12388;&#28040;&#12360;&#22987;&#12417;&#12289;&#26481;&#12398;&#31354;&#12395;&#12399;&#28129;&#12356;&#34180;&#32043;&#12398;&#20809;&#12364;&#24046;&#12375;&#36796;&#12435;&#12391;&#12356;&#12383;&#12290;</div>
-        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:16px;text-align:justify;">&#12288;&#12300;&#12354;&#12394;&#12383;&#12399;&#12393;&#12371;&#12395;&#12418;&#34892;&#12363;&#12394;&#12356;&#12301;&#12392;&#24444;&#22899;&#12399;&#38745;&#12363;&#12395;&#35328;&#12387;&#12383;&#12290;&#12381;&#12398;&#22768;&#12399;&#12289;&#22805;&#26286;&#12428;&#12398;&#39080;&#12398;&#12424;&#12358;&#12395;&#26580;&#12425;&#12363;&#12367;&#12289;&#12375;&#12363;&#12375;&#12393;&#12371;&#12363;&#23490;&#12375;&#12370;&#12384;&#12387;&#12383;&#12290;</div>
-        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:16px;text-align:justify;">&#12288;&#31169;&#12399;&#31572;&#12360;&#12394;&#12363;&#12387;&#12383;&#12290;&#31572;&#12360;&#12427;&#24517;&#35201;&#12364;&#12394;&#12356;&#12371;&#12392;&#12434;&#12289;&#20108;&#20154;&#12392;&#12418;&#30693;&#12387;&#12390;&#12356;&#12383;&#12363;&#12425;&#12384;&#12290;&#22823;&#20999;&#12394;&#12398;&#12399;&#35328;&#33865;&#12391;&#12399;&#12394;&#12367;&#12289;&#12371;&#12398;&#22580;&#25152;&#12395;&#12356;&#12427;&#12371;&#12392;&#12384;&#12387;&#12383;&#12290;</div>
+        <div class="eyebrow" style="background:rgba(104,107,221,0.08);color:var(--primary-dark);">독서 세션</div>
+        <div style="font-size:14px;font-weight:800;color:var(--text-00);margin-top:14px;">제12화 새벽의 이야기</div>
+        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:12px;text-align:justify;">&nbsp;&nbsp;창밖에는 아직 어두운 하늘이 펼쳐져 있었다. 별들이 조금씩 희미해지기 시작하고, 동쪽 하늘에서는 옅은 연보랏빛 여명이 스며들고 있었다.</div>
+        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:16px;text-align:justify;">&nbsp;&nbsp;「당신은 어디에도 가지 않을 거예요」라고 그녀는 조용히 말했다. 그 목소리는 해 질 녘 바람처럼 부드러웠지만, 어딘가 쓸쓸한 기색이 감돌았다.</div>
+        <div style="font-size:14px;line-height:2.05;color:var(--text-01);margin-top:16px;text-align:justify;">&nbsp;&nbsp;나는 대답하지 않았다. 대답할 필요가 없다는 것을 우리 둘 다 알고 있었기 때문이다. 중요한 것은 말이 아니라, 지금 이 자리에 함께 있다는 사실이었다.</div>
       </div>
-      <div class="action-row" style="margin-top:14px;"><div class="action-chip">&#128214; 4,200 words</div><div class="action-chip">42% complete</div><div class="action-chip">18 min left</div></div>
+      <div class="action-row" style="margin-top:14px;"><div class="action-chip">&#128214; 4,200자</div><div class="action-chip">42% 읽음</div><div class="action-chip">약 18분 남음</div></div>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.84);border-top:1px solid rgba(104,107,221,0.08);"><button class="btn-sm-outline" style="font-size:11px;padding:0 12px;">&#8592; Ch.11</button><div style="flex:1;text-align:center;font-size:12px;color:var(--text-03);">42% &middot; 4,200 words</div><button class="btn-sm" style="font-size:11px;padding:0 12px;">Ch.13 &#8594;</button></div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.84);border-top:1px solid rgba(104,107,221,0.08);"><button class="btn-sm-outline" style="font-size:11px;padding:0 12px;">&#8592; 11화</button><div style="flex:1;text-align:center;font-size:12px;color:var(--text-03);">42% &middot; 4,200자</div><button class="btn-sm" style="font-size:11px;padding:0 12px;">13화 &#8594;</button></div>
   </div>
 </div>
 
-<!-- ========== SCREEN: RANKING ========== -->
-<div class="phone no-tab" id="screen-ranking" data-label="Ranking">
+<!-- ========== 화면: 랭킹 ========== -->
+<div class="phone no-tab" id="screen-ranking" data-label="랭킹">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="discover"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#25490;&#34892;&#27036;</h1><div style="font-size:13px;color:var(--primary);font-weight:700;">2026-03-22</div></div>
-    <div class="filter-row" style="padding:0 16px 2px;"><div class="filter-chip active">Daily</div><div class="filter-chip">Weekly</div><div class="filter-chip">Monthly</div><div class="filter-chip">AI</div><div class="filter-chip">Original</div></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="discover"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">랭킹</h1><div style="font-size:13px;color:var(--primary);font-weight:700;">2026-03-22</div></div>
+    <div class="filter-row" style="padding:0 16px 2px;"><div class="filter-chip active">일간</div><div class="filter-chip">주간</div><div class="filter-chip">월간</div><div class="filter-chip">AI</div><div class="filter-chip">오리지널</div></div>
     <div class="content content-rich">
-      <div class="editorial-hero"><div class="eyebrow">Top Of The Day</div><div class="hero-title" style="font-size:24px;">Ranking Highlights</div><div class="hero-copy">A more premium leaderboard with stronger emphasis on cover art, category mood and visual hierarchy.</div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#f4a629;">1</div><div class="art g2" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#26149;&#38642;&#12398;&#31354; Spring Cloud</div><div class="li-sub">mizuki_draw · &#9829; 8,234</div></div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#93a0b3;">2</div><div class="art g10" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">Cyberpunk Street</div><div class="li-sub">neon_art · &#9829; 6,891</div></div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#cd7f32;">3</div><div class="art g4" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#26862;&#12398;&#31070;&#27583;</div><div class="li-sub">nature_jp · &#9829; 5,412</div></div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge">4</div><div class="art g6" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#21021;&#38899;&#12511;&#12463; Birthday</div><div class="li-sub">voca_fan · &#9829; 4,892</div></div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge">5</div><div class="art g11" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">Rainy Afternoon</div><div class="li-sub">rain_art · &#9829; 4,321</div></div></div>
+      <div class="editorial-hero"><div class="eyebrow">오늘의 베스트</div><div class="hero-title" style="font-size:24px;">랭킹 하이라이트</div><div class="hero-copy">커버 아트워크와 카테고리 무드, 시각적 위계를 한층 강조한 프리미엄 리더보드입니다.</div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#f4a629;">1</div><div class="art g2" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">봄구름의 하늘</div><div class="li-sub">mizuki_draw · &#9829; 8,234</div></div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#93a0b3;">2</div><div class="art g10" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">사이버펑크 거리</div><div class="li-sub">neon_art · &#9829; 6,891</div></div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge" style="color:#cd7f32;">3</div><div class="art g4" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">숲속의 신전</div><div class="li-sub">nature_jp · &#9829; 5,412</div></div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge">4</div><div class="art g6" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">하츠네 미쿠 생일</div><div class="li-sub">voca_fan · &#9829; 4,892</div></div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="rank-badge">5</div><div class="art g11" style="width:64px;height:64px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">비 오는 오후</div><div class="li-sub">rain_art · &#9829; 4,321</div></div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: TRENDING ========== -->
-<div class="phone no-tab" id="screen-trending" data-label="Trending Tags">
+<!-- ========== 화면: 인기 태그 ========== -->
+<div class="phone no-tab" id="screen-trending" data-label="인기 태그">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="discover"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#28909;&#38376;&#26631;&#31614;</h1></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="discover"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">인기 태그</h1></div>
     <div class="content content-rich">
       <div class="trend-grid">
-        <div class="trend-card art g1"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">&#12458;&#12522;&#12472;&#12490;&#12523;</div></div>
-        <div class="trend-card art g3"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">&#21021;&#38899;&#12511;&#12463;</div></div>
-        <div class="trend-card art g11"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">&#26481;&#26041;Project</div></div>
-        <div class="trend-card art g4"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">&#39080;&#26223;</div></div>
-        <div class="trend-card art g5"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">&#22899;&#12398;&#23376;</div></div>
-        <div class="trend-card art g10"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">Cyberpunk</div></div>
+        <div class="trend-card art g1"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">오리지널</div></div>
+        <div class="trend-card art g3"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">하츠네 미쿠</div></div>
+        <div class="trend-card art g11"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">동방Project</div></div>
+        <div class="trend-card art g4"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">풍경</div></div>
+        <div class="trend-card art g5"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">소녀</div></div>
+        <div class="trend-card art g10"><div class="card-copy" style="position:relative;padding:68px 14px 14px;color:#fff;font-weight:800;">사이버펑크</div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: BOOKMARKS ========== -->
-<div class="phone no-tab" id="screen-bookmarks" data-label="Bookmarks">
+<!-- ========== 화면: 북마크 ========== -->
+<div class="phone no-tab" id="screen-bookmarks" data-label="북마크">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#25105;&#30340;&#25910;&#34255;</h1></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">내 북마크</h1></div>
     <div class="content content-rich">
-      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">Saved Collection</div><div class="value">1,284 items</div><div class="meta">Your strongest visual archive, curated from likes, references and long-term mood boards.</div></div>
+      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">저장된 컬렉션</div><div class="value">1,284개 작품</div><div class="meta">좋아요와 레퍼런스, 무드 보드에서 모은 나만의 비주얼 아카이브입니다.</div></div>
       <div class="editorial-grid">
-        <div class="editorial-card art g2"><div class="card-copy"><span class="card-tag">Saved</span><div class="card-title">Cherry Blossom Night</div></div></div>
-        <div class="editorial-card tall art g10"><div class="card-copy"><span class="card-tag">Saved</span><div class="card-title">&#22812;&#26223;&#37117;&#24066;</div></div></div>
-        <div class="editorial-card tall art g4"><div class="card-copy"><span class="card-tag">Saved</span><div class="card-title">&#32209;&#12398;&#24237;</div></div></div>
-        <div class="editorial-card art g6"><div class="card-copy"><span class="card-tag">Saved</span><div class="card-title">Fantasy Dragon</div></div></div>
+        <div class="editorial-card art g2"><div class="card-copy"><span class="card-tag">저장됨</span><div class="card-title">벚꽃 피는 밤</div></div></div>
+        <div class="editorial-card tall art g10"><div class="card-copy"><span class="card-tag">저장됨</span><div class="card-title">야경 도시</div></div></div>
+        <div class="editorial-card tall art g4"><div class="card-copy"><span class="card-tag">저장됨</span><div class="card-title">초록의 정원</div></div></div>
+        <div class="editorial-card art g6"><div class="card-copy"><span class="card-tag">저장됨</span><div class="card-title">판타지 드래곤</div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: DOWNLOADS ========== -->
-<div class="phone no-tab" id="screen-downloads" data-label="Downloads">
+<!-- ========== 화면: 다운로드 ========== -->
+<div class="phone no-tab" id="screen-downloads" data-label="다운로드">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#19979;&#36733;&#31649;&#29702;</h1></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">다운로드 관리</h1></div>
     <div class="content content-rich">
-      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">Storage Used</div><div class="value">2.4 GB / 8 GB</div><div class="progress mt-12"><div class="progress-fill" style="width:30%;"></div></div></div>
-      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g1" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">&#26143;&#31354;&#12398;&#24444;&#26041;</div><div class="progress mt-8"><div class="progress-fill" style="width:73%;"></div></div><div class="li-sub" style="margin-top:6px;">2.1 MB / 2.9 MB · 73%</div></div></div></div>
-      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g3" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">&#21021;&#38899;&#12511;&#12463; Append</div><div class="progress mt-8"><div class="progress-fill" style="width:45%;"></div></div><div class="li-sub" style="margin-top:6px;">1.8 MB / 4.0 MB · 45%</div></div></div></div>
-      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g5" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">Spring Arrival (3 pages)</div><div class="progress mt-8"><div class="progress-fill" style="width:12%;background:var(--warning);"></div></div><div class="li-sub" style="margin-top:6px;">0.8 MB / 6.5 MB · Queued</div></div></div></div>
+      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">사용 중인 저장 공간</div><div class="value">2.4 GB / 8 GB</div><div class="progress mt-12"><div class="progress-fill" style="width:30%;"></div></div></div>
+      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g1" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">별빛 하늘 너머</div><div class="progress mt-8"><div class="progress-fill" style="width:73%;"></div></div><div class="li-sub" style="margin-top:6px;">2.1 MB / 2.9 MB · 73%</div></div></div></div>
+      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g3" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">하츠네 미쿠 Append</div><div class="progress mt-8"><div class="progress-fill" style="width:45%;"></div></div><div class="li-sub" style="margin-top:6px;">1.8 MB / 4.0 MB · 45%</div></div></div></div>
+      <div class="download-card glass-panel"><div class="flex gap-12"><div class="art g5" style="width:52px;height:52px;border-radius:18px;flex-shrink:0;"></div><div style="flex:1;"><div class="li-title">봄의 방문 (3페이지)</div><div class="progress mt-8"><div class="progress-fill" style="width:12%;background:var(--warning);"></div></div><div class="li-sub" style="margin-top:6px;">0.8 MB / 6.5 MB · 대기 중</div></div></div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: HISTORY ========== -->
-<div class="phone no-tab" id="screen-history" data-label="History">
+<!-- ========== 화면: 열람 기록 ========== -->
+<div class="phone no-tab" id="screen-history" data-label="열람 기록">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#27983;&#35272;&#35760;&#24405;</h1><span style="font-size:13px;color:var(--bookmark);font-weight:700;">Clear</span></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">열람 기록</h1><span style="font-size:13px;color:var(--bookmark);font-weight:700;">비우기</span></div>
     <div class="content content-rich">
-      <div class="timeline-label">Today</div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="art g1" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#26143;&#31354;&#12398;&#24444;&#26041;</div><div class="li-sub">sakura_art · 10 min ago</div></div></div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="art g5" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#26149;&#12398;&#35370;&#12428;</div><div class="li-sub">sakura_art · 25 min ago</div></div></div>
-      <div class="timeline-label">Yesterday</div>
-      <div class="rank-card" data-navigate="illust-detail"><div class="art g7" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">&#39080;&#26223; Sunset Valley</div><div class="li-sub">landscape_jp · Yesterday</div></div></div>
-      <div class="rank-card" data-navigate="novel-reader"><div style="width:56px;height:56px;border-radius:18px;flex-shrink:0;background:var(--primary-bg);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><use href="#i-book"/></svg></div><div class="li-body"><div class="li-title">&#22812;&#26126;&#12369;&#12398;&#29289;&#35486; Ch.11</div><div class="li-sub">&#26376;&#35501;&#12415; · Yesterday</div></div></div>
+      <div class="timeline-label">오늘</div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="art g1" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">별빛 하늘 너머</div><div class="li-sub">sakura_art · 10분 전</div></div></div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="art g5" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">봄의 방문</div><div class="li-sub">sakura_art · 25분 전</div></div></div>
+      <div class="timeline-label">어제</div>
+      <div class="rank-card" data-navigate="illust-detail"><div class="art g7" style="width:56px;height:56px;border-radius:18px;flex-shrink:0;"></div><div class="li-body"><div class="li-title">풍경 · 석양의 계곡</div><div class="li-sub">landscape_jp · 어제</div></div></div>
+      <div class="rank-card" data-navigate="novel-reader"><div style="width:56px;height:56px;border-radius:18px;flex-shrink:0;background:var(--primary-bg);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><use href="#i-book"/></svg></div><div class="li-body"><div class="li-title">새벽의 이야기 제11화</div><div class="li-sub">츠키요미 · 어제</div></div></div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: SETTINGS ========== -->
-<div class="phone no-tab" id="screen-settings" data-label="Settings">
+<!-- ========== 화면: 설정 ========== -->
+<div class="phone no-tab" id="screen-settings" data-label="설정">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#35774;&#32622;</h1></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="recommend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">설정</h1></div>
     <div class="content content-rich">
-      <div class="settings-hero"><div class="eyebrow">Workspace Control</div><div class="hero-title" style="font-size:24px;">Shape The App Around Your Taste</div><div class="hero-copy">Tune browsing, storage and appearance with clearer hierarchy and more premium grouping.</div></div>
+      <div class="settings-hero"><div class="eyebrow">워크스페이스 제어</div><div class="hero-title" style="font-size:24px;">취향에 맞게 앱을 다듬어 보세요</div><div class="hero-copy">탐색 방식, 저장 공간, 화면 테마를 더욱 깔끔한 구조로 손쉽게 관리할 수 있습니다.</div></div>
       <div class="menu-group">
-        <div class="menu-row"><div class="mr-icon" style="background:var(--primary-bg);color:var(--primary);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-user"/></svg></div><span class="mr-label">Pixiv Account</span><span class="mr-value">sakura_art</span><span class="mr-arrow">&#8250;</span></div>
-        <div class="menu-row" data-navigate="theme"><div class="mr-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-palette"/></svg></div><span class="mr-label">Theme Color</span><div style="width:16px;height:16px;border-radius:50%;background:var(--primary);"></div><span class="mr-arrow">&#8250;</span></div>
-        <div class="menu-row" data-navigate="downloads"><div class="mr-icon" style="background:rgba(76,175,80,0.1);color:var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-download"/></svg></div><span class="mr-label">Downloads</span><span class="mr-value">2.4 GB</span><span class="mr-arrow">&#8250;</span></div>
-        <div class="menu-row" data-navigate="history"><div class="mr-icon" style="background:rgba(33,150,243,0.1);color:var(--info);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-clock"/></svg></div><span class="mr-label">View History</span><span class="mr-value">324 items</span><span class="mr-arrow">&#8250;</span></div>
+        <div class="menu-row"><div class="mr-icon" style="background:var(--primary-bg);color:var(--primary);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-user"/></svg></div><span class="mr-label">Pixiv 계정</span><span class="mr-value">sakura_art</span><span class="mr-arrow">&#8250;</span></div>
+        <div class="menu-row" data-navigate="theme"><div class="mr-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-palette"/></svg></div><span class="mr-label">테마 색상</span><div style="width:16px;height:16px;border-radius:50%;background:var(--primary);"></div><span class="mr-arrow">&#8250;</span></div>
+        <div class="menu-row" data-navigate="downloads"><div class="mr-icon" style="background:rgba(76,175,80,0.1);color:var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-download"/></svg></div><span class="mr-label">다운로드</span><span class="mr-value">2.4 GB</span><span class="mr-arrow">&#8250;</span></div>
+        <div class="menu-row" data-navigate="history"><div class="mr-icon" style="background:rgba(33,150,243,0.1);color:var(--info);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-clock"/></svg></div><span class="mr-label">열람 기록</span><span class="mr-value">324개 항목</span><span class="mr-arrow">&#8250;</span></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ========== SCREEN: THEME PICKER ========== -->
-<div class="phone no-tab" id="screen-theme" data-label="Theme Picker">
+<!-- ========== 화면: 테마 선택 ========== -->
+<div class="phone no-tab" id="screen-theme" data-label="테마 선택">
   <div class="screen">
     <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-icons"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="6" y="4" width="3" height="14" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="2" width="3" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="16" y="0" width="3" height="18" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M1 7l10 10L22 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg viewBox="0 0 28 14"><rect x="0" y="0" width="24" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/><rect x="25.5" y="4" width="2.5" height="6" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
-    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">&#20027;&#39064;&#33394;&#24425;</h1></div>
+    <div class="navbar"><div class="nav-btn" data-navigate="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-back"/></svg></div><h1 class="nav-title" style="font-size:16px;">테마 색상</h1></div>
     <div class="content content-rich">
-      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">Accent System</div><div class="value">Choose A Signature Tone</div><div class="meta">Theme color now behaves more like a brand decision than a tiny settings toggle.</div></div>
+      <div class="hero-mini glass-panel" style="margin-bottom:14px;"><div class="label">강조 색상 시스템</div><div class="value">시그니처 톤 선택</div><div class="meta">단순한 설정 옵션을 넘어, 앱 전체의 분위기와 브랜드 인상을 결정합니다.</div></div>
       <div class="theme-grid">
         <div class="theme-circle" style="background:#686bdd;" data-color="#686bdd" data-dark="#4749a0" onclick="setThemeFromPhone(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><use href="#i-check"/></svg></div>
         <div class="theme-circle" style="background:#56baec;" data-color="#56baec" data-dark="#4ba2ce" onclick="setThemeFromPhone(this)"></div>
@@ -2263,8 +2262,8 @@ body {
         <div class="theme-circle" style="background:#4CAF50;" data-color="#4CAF50" data-dark="#689F38" onclick="setThemeFromPhone(this)"></div>
         <div class="theme-circle" style="background:#E91E63;" data-color="#E91E63" data-dark="#C2185B" onclick="setThemeFromPhone(this)"></div>
       </div>
-      <div class="preview-card glass-panel" style="margin-top:18px;"><div class="flex gap-12 mb-12"><div style="width:44px;height:44px;border-radius:16px;background:var(--primary);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-star"/></svg></div><div style="flex:1;"><div style="font-size:14px;font-weight:700;color:var(--text-01);">Live Preview</div><div style="font-size:12px;color:var(--text-03);">Buttons, tags and progress respond instantly.</div></div></div><div class="flex gap-8 mb-12"><button class="btn-sm" style="flex:1;">Primary</button><button class="btn-sm-outline" style="flex:1;">Outline</button></div><div class="tag-flow"><span class="tag">Tag One</span><span class="tag">Tag Two</span><span class="tag">Tag Three</span></div><div class="progress mt-12"><div class="progress-fill" style="width:65%;"></div></div></div>
-      <div class="menu-group" style="margin-top:16px;"><div class="menu-row" onclick="toggleDark()"><div class="mr-icon" style="background:var(--primary-bg);color:var(--primary);">&#127769;</div><span class="mr-label">Dark Mode</span><div class="toggle-track" style="width:44px;height:24px;border-radius:12px;background:var(--border);position:relative;"><div class="toggle-thumb" style="width:20px;height:20px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div></div></div></div>
+      <div class="preview-card glass-panel" style="margin-top:18px;"><div class="flex gap-12 mb-12"><div style="width:44px;height:44px;border-radius:16px;background:var(--primary);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><use href="#i-star"/></svg></div><div style="flex:1;"><div style="font-size:14px;font-weight:700;color:var(--text-01);">실시간 미리보기</div><div style="font-size:12px;color:var(--text-03);">버튼, 태그, 진행률 바 색상이 즉시 반영됩니다.</div></div></div><div class="flex gap-8 mb-12"><button class="btn-sm" style="flex:1;">기본 버튼</button><button class="btn-sm-outline" style="flex:1;">외곽선 버튼</button></div><div class="tag-flow"><span class="tag">태그 1</span><span class="tag">태그 2</span><span class="tag">태그 3</span></div><div class="progress mt-12"><div class="progress-fill" style="width:65%;"></div></div></div>
+      <div class="menu-group" style="margin-top:16px;"><div class="menu-row" onclick="toggleDark()"><div class="mr-icon" style="background:var(--primary-bg);color:var(--primary);">&#127769;</div><span class="mr-label">다크 모드</span><div class="toggle-track" style="width:44px;height:24px;border-radius:12px;background:var(--border);position:relative;"><div class="toggle-thumb" style="width:20px;height:20px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div></div></div></div>
     </div>
   </div>
 </div>
@@ -2283,9 +2282,9 @@ body {
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 
-</main><!-- end #main -->
+</main><!-- #main 끝 -->
 
-<!-- ==================== JAVASCRIPT ==================== -->
+<!-- ==================== 자바스크립트 ==================== -->
 <script>
 (function() {
   'use strict';
@@ -2344,7 +2343,7 @@ body {
       dot.className = 'sb-theme-dot' + (i === 0 ? ' active' : '');
       dot.style.background = t.c;
       dot.setAttribute('data-index', i);
-      dot.setAttribute('aria-label', 'Switch theme ' + (i + 1));
+      dot.setAttribute('aria-label', '테마 ' + (i + 1) + ' 전환');
       fragment.appendChild(dot);
     });
     dotsEl.appendChild(fragment);
@@ -2356,12 +2355,12 @@ body {
     root.style.setProperty('--primary', t.c);
     root.style.setProperty('--primary-dark', t.d);
 
-    // Compute lighter version
+    // 밝은 강조 색상 계산
     root.style.setProperty('--primary-light', t.c);
     root.style.setProperty('--primary-bg', t.c + '14');
     root.style.setProperty('--primary-bg-strong', t.c + '28');
 
-    // Update sidebar dots
+    // 사이드바 테마 도트 업데이트
     Array.prototype.forEach.call(dotsEl.children, function(d, i) {
       d.classList.toggle('active', i === idx);
     });
@@ -2370,7 +2369,7 @@ body {
     });
   }
 
-  // Navigation
+  // 화면 이동
   function navigateTo(screen) {
     location.hash = '#' + screen;
   }
@@ -2437,7 +2436,7 @@ body {
 
   window.addEventListener('hashchange', onHashChange);
 
-  // Click delegation for data-navigate
+  // data-navigate 클릭 위임
   document.addEventListener('click', function(e) {
     var el = e.target.closest('[data-navigate]');
     if (el) {
@@ -2461,7 +2460,7 @@ body {
     }
   });
 
-  // Gallery click
+  // 전체 보기(갤러리) 클릭
   if (galleryBtn) {
     galleryBtn.addEventListener('click', function() {
       navigateTo('__all__');
@@ -2469,7 +2468,7 @@ body {
     });
   }
 
-  // Keyboard navigation
+  // 키보드 단축키 이동
   document.addEventListener('keydown', function(e) {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
@@ -2494,25 +2493,25 @@ body {
     }
   });
 
-  // Init
+  // 초기화
   onHashChange();
 
-  // Mark initial theme circle active
+  // 기본 테마 원형 버튼 활성화 표시
   var defaultThemeCircle = document.querySelector('.theme-circle[data-color="#686bdd"]');
   if (defaultThemeCircle) defaultThemeCircle.classList.add('active');
 })();
 
-// Dark mode toggle
+// 다크 모드 전환
 function toggleDark() {
   document.documentElement.classList.toggle('dark');
 }
 
-// Section toggle
+// 섹션 접기/펼치기
 function toggleSection(titleEl) {
   titleEl.closest('.sb-section').classList.toggle('collapsed');
 }
 
-// Sidebar toggle (mobile)
+// 사이드바 전환 (모바일)
 function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
 }
@@ -2520,7 +2519,7 @@ function closeSidebar() {
   document.getElementById('sidebar').classList.remove('open');
 }
 
-// Filter screens
+// 화면 검색 필터
 function filterScreens(query) {
   query = query.toLowerCase().trim();
   document.querySelectorAll('.sb-item').forEach(function(item) {
@@ -2531,7 +2530,7 @@ function filterScreens(query) {
   });
 }
 
-// Theme from phone screen
+// 폰 화면에서 테마 변경
 function setThemeFromPhone(el) {
   var color = el.dataset.color;
   var dark = el.dataset.dark;

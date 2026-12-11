@@ -1,71 +1,71 @@
-# V3 设计套件
+# V3 디자인 키트
 
-[先读三分钟接手](../../docs/v3-design-philosophy.md#三分钟接手) → [看组件图鉴](index.html) → [复制页面模板](starter.html)。
+[먼저 3분 핸드오버 읽기](../../docs/v3-design-philosophy.md#3분-만에-파악하기) → [컴포넌트 도감 보기](index.html) → [페이지 템플릿 복사하기](starter.html).
 
-本套件复用已确认的 App 推介页的配色、留白、容器与动效关系，补齐通用状态。**Montserrat** 负责英文、数字与品牌文字；中文回退 Noto Sans SC、苹方或系统中文字体。默认正文 14px、关键操作热区 48px；已确认原型的小字不作为生产基线。
+이 키트는 확정된 앱 추천 페이지의 배색, 여백, 컨테이너 및 모션 관계를 재사용하고 공통 상태를 보완했습니다. **Montserrat**가 영문, 숫자 및 브랜드 텍스트를 담당하며, 중국어는 Noto Sans SC, PingFang 또는 시스템 중국어 글꼴로 폴백됩니다. 기본 본문은 14px, 핵심 액션 터치 영역은 48px이며, 확정된 프로토타입의 작은 글씨 크기는 프로덕션 기준선으로 삼지 않습니다.
 
-## 本地打开
+## 로컬에서 열기
 
-从仓库根目录启动服务，使文档、字体和原型都能访问：
+문서, 폰트, 프로토타입에 모두 접근할 수 있도록 저장소 루트 디렉터리에서 서버를 실행하세요:
 
 ```sh
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-- 图鉴：http://127.0.0.1:8766/mockup/v3-design-system/
-- 模板：http://127.0.0.1:8766/mockup/v3-design-system/starter.html
-- 已确认页面：http://127.0.0.1:8766/mockup/referral-plan/
+- 도감: http://127.0.0.1:8766/mockup/v3-design-system/
+- 템플릿: http://127.0.0.1:8766/mockup/v3-design-system/starter.html
+- 확정된 페이지: http://127.0.0.1:8766/mockup/referral-plan/
 
-无需 npm、构建工具或外部 JS 库。套件使用仓库已有 Montserrat TTF，离线也可展示。直接打开 HTML 也能看样式，但 HTTP 服务更适合验证路径与交互。
+npm, 빌드 도구 또는 외부 JS 라이브러리가 필요하지 않습니다. 키트는 저장소에 포함된 기존 Montserrat TTF를 사용하므로 오프라인에서도 표시됩니다. HTML을 직접 열어도 스타일을 볼 수 있지만, 경로와 인터랙션을 검증하려면 HTTP 서버가 더 적합합니다.
 
-## 文件职责
+## 파일 역할
 
-| 文件 | 用途 |
+| 파일 | 용도 |
 | --- | --- |
-| [tokens.css](tokens.css) | 日夜与三套主色、文字、间距、圆角、动效的共享变量 |
-| [fonts.css](fonts.css) | 400 / 500 / 600 / 700 / 800 真实 Montserrat 字重，引用 `app/src/main/res/font` |
-| [components.css](components.css) | `.v3-*` 布局、Hero、按钮、卡片、进度、分段行、表单、面板等基础样式 |
-| [index.html](index.html) / [guide.css](guide.css) | 可切主题、可看状态的组件图鉴；`guide.css` 只用于图鉴排版 |
-| [starter.html](starter.html) | 无业务依赖的完整页面骨架，手机/桌面自适应 |
-| [demo.js](demo.js) | 图鉴与模板的主题切换、示例状态和弹窗交互；**不提供业务逻辑** |
+| [tokens.css](tokens.css) | 라이트/다크 모드 및 3가지 메인 컬러, 텍스트, 간격, 모서리 둥글기, 모션의 공유 변수 |
+| [fonts.css](fonts.css) | `app/src/main/res/font`를 참조하는 400 / 500 / 600 / 700 / 800 실제 Montserrat 폰트 굵기 |
+| [components.css](components.css) | `.v3-*` 레이아웃, Hero, 버튼, 카드, 진행률, 세그먼트 행, 폼, 패널 등 기본 스타일 |
+| [index.html](index.html) / [guide.css](guide.css) | 테마 전환 및 상태 확인이 가능한 컴포넌트 도감; `guide.css`는 도감 레이아웃에만 사용 |
+| [starter.html](starter.html) | 비즈니스 의존성 없는 완전한 페이지 골격, 모바일/데스크톱 반응형 지원 |
+| [demo.js](demo.js) | 도감과 템플릿의 테마 전환, 예시 상태 및 모달 인터랙션; **비즈니스 로직은 제공하지 않음** |
 
-## 新页面复制方式
+## 새 페이지 복사 방법
 
-在 `mockup/your-page/` 中复制 `starter.html` 为 `index.html`，然后：
+`mockup/your-page/`에 `starter.html`을 `index.html`로 복사한 뒤 다음을 진행하세요:
 
-1. 将 stylesheet 改为 `../v3-design-system/components.css`。
-2. 将 script 改为 `../v3-design-system/demo.js`，或创建自己的业务脚本。生产页面移除所有 `data-*-demo` 演示处理，业务操作不要继续挂 `data-open-dialog` 的通用演示面板。
-3. 将“组件图鉴”链接改为 `../v3-design-system/index.html`，“模板复制说明”改为 `../v3-design-system/README.md`；品牌返回链接指向当前 `index.html`。根目录文档链接 `../../docs/...` 在同级新页面中保持有效。
-4. 替换标题、说明、类别、指标和操作；管理/设置页面直接删除 Hero，按规范配方复用分段行或列表。
-5. 页面私有样式用独立文件加载在 components 之后，不复制全套 tokens、不覆盖全局主题色。需要新通用组件时同步规范和图鉴。
+1. stylesheet 경로를 `../v3-design-system/components.css`로 변경합니다.
+2. script 경로를 `../v3-design-system/demo.js`로 변경하거나 자체 비즈니스 스크립트를 생성합니다. 프로덕션 페이지에서는 모든 `data-*-demo` 데모 처리를 제거하고, 비즈니스 액션에 `data-open-dialog` 공용 데모 패널을 계속 연결하지 마세요.
+3. "컴포넌트 도감" 링크를 `../v3-design-system/index.html`로, "템플릿 복사 안내"를 `../v3-design-system/README.md`로 변경하고, 브랜드 복귀 링크는 현재 `index.html`을 가리키도록 합니다. 루트 문서 링크 `../../docs/...`는 같은 레벨의 새 페이지에서도 유효하게 유지됩니다.
+4. 제목, 설명, 카테고리, 지표 및 액션을 교체합니다. 관리/설정 페이지는 Hero를 바로 삭제하고 가이드 레시피에 따라 세그먼트 행이나 목록을 재사용하세요.
+5. 페이지 전용 스타일은 별도 파일로 만들어 components 뒤에 로드하며, 전체 tokens를 복사하거나 전역 테마 컬러를 덮어쓰지 마세요. 새로운 공용 컴포넌트가 필요하면 가이드와 도감도 함께 동기화하세요.
 
-若导出到仓库之外，带上 `tokens.css`、`components.css`、`fonts.css` 和 `fonts.css` 引用的字体文件，更新相对路径并保留字体许可证。不要假定接手环境也有此仓库的 `app/` 路径。
+저장소 외부로 내보낼 때는 `tokens.css`, `components.css`, `fonts.css` 및 `fonts.css`가 참조하는 폰트 파일을 함께 포함하고 상대 경로를 업데이트하며 폰트 라이선스를 유지해야 합니다. 인수인계 환경에도 이 저장소의 `app/` 경로가 있다고 가정하지 마세요.
 
-## 字体层级速查
+## 폰트 계층 빠른 참조
 
-| 用途 | 字号 | 字重 | 颜色 |
+| 용도 | 크기 | 굵기 | 색상 |
 | --- | --- | --- | --- |
-| Hero 标题 | 28–40px | 800 | `ink`；少量强调可用 `on-tint` |
-| 页面标题 | 28–32px | 700 | `ink` |
-| 分区标题 | 20px | 700 | `ink` |
-| 卡片标题 | 15–16px | 600 | `ink` |
-| 正文 | 14–16px | 400 | 主体信息 `ink`，次级说明 `muted` |
-| 按钮 | 14px | 600 | 实色按钮 `primary-ink`，浅色按钮 `on-tint` |
-| 数字 | 40–55px | 600 | `ink`，等宽数字特性，单位 12–14px / 400 / `muted` |
-| 辅助标签 | 11–12px | 400–500 | `muted`；eyebrow 用 `primary` / 700 |
+| Hero 제목 | 28–40px | 800 | `ink`; 일부 강조에는 `on-tint` 사용 가능 |
+| 페이지 제목 | 28–32px | 700 | `ink` |
+| 섹션 제목 | 20px | 700 | `ink` |
+| 카드 제목 | 15–16px | 600 | `ink` |
+| 본문 | 14–16px | 400 | 주요 정보 `ink`, 보조 설명 `muted` |
+| 버튼 | 14px | 600 | 솔리드 버튼 `primary-ink`, 연한 버튼 `on-tint` |
+| 숫자 | 40–55px | 600 | `ink`, 고정폭 숫자 속성, 단위 12–14px / 400 / `muted` |
+| 보조 라벨 | 11–12px | 400–500 | `muted`; eyebrow는 `primary` / 700 |
 
-Montserrat 不包含中文，必须保留中文字体回退；不要通过合成加粗假造字体里不存在的字重。Android 已有同名字重资源与 `textMontserrat*` 样式，直接复用。详细字号、行高、对比度与移动端要求以 [设计哲学](../../docs/v3-design-philosophy.md) 为准。
+Montserrat에는 중국어가 포함되어 있지 않으므로 중국어 폰트 폴백을 반드시 유지해야 하며, 합성 볼드 처리로 폰트에 없는 굵기를 가짜로 만들지 마세요. Android에는 이미 같은 이름의 굵기 리소스와 `textMontserrat*` 스타일이 있으므로 그대로 재사용하면 됩니다. 상세한 폰트 크기, 행간, 대비 및 모바일 요구사항은 [디자인 철학](../../docs/v3-design-philosophy.md)을 기준으로 합니다.
 
-## 预览与验证
+## 미리보기 및 검증
 
-[桌面图鉴](guide-desktop.png) · [深色手机图鉴](guide-mobile-dark.png) · [手机页面模板](starter-mobile.png)。
+[데스크톱 도감](guide-desktop.png) · [다크 모바일 도감](guide-mobile-dark.png) · [모바일 페이지 템플릿](starter-mobile.png).
 
-2026-09-08 使用 Chrome / Playwright 检查：
+2026-09-08 Chrome / Playwright로 점검한 내용:
 
-- Montserrat 五档字体实际加载；浏览器渲染数字确认使用本地 `Montserrat SemiBold`，未回退到系统英文字体。
-- 三套主色 × 日夜模式 × 10 组文字/背景组合均达到 4.5:1。Hero 说明使用专门的 `on-hero`，避免默认辅助灰在染色背景上对比不足。
-- 图鉴主题切换、五种状态预览、弹窗确认和 Escape 返回正常，无 JavaScript 异常或资源请求失败。
-- 图鉴 / 模板在 320–1440px 的选定手机、平板、桌面宽度无横向溢出；390px 窗口下 200% CSS 缩放无横向溢出，模板弹窗仍可操作。
-- 本地文档、HTML、CSS 与字体引用路径已检查；App 推介页原有领取、审核重提和权益顺延流程回归通过。
+- Montserrat 5단계 폰트 굵기가 실제로 로드되었으며, 브라우저에서 숫자를 렌더링할 때 시스템 영문 폰트로 폴백되지 않고 로컬 `Montserrat SemiBold`를 사용함을 확인했습니다.
+- 3가지 메인 컬러 × 라이트/다크 모드 × 10개 텍스트/배경 조합 모두 4.5:1 대비를 충족했습니다. Hero 설명에는 전용 `on-hero`를 사용하여 기본 보조 회색이 틴트 배경 위에서 대비가 부족해지는 문제를 방지했습니다.
+- 도감 테마 전환, 5가지 상태 미리보기, 모달 확인 및 Escape 복귀가 정상 동작하며 JavaScript 예외나 리소스 요청 실패가 없었습니다.
+- 도감 / 템플릿이 320–1440px의 지정된 모바일, 태블릿, 데스크톱 너비에서 가로 오버플로가 없으며, 390px 창에서 200% CSS 확대 시에도 가로 오버플로가 없고 템플릿 모달을 정상 조작할 수 있었습니다.
+- 로컬 문서, HTML, CSS 및 폰트 참조 경로를 점검했으며, 앱 추천 페이지의 기존 수령, 검수 재제출 및 혜택 기간 연장 흐름 회귀 테스트를 통과했습니다.
 
-以上是 Web 原型验证，不代替 Android 真机字体缩放、TalkBack 或完整无障碍审计。
+위 내용은 Web 프로토타입 검증이며, Android 실기기 폰트 배율, TalkBack 또는 전체 접근성 감사를 대체하지 않습니다.

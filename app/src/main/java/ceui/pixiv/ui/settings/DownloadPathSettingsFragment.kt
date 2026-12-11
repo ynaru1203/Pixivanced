@@ -240,15 +240,15 @@ class DownloadPathSettingsFragment : Fragment(R.layout.fragment_download_path_se
 
     private val EXAMPLES = listOf(
         Example(DefaultTemplates.ILLUST, R.string.download_path_teach_example_classic_label),
-        Example("Shaft/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_flat_label),
-        Example("Shaft/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_by_author_label),
-        Example("Shaft/{author} ({author_id})/[?p>1:{title} {id}/]{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_multi_page_group_label),
-        Example("Shaft/{created:yyyy}/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_date_label),
-        Example("Shaft/[?R18:R18/][?AI:AI/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_r18_label),
-        Example("Shaft/Novels/{author}/[?series:{series}/{series_order} ]{title} {id}.txt", R.string.download_path_teach_example_novel_series_label),
-        Example("Shaft/Novels/[?series:{series}/{series_order} ]{title} {id}.txt", R.string.download_path_teach_example_novel_series_flat_label),
+        Example("Pixivanced/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_flat_label),
+        Example("Pixivanced/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_by_author_label),
+        Example("Pixivanced/{author} ({author_id})/[?p>1:{title} {id}/]{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_multi_page_group_label),
+        Example("Pixivanced/{created:yyyy}/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_date_label),
+        Example("Pixivanced/[?R18:R18/][?AI:AI/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}", R.string.download_path_teach_example_r18_label),
+        Example("Pixivanced/Novels/{author}/[?series:{series}/{series_order} ]{title} {id}.txt", R.string.download_path_teach_example_novel_series_label),
+        Example("Pixivanced/Novels/[?series:{series}/{series_order} ]{title} {id}.txt", R.string.download_path_teach_example_novel_series_flat_label),
         // 合并下载专用：合集不进系列子目录，直接落作者目录（issue #964 的诉求）。
-        Example("Shaft/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}", R.string.download_path_teach_example_novel_merge_label),
+        Example("Pixivanced/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}", R.string.download_path_teach_example_novel_merge_label),
     )
 
     private fun addTeachingCard(root: LinearLayout) {
@@ -522,15 +522,15 @@ class DownloadPathSettingsFragment : Fragment(R.layout.fragment_download_path_se
             ),
             QuickTemplate(
                 R.string.download_path_quick_merge_by_author,
-                "Shaft/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
+                "Pixivanced/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
             ),
             QuickTemplate(
                 R.string.download_path_quick_merge_by_series,
-                "Shaft/Novels/{series}/{series} 合集 1~{chapters} {id}.{ext}",
+                "Pixivanced/Novels/{series}/{series} 合集 1~{chapters} {id}.{ext}",
             ),
             QuickTemplate(
                 R.string.download_path_quick_merge_author_date,
-                "Shaft/Novels/{author} ({author_id})/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
+                "Pixivanced/Novels/{author} ({author_id})/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
             ),
         ),
     )

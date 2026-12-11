@@ -1,24 +1,24 @@
 ---
 name: genupdate
-description: Pixiv-Shaft 发版：确认版本、整理精简中文更新日志、提交到 classic、打标签并跟进 GitHub Actions 自动发布 APK。用户调用 $genupdate、/genupdate，或要求为 Pixiv-Shaft 发版、发布新版本时使用。单纯改版本号、commit/push、安装真机或编辑本 skill，不等于要求发布 release。
+description: "Pixivanced 릴리스: 버전 확인, 간결한 변경 로그 정리, classic 브랜치에 커밋, 태그 생성 및 GitHub Actions 자동 APK 배포 추적. 사용자가 $genupdate, /genupdate를 호출하거나 Pixivanced 새 버전 릴리스/배포를 요청할 때 사용합니다. 단순 버전 번호 변경, commit/push, 실기기 설치 또는 이 skill 편집만으로는 릴리스 요청에 해당하지 않습니다."
 ---
 
-# genupdate — Pixiv-Shaft 发版
+# genupdate — Pixivanced 릴리스
 
-沿用项目 Claude skill 的发布约定，使用 Codex 的终端工具与 `git`、`gh` 完成工作。执行前读取当前 `.github/workflows/gradle.yml`，以实际 CI 为准；不依赖 Claude 专属工具或配置。
+프로젝트의 Claude skill 릴리스 규칙을 따르며, Codex의 터미널 도구와 `git`, `gh`를 사용해 작업을 수행합니다. 실행 전에 현재 `.github/workflows/gradle.yml`을 읽어 실제 CI 구성을 기준으로 삼으며, Claude 전용 도구나 설정에는 의존하지 않습니다.
 
-## 发布约定
+## 릴리스 규칙
 
-- 仓库为 `CeuiLiSA/Pixiv-Shaft`，直接推送到 `classic`，不开 PR 或 feature branch。
-- 版本定义在 `app/build.gradle`。近期 `versionCode` 每版递增 **100**，先核对历史，不使用旧的语义版本计算公式。
-- 使用轻量标签 `vX.Y.Z`，指向包含全部待发布改动的最终版本提交，提交信息通常为 `chore(release): X.Y.Z`。
-- APK 命名为 `PixShaft_X.Y.Z_classic.apk`。
-- 推送标签会触发 CI 编译、签名、创建公开 release 并上传 APK。正常流程不手动创建 release，不上传旧的本地 APK。
-- 更新日志精简，分为「新功能 / 重要修复 / 其它」，每条一句中文短句。
+- 저장소는 `ynaru1203/Pixivanced`이며 PR이나 feature branch를 열지 않고 `classic`에 직접 push합니다.
+- 버전은 `app/build.gradle`에 정의되어 있습니다. 최근 `versionCode`는 버전마다 **100**씩 증가하므로 이전 시맨틱 버전 계산식을 쓰지 말고 먼저 히스토리를 대조하세요.
+- 경량 태그 `vX.Y.Z`를 사용하여 배포할 모든 변경 사항이 포함된 최종 버전 커밋을 가리키며, 커밋 메시지는 보통 `chore(release): X.Y.Z`입니다.
+- APK 파일명은 `Pixivanced_X.Y.Z_classic.apk`입니다.
+- 태그를 push하면 CI가 빌드, 서명, 공개 release 생성 및 APK 업로드를 트리거합니다. 정상 흐름에서는 수동으로 release를 생성하거나 이전 로컬 APK를 업로드하지 않습니다.
+- 변경 로그는 간결하게 「신규 기능 / 주요 수정 / 기타」로 나누며, 각 항목은 한 문장의 짧은 구문으로 작성합니다.
 
-## 1. 确认仓库、版本和发布范围
+## 1. 저장소, 버전 및 릴리스 범위 확인
 
-从当前目录、相邻的 `Pixiv-Shaft` 目录，或本 skill 解析符号链接后的实际路径定位仓库。确认 remote 对应上述仓库后，在仓库根目录执行命令，不在其他项目发版。
+현재 디렉터리, 인접한 `Pixivanced` 디렉터리 또는 이 skill의 심볼릭 링크를 해석한 실제 경로에서 저장소를 찾습니다. remote가 위 저장소와 일치하는지 확인한 뒤 저장소 루트 디렉터리에서 명령을 실행하며, 다른 프로젝트에서 릴리스하지 마세요.
 
 ```bash
 git status --short --branch
@@ -28,88 +28,88 @@ git ls-files --others --exclude-standard
 git log --oneline -5
 git remote -v
 gh auth status
-gh release list --repo CeuiLiSA/Pixiv-Shaft --limit 10 --json tagName,isDraft,isPrerelease,isLatest,publishedAt
+gh release list --repo ynaru1203/Pixivanced --limit 10 --json tagName,isDraft,isPrerelease,isLatest,publishedAt
 ```
 
-读取版本定义、近期版本提交、当前 workflow，以及上一正式 classic release 的正文和附件。排除草稿、预发布和其他分支的 release；不要直接把列表第一项当作上一版。用上一正式版本标签到本次候选提交的范围生成日志。
+버전 정의, 최근 버전 커밋, 현재 workflow 및 직전 정식 classic release의 본문과 첨부 파일을 읽습니다. 초안(draft), 프리릴리스 및 다른 브랜치의 release는 제외하고, 목록의 첫 번째 항목을 바로 이전 버전으로 간주하지 마세요. 직전 정식 버전 태그부터 이번 후보 커밋까지의 범위로 변경 로그를 생성합니다.
 
-版本选择优先级：用户明确指定的版本、当前已改好且尚未发布的版本、在已发布版本上递增 patch。需要新版本时按近期约定同步增加 `versionCode`。沿用已完成的版本升级，不重复加号；用户意图或版本历史有冲突时才询问。
+버전 선택 우선순위: 사용자가 명시적으로 지정한 버전 → 현재 이미 수정되어 있으나 아직 릴리스되지 않은 버전 → 이미 릴리스된 버전에서 patch 증가. 새 버전이 필요할 때는 최근 규칙에 맞춰 `versionCode`를 함께 증가시킵니다. 이미 완료된 버전 업그레이드는 그대로 사용하고 중복 증가시키지 않으며, 사용자 의도나 버전 히스토리에 충돌이 있을 때만 질문합니다.
 
-默认仅提交这次发布范围内的改动。用户明确要求全部 local changes 时，检查并纳入相关的已跟踪和未跟踪文件；不提交凭据、临时文件或构建产物。不覆盖其他会话的修改或暂存内容。先完成不依赖答复的检查和准备，再询问无法从上下文确定的范围。
+기본적으로 이번 릴리스 범위에 해당하는 변경 사항만 커밋합니다. 사용자가 모든 local changes를 포함하라고 명시적으로 요청한 경우 관련된 tracked 및 untracked 파일을 점검해 포함하되, 자격 증명, 임시 파일 또는 빌드 산출물은 커밋하지 마세요. 다른 세션의 수정 사항이나 staged 내용을 덮어쓰지 마세요. 답변이 필요 없는 점검과 준비를 먼저 완료한 뒤, 컨텍스트에서 확정할 수 없는 범위만 질문합니다.
 
-获取最新远端状态并确认 `classic` 与远端关系；不强推分支、不丢弃未知改动。通过 `git ls-remote --tags origin` 核对标签，不能只看本地标签。若只是要求写日志、升级版本或改造本 skill，做到该范围即可，不触发发布。
+최신 원격 상태를 가져와 `classic`과 원격의 관계를 확인하고, 브랜치를 강제 push하거나 알 수 없는 변경 사항을 버리지 마세요. 로컬 태그만 보지 말고 `git ls-remote --tags origin`으로 태그를 대조하세요. 단순히 변경 로그 작성, 버전 업그레이드 또는 이 skill 수정만 요청받은 경우 해당 범위까지만 수행하고 릴리스를 트리거하지 마세요.
 
-## 2. 准备更新日志和发布检查
+## 2. 변경 로그 준비 및 릴리스 점검
 
-锁定本次候选提交，结合提交历史与实际 diff 检查待发布内容；包括用户授权纳入但尚未提交的改动。
+이번 후보 커밋을 확정하고, 커밋 히스토리와 실제 diff를 결합해 사용자가 포함을 승인했으나 아직 커밋되지 않은 변경 사항까지 포함해 배포 대상을 점검합니다.
 
-- **新功能**：用户能感知的新能力和入口。
-- **重要修复**：崩溃、内存、数据、兼容性等影响使用的问题。
-- **其它**：UI、文案、交互的轻量调整。
-- 同主题的多次提交合并为一条；没有条目的分类省略，不凑数量。
-- 不带 commit hash、issue 编号或文件名，不堆 emoji、形容词或空话。
-- 纯 `refactor`、`docs`、`chore` 不写入日志；按实际影响判断，不能只看提交前缀。
-- 总长度尽量一屏可读，不把 git log 原样贴进 release。
+- **신규 기능**: 사용자가 체감할 수 있는 새로운 기능과 진입점.
+- **주요 수정**: 크래시, 메모리, 데이터, 호환성 등 사용에 영향을 미치는 문제.
+- **기타**: UI, 문구, 인터랙션의 가벼운 조정.
+- 같은 주제의 여러 커밋은 하나로 합치고, 항목이 없는 분류는 억지로 채우지 말고 생략합니다.
+- commit hash, 이슈 번호 또는 파일명을 넣지 않으며, 이모지, 형용사 또는 빈말을 늘어놓지 않습니다.
+- 순수 `refactor`, `docs`, `chore`는 로그에 적지 않으며, 커밋 접두사만 보지 말고 실제 영향을 기준으로 판단합니다.
+- 전체 길이는 한 화면에 읽힐 정도로 유지하고, git log를 그대로 release에 붙여넣지 마세요.
 
-将完整 Markdown 写入临时 notes 文件，保留真实换行。展示确切版本、发布范围和日志草稿。
+전체 Markdown을 실제 줄바꿈을 유지한 채 임시 notes 파일에 기록하고, 정확한 버전, 릴리스 범위 및 로그 초안을 보여줍니다.
 
-**默认先让用户审阅日志，再推送发布标签。** 当前 CI 在标签推送后就会创建公开 release，不能把审阅放在标签之后。用户已批准当前草稿，或明确要求直接发布、不再确认时，沿用授权，不重复询问。若确实需要等待审阅，先完成已授权的检查和修复，并说明这是本 skill 的默认要求，链接到本 `SKILL.md`。
+**기본적으로 먼저 사용자에게 변경 로그를 검토받은 뒤 릴리스 태그를 push합니다.** 현재 CI는 태그가 push되면 즉시 공개 release를 생성하므로 검토를 태그 이후로 미룰 수 없습니다. 사용자가 현재 초안을 이미 승인했거나, 추가 확인 없이 바로 릴리스하라고 명시적으로 요청한 경우 그 승인을 따르고 중복 질문하지 않습니다. 검토 대기가 필요하다면 이미 승인된 점검과 수정을 먼저 완료하고, 이것이 본 skill의 기본 요구사항임을 안내하며 이 `SKILL.md`를 링크하세요.
 
-根据实际改动执行必要检查，复用仍然有效的检查结果。当前 CI 包含单元测试、Room schema 检查、全模块 lint、release 构建和后续 instrumentation 测试；以当前 workflow 为准。遇到 release 专属 lint 或编译问题要修复根因，不靠修改 baseline 隐藏错误。
+실제 변경 사항에 따라 필요한 검증을 실행하고, 여전히 유효한 기존 검증 결과는 재사용합니다. 현재 CI에는 단위 테스트, Room schema 검사, 전체 모듈 lint, release 빌드 및 후속 instrumentation 테스트가 포함되어 있으므로 현재 workflow를 기준으로 삼으세요. release 전용 lint나 빌드 문제가 발생하면 baseline을 수정해 에러를 숨기지 말고 근본 원인을 해결하세요.
 
-## 3. 提交版本并推送标签
+## 3. 버전 커밋 및 태그 push
 
-先提交授权的功能改动，再完成最终版本提交：
+먼저 승인된 기능 변경 사항을 커밋한 뒤 최종 버전 커밋을 완료합니다:
 
-- 版本升级尚未提交：提交版本文件，使用 `chore(release): X.Y.Z`。
-- 当前顶部已经是完整的版本提交：直接复用。
-- 版本早已升级，但之后又有本次要发布的功能提交：在这些改动之后补最终 release 提交；若版本文件无需再改，可使用 `--allow-empty` 标记发布点。不能把标签打回旧版本提交而漏掉后续功能。
+- 버전 업그레이드가 아직 커밋되지 않은 경우: `chore(release): X.Y.Z`를 사용해 버전 파일을 커밋합니다.
+- 현재 HEAD가 이미 완전한 버전 커밋인 경우: 그대로 재사용합니다.
+- 버전은 일찍 올렸으나 그 이후에 이번 릴리스에 포함할 기능 커밋이 추가된 경우: 해당 변경 사항들 뒤에 최종 release 커밋을 추가하고, 버전 파일을 더 수정할 필요가 없다면 `--allow-empty`로 릴리스 지점을 표시할 수 있습니다. 이전 버전 커밋에 태그를 붙여 후속 기능을 누락해서는 안 됩니다.
 
-遵循当前仓库的提交约定，不从 Claude 配置照搬作者或署名。记录最终提交为 `VERSION_SHA`，推送 `classic`，并核对远端分支 SHA。
+현재 저장소의 커밋 규칙을 따르며 Claude 설정에서 작성자나 서명을 그대로 복사하지 마세요. 최종 커밋을 `VERSION_SHA`로 기록하고 `classic`에 push한 뒤 원격 브랜치 SHA를 대조 확인합니다.
 
-当前 workflow 会在标签运行中再次 checkout `origin/classic` 或 `origin/master`，因此标签 SHA 本身不足以证明 APK 来自该提交。读取 workflow 确认该行为是否仍存在；若存在，推标签前确认目标分支仍等于 `VERSION_SHA`，发布过程中不再推入无关提交，随后从 CI 日志核验实际 checkout 的 SHA。
+현재 workflow는 태그 실행 중 `origin/classic` 또는 `origin/master`를 다시 checkout하므로 태그 SHA만으로는 APK가 해당 커밋에서 빌드되었음을 보장하지 못합니다. workflow를 읽어 이 동작이 여전히 존재하는지 확인하고, 존재한다면 태그 push 전에 대상 브랜치가 여전히 `VERSION_SHA`와 같은지 확인하며 릴리스 도중 무관한 커밋을 더 push하지 말고, 이후 CI 로그에서 실제로 checkout된 SHA를 검증하세요.
 
-确认标签尚不存在后：
+태그가 아직 존재하지 않음을 확인한 뒤:
 
 ```bash
 git tag "$TAG" "$VERSION_SHA"
 git push origin "refs/tags/$TAG"
 ```
 
-其中 `TAG` 为 `vX.Y.Z`。如果相同标签已经指向本次提交，继续核对已有 CI 和 release，避免重复创建。标签有冲突时先检查远端标签、已有 release（包括草稿）和运行状态，按下方失败恢复规则处理。
+여기서 `TAG`는 `vX.Y.Z`입니다. 동일한 태그가 이미 이번 커밋을 가리키고 있다면 중복 생성을 피하고 기존 CI와 release를 이어서 확인합니다. 태그 충돌이 있으면 먼저 원격 태그, 기존 release(초안 포함) 및 실행 상태를 확인하고 아래 실패 복구 규칙에 따라 처리합니다.
 
-## 4. 跟进对应的 CI 运行
-
-```bash
-gh run list --repo CeuiLiSA/Pixiv-Shaft --workflow gradle.yml --event push --commit "$VERSION_SHA" --limit 10 --json databaseId,headSha,headBranch,event,status,conclusion,url
-gh run view "$RUN_ID" --repo CeuiLiSA/Pixiv-Shaft --json status,conclusion,headSha,jobs,url
-```
-
-按标签、提交 SHA 和事件匹配本次运行，不把同一 SHA 的分支构建或其他最新运行当成标签构建。刚推标签暂时查不到运行时，短暂等待后重查。长时间等待使用后台进程或不超过 60 秒的分段查询，并向用户报告有意义的进展。
-
-明确检查所有必要 job 和运行的最终 `conclusion`，不能只看命令退出码或 release 是否存在。当前 instrumentation job 在上传 release 之后运行，附件出现不代表全部检查通过。同时核验 CI 实际构建的提交；若与候选 SHA 不一致，不能宣称本次候选版本发布验证成功。
-
-### 失败恢复
-
-- runner、网络等临时失败，可有限重跑同一候选版本的失败任务。
-- 确认是代码、测试或 lint 问题，先修复并完成相关验证，再提交。
-- 仅当该标签没有任何 release（含草稿）或已发布附件、旧运行已经结束或取消，且修复重发属于已有授权时，才可纠正失败标签。先记录远端旧 SHA，使用带明确预期 SHA 的 lease 更新，避免覆盖并发变化。不要循环移动标签掩盖持续失败。
-- 已创建 release 或附件时，不擅自移动标签、删除重建 release 或替换 APK。先准备具体修复和重新发布方案；已有明确授权则沿用，否则说明实际影响后请求必要确认。
-
-## 5. 写入日志并验证发布结果
-
-读取 CI 创建的 release：
+## 4. 해당 CI 실행 추적
 
 ```bash
-gh release view "$TAG" --repo CeuiLiSA/Pixiv-Shaft --json url,body,assets,isDraft,isPrerelease,tagName
+gh run list --repo ynaru1203/Pixivanced --workflow gradle.yml --event push --commit "$VERSION_SHA" --limit 10 --json databaseId,headSha,headBranch,event,status,conclusion,url
+gh run view "$RUN_ID" --repo ynaru1203/Pixivanced --json status,conclusion,headSha,jobs,url
 ```
 
-把已确认的更新日志与 **本次 CI 生成的 SHA1 / SHA256 校验区块** 合并写入 `NOTES_FILE`。完整保留校验内容，不用其他版本或旧本地 APK 的校验值替代。使用文件传递多行正文：
+태그, 커밋 SHA 및 이벤트를 기준으로 이번 실행을 매칭하며, 같은 SHA의 브랜치 빌드나 다른 최신 실행을 태그 빌드로 착각하지 마세요. 태그를 방금 push해 실행이 아직 조회되지 않으면 잠시 기다린 뒤 다시 조회합니다. 장시간 대기는 백그라운드 프로세스나 60초 이하의 분할 조회를 사용하고, 사용자에게 의미 있는 진행 상황을 보고하세요.
+
+명령 종료 코드나 release 존재 여부만 보지 말고 모든 필수 job과 실행의 최종 `conclusion`을 명확히 확인하세요. 현재 instrumentation job은 release 업로드 이후에 실행되므로 첨부 파일이 올라왔다고 해서 모든 검사가 통과한 것은 아닙니다. 동시에 CI가 실제로 빌드한 커밋도 검증하며, 후보 SHA와 일치하지 않으면 이번 후보 버전 릴리스 검증이 성공했다고 선언해서는 안 됩니다.
+
+### 실패 복구
+
+- runner, 네트워크 등의 일시적 실패는 동일 후보 버전의 실패한 작업만 제한적으로 재실행할 수 있습니다.
+- 코드, 테스트 또는 lint 문제로 확인되면 먼저 수정하고 관련 검증을 마친 뒤 커밋하세요.
+- 해당 태그에 release(초안 포함)나 배포된 첨부 파일이 전혀 없고, 이전 실행이 이미 종료 또는 취소되었으며, 수정 후 재배포가 기존 승인 범위에 속할 때만 실패한 태그를 바로잡을 수 있습니다. 먼저 원격의 이전 SHA를 기록하고, 동시 변경을 덮어쓰지 않도록 명확한 예상 SHA를 지정한 lease 업데이트를 사용하세요. 지속적인 실패를 가리기 위해 태그를 반복 이동하지 마세요.
+- release나 첨부 파일이 이미 생성된 경우 임의로 태그를 이동하거나 release를 삭제 후 재생성하거나 APK를 교체하지 마세요. 먼저 구체적인 수정 및 재릴리스 방안을 준비하고, 명확한 사전 승인이 있으면 따르되 없으면 실제 영향을 설명한 뒤 필요한 확인을 요청하세요.
+
+## 5. 로그 작성 및 릴리스 결과 검증
+
+CI가 생성한 release를 조회합니다:
 
 ```bash
-gh release edit "$TAG" --repo CeuiLiSA/Pixiv-Shaft --latest --notes-file "$NOTES_FILE"
+gh release view "$TAG" --repo ynaru1203/Pixivanced --json url,body,assets,isDraft,isPrerelease,tagName
 ```
 
-最后确认：远端标签指向最终发布提交；CI 实际构建 SHA 与其一致；全部必要检查成功；版本正确；release 为正式公开版本且标记 latest；存在名称正确的 APK、下载链接及校验值。CI 未创建附件时诊断对应步骤，不通过手动创建空 release 掩盖失败。
+확인된 변경 로그와 **이번 CI가 생성한 SHA1 / SHA256 체크섬 블록**을 합쳐 `NOTES_FILE`에 기록합니다. 체크섬 내용은 빠짐없이 유지하며 다른 버전이나 이전 로컬 APK의 체크섬 값으로 대체하지 마세요. 여러 줄 본문 전달에는 파일을 사용합니다:
 
-最终给出 release 页面、APK 下载、tag 三个链接，并如实说明仍存在的 CI 问题或未提交改动。只有完成上述验证才能报告发布成功。
+```bash
+gh release edit "$TAG" --repo ynaru1203/Pixivanced --latest --notes-file "$NOTES_FILE"
+```
+
+마지막으로 확인 사항: 원격 태그가 최종 릴리스 커밋을 가리키는지, CI 실제 빌드 SHA가 이와 일치하는지, 모든 필수 검사가 성공했는지, 버전이 올바른지, release가 정식 공개 버전이며 latest로 표시되었는지, 올바른 이름의 APK와 다운로드 링크 및 체크섬이 존재하는지 점검합니다. CI가 첨부 파일을 생성하지 못한 경우 해당 단계를 진단하며, 수동으로 빈 release를 만들어 실패를 가리지 마세요.
+
+최종적으로 release 페이지, APK 다운로드, tag 세 개의 링크를 제공하고, 남아 있는 CI 문제나 미커밋 변경 사항이 있다면 사실대로 설명합니다. 위 검증을 모두 마친 경우에만 릴리스 성공을 보고할 수 있습니다.

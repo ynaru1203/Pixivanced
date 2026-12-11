@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import ceui.pixiv.danbooru.DanbooruAiDetector;
 import ceui.lisa.activities.Shaft;
 import ceui.lisa.database.AppDatabase;
 import ceui.lisa.database.MuteEntity;
@@ -147,7 +148,14 @@ public class IllustNovelFilter {
      * {@link #shouldBlurAi(Illust, boolean, boolean)}。
      */
     public static boolean isAiWork(Illust illust) {
-        return isAiWork(illust.isCreatedByAI(), illust.getTagNames());
+        if (illust == null) {
+            return false;
+        }
+        if (isAiWork(illust.isCreatedByAI(), illust.getTagNames())) {
+            return true;
+        }
+        return illust.getUser() != null
+                && DanbooruAiDetector.INSTANCE.isAiArtist(illust.getUser().getId());
     }
 
     /** 小说版 {@link #isAiWork(Illust)}。 */

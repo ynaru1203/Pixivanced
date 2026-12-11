@@ -50,8 +50,8 @@ class DefaultTemplatesTest {
         assertEquals("flags do not change the legacy default path", plain, both)
     }
 
-    @Test fun `backup default template uses ShaftBackups and json filename`() {
-        assertTrue(DefaultTemplates.BACKUP.startsWith("ShaftBackups/{title}_"))
+    @Test fun `backup default template uses PixivancedBackups and json filename`() {
+        assertTrue(DefaultTemplates.BACKUP.startsWith("PixivancedBackups/{title}_"))
         assertTrue(DefaultTemplates.BACKUP.endsWith(".json"))
     }
 

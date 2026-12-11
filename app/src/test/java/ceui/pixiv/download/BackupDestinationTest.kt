@@ -60,7 +60,7 @@ class BackupDestinationTest {
             defaults = BucketDefaults(template = "ShaftImages/{title}_{id}.{ext}", storage = storage),
         )
         val path = DownloadItems.backupDestination("Shaft-Backup.json", cfg)
-        assertEquals("ShaftBackups", path.directory.single())
+        assertEquals("PixivancedBackups", path.directory.single())
         assertTrue(path.filename, path.filename.startsWith("Shaft-Backup_"))
     }
 }

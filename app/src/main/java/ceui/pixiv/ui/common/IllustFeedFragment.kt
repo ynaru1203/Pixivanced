@@ -396,6 +396,11 @@ abstract class IllustFeedFragment(
             lastMuteRevision = revision
             rebindAllIllustCards(PAYLOAD_ILLUST_SPOILER_CHANGED)
         }
+        ceui.pixiv.danbooru.DanbooruAiDetector.revisionLive.observe(viewLifecycleOwner) { revision ->
+            if (revision > 0L) {
+                rebindAllIllustCards(PAYLOAD_ILLUST_SPOILER_CHANGED)
+            }
+        }
     }
 
     /**
@@ -510,6 +515,7 @@ abstract class IllustFeedFragment(
         get() = feedViewModel.currentCursor
 
     internal fun openDetail(item: IllustFeedItem) {
+        ceui.pixiv.danbooru.DanbooruAiDetector.onIllustClicked(item.illust.user?.id ?: 0L)
         val illustItems = currentIllustItems()
         val position = illustItems.indexOfFirst { it.illust.id == item.illust.id }
         // uuid 使用单次会话专属的随机 UUID，保证 Container 的所有权随单个 VActivity 生命周期绑定，

@@ -1,50 +1,50 @@
-# Sticker 下载、就绪与本地展示
+# 스티커 다운로드, 준비 상태 및 로컬 표시
 
-聊天和广场共用本系统。Pixiv 作品评论继续使用自己的 emoji/stamp 实现。
-数据协议沿用 fived/Weaver 的 `stickers-version`、`stickers?type=`、
-`pkgList`、`groupList`、`stickerId`、`media.resourceList`。
+채팅과 광장(Square)이 이 시스템을 공용으로 사용합니다. Pixiv 작품 댓글은 계속해서 자체 emoji/stamp 구현을 사용합니다.
+데이터 프로토콜은 fived/Weaver의 `stickers-version`, `stickers?type=`,
+`pkgList`, `groupList`, `stickerId`, `media.resourceList`를 그대로 따릅니다.
 
-## 数据流
+## 데이터 흐름
 
 ```mermaid
 flowchart LR
-  A[打开贴纸入口] --> B[检查本地完成标记与文件]
-  B -->|未就绪| C[Tokyo 获取版本和目录 JSON]
-  C --> D[按 SHA-256 从 GitHub Release 下载全部 4 个 ZIP]
-  D --> E[长度与 SHA-256 校验]
-  E --> F[安全解压与逐文件 CRC 校验]
-  F --> G[写入全部完成标记]
-  B -->|完整且未变化| H[展示贴纸面板]
+  A[스티커 진입점 열기] --> B[로컬 완료 마커 및 파일 확인]
+  B -->|미준비| C[Tokyo에서 버전 및 카탈로그 JSON 조회]
+  C --> D[SHA-256 기준으로 GitHub Release에서 ZIP 4개 전체 다운로드]
+  D --> E[길이 및 SHA-256 검증]
+  E --> F[안전한 압축 해제 및 파일별 CRC 검증]
+  F --> G[전체 완료 마커 기록]
+  B -->|무결성 확인 및 변경 없음| H[스티커 패널 표시]
   G --> H
   H --> I[LocalSticker ModelLoader]
-  I --> J[本地文件流]
+  I --> J[로컬 파일 스트림]
 ```
 
-API 为 `https://api.pixshaft.com/f/v1/stickers-version` 和
-`https://api.pixshaft.com/f/v1/stickers?type=customized|static|animation`。
-`pkgList.url` 仍保留原 COS 地址，作为旧客户端协议与本地目录的身份字段；
-新版不会请求这个地址，而是通过 `StickerDownloadSource` 将 `pkgList.sha256` 映射到：
+API는 `https://api.pixshaft.com/f/v1/stickers-version`과
+`https://api.pixshaft.com/f/v1/stickers?type=customized|static|animation`입니다.
+`pkgList.url`은 구형 클라이언트 프로토콜 및 로컬 카탈로그의 식별 필드로 기존 COS 주소를 계속 유지합니다.
+신규 버전은 이 주소를 요청하지 않고 `StickerDownloadSource`를 통해 `pkgList.sha256`을 다음 경로로 매핑합니다:
 
 ```text
 https://github.com/CeuiLiSA/Pixiv-Shaft/releases/download/sticker-assets/<sha256>.zip
 ```
 
-下载允许 GitHub 到 `release-assets.githubusercontent.com` 的 HTTPS 重定向，每一跳均检查
-域名和协议；不回退到 COS。`size`、SHA-256 和解压 CRC 校验继续生效。
-Tokyo 只返回小体积 JSON，不存储或转发 ZIP 字节。
+다운로드는 GitHub에서 `release-assets.githubusercontent.com`으로의 HTTPS 리다이렉트를 허용하며, 각 홉(hop)마다
+도메인과 프로토콜을 검사합니다. COS로 폴백하지 않습니다. `size`, SHA-256 및 압축 해제 CRC 검증은 계속 적용됩니다.
+Tokyo는 작은 크기의 JSON만 반환하며 ZIP 바이트를 저장하거나 중계하지 않습니다.
 
-目录、资源版本、磁盘 generation 和包 SHA-256 都不因换源改变，已经安装的资源直接复用；
-缺失或损坏的包从 GitHub 修复。旧版仍下载 COS，用户升级后新下载才切换到 GitHub；
-不要直接删除旧 COS 对象或把原 API 的 URL 改为 GitHub，否则旧版的域名校验会失败。
+카탈로그, 리소스 버전, 디스크 generation 및 패키지 SHA-256은 소스 변경으로 인해 바뀌지 않으며, 이미 설치된 리소스는 그대로 재사용합니다.
+누락되거나 손상된 패키지는 GitHub에서 복구합니다. 구버전은 계속 COS에서 다운로드하며, 사용자가 업데이트한 후 새 다운로드 시에만 GitHub로 전환됩니다.
+구버전의 도메인 검증이 실패하지 않도록 기존 COS 객체를 직접 삭제하거나 기존 API의 URL을 GitHub로 바꾸지 마세요.
 
-## GitHub 资源发布
+## GitHub 리소스 배포
 
-[资源 Release](https://github.com/CeuiLiSA/Pixiv-Shaft/releases/tag/sticker-assets)
-存放四份原始 ZIP（总计 134,101,508 字节），以及原样保留 64 位 ID 的目录快照、版本与校验清单。
-ZIP 以完整 SHA-256 命名，附件标签标明原始路径；目录快照名含内容版本摘要。
-此资源 Release 保持 pre-release 且不标记 Latest，不影响 App 的正式版更新检测。
+[리소스 Release](https://github.com/CeuiLiSA/Pixiv-Shaft/releases/tag/sticker-assets)에는
+원본 ZIP 4개(총 134,101,508 바이트)와 64비트 ID를 원형 그대로 보존한 카탈로그 스냅샷, 버전 및 체크섬 매니페스트가 저장됩니다.
+ZIP 파일명은 전체 SHA-256으로 지정하고 첨부 파일 라벨에 원본 경로를 표기하며, 카탈로그 스냅샷 이름에는 콘텐츠 버전 다이제스트를 포함합니다.
+이 리소스 Release는 pre-release 상태를 유지하고 Latest로 마킹하지 않아 앱의 정식 버전 업데이트 감지에 영향을 주지 않습니다.
 
-本机发布命令（需要 Python 3.11+ 和已登录的 `gh`）：
+로컬 배포 명령(Python 3.11+ 및 로그인된 `gh` 필요):
 
 ```sh
 python3 scripts/publish_sticker_assets.py \
@@ -52,81 +52,81 @@ python3 scripts/publish_sticker_assets.py \
   /tmp/sticker-release --publish
 ```
 
-不加 `--publish` 时只在本地准备文件。脚本先核对目录引用、ZIP 大小、SHA-256 和 CRC，
-再创建草稿、上传并核对 GitHub 服务端摘要，发布后验证全部附件的匿名完整下载。
-重跑会跳过摘要相同的已有附件，拒绝覆盖不同内容，整个流程不读取或写入 COS。
-将来更新资源时，先把新增 SHA-256 对应的 ZIP 发布到此 Release 并验证，再部署新目录；
-旧 ZIP 保留，保证持有旧目录的客户端仍可修复资源。若启用 GitHub immutable releases，
-需要为新资源另建 Release 并同步调整客户端的 `RELEASE_BASE`，不能覆盖已有资源。
+`--publish`를 빼면 로컬에서만 파일을 준비합니다. 스크립트는 먼저 카탈로그 참조, ZIP 크기, SHA-256 및 CRC를 대조한 뒤
+드래프트를 생성하고 업로드하여 GitHub 서버 측 다이제스트를 대조하며, 배포 후 모든 첨부 파일의 익명 전체 다운로드를 검증합니다.
+재실행 시 다이제스트가 동일한 기존 첨부 파일은 건너뛰고 다른 내용으로 덮어쓰는 것을 거부하며, 전체 과정에서 COS를 읽거나 쓰지 않습니다.
+향후 리소스를 업데이트할 때는 먼저 새로 추가된 SHA-256에 해당하는 ZIP을 이 Release에 배포하고 검증한 뒤 새 카탈로그를 배포하세요.
+기존 ZIP은 유지하여 구버전 카탈로그를 가진 클라이언트도 여전히 리소스를 복구할 수 있도록 합니다. GitHub immutable releases가 활성화된 경우,
+새 리소스를 위해 별도의 Release를 만들고 클라이언트의 `RELEASE_BASE`를 맞춰 조정해야 하며 기존 리소스를 덮어쓸 수 없습니다.
 
-## 三层标记
+## 3계층 마커
 
-保存到应用私有的 `noBackupFilesDir/stickers`，不会随图片缓存清理，也不进入 Android 备份。
+앱 전용 `noBackupFilesDir/stickers`에 저장되므로 이미지 캐시 정리 시 함께 지워지지 않으며 Android 백업에도 포함되지 않습니다.
 
 ```text
 stickers/
   catalog.json
-  ready.json                       # 全部包完成后最后写入的 generation
+  ready.json                       # 모든 패키지 완료 후 마지막으로 기록되는 generation
   packages/<ZIP SHA-256>/
-    archive.zip                    # 下载后仍保留
-    downloaded.json                # URL、长度、SHA-256
-    extracted.json                 # 包 SHA-256、全部解压文件的路径/长度/CRC
-    files/                         # 保留 ZIP 原始目录结构
+    archive.zip                    # 다운로드 후에도 유지
+    downloaded.json                # URL, 길이, SHA-256
+    extracted.json                 # 패키지 SHA-256, 모든 압축 해제 파일의 경로/길이/CRC
+    files/                         # ZIP 원본 디렉터리 구조 유지
 ```
 
-`customized` 和 `static` 共享两份 ZIP，按下载 URL 去重；64/128 两种尺寸全部下载。
-只有所有 ZIP、所有解压标记、全部被引用的本地资源存在且校验成功，才写 `ready.json`。
-开始修复/安装时先关闭总就绪标记。各标记通过临时文件、`fsync`、同目录重命名提交。
-解压路径必须在目标目录内，限制单文件、总解压字节数与条目数，并检查 CRC。
+`customized`와 `static`은 두 개의 ZIP을 공유하므로 다운로드 URL 기준으로 중복을 제거합니다. 64/128 두 가지 해상도를 모두 다운로드합니다.
+모든 ZIP, 모든 압축 해제 마커, 참조되는 모든 로컬 리소스가 존재하고 검증에 성공한 경우에만 `ready.json`을 기록합니다.
+복구/설치를 시작할 때는 먼저 전체 준비 마커를 닫습니다. 각 마커는 임시 파일, `fsync`, 동일 디렉터리 내 이름 변경(rename)을 통해 커밋합니다.
+압축 해제 경로는 반드시 대상 디렉터리 내부여야 하며, 단일 파일 크기, 전체 압축 해제 바이트 수 및 항목 수를 제한하고 CRC를 검사합니다.
 
-进程第一次准备资源时，完整验证 ZIP SHA-256 和解压文件 CRC。之后每次打开入口在 IO
-线程检查全部文件及标记的存在、长度、修改时间；文件未变化时复用本次进程已验证的结果，
-避免重复读数百 MB。文件丢失或变化则重新校验和修复。网络不可用时，已保存的完整目录和
-资源仍可通过验证进入就绪状态。失败包重试会复用已通过校验的 ZIP。
+프로세스가 처음 리소스를 준비할 때는 ZIP SHA-256과 압축 해제 파일 CRC를 전체 검증합니다. 이후 진입점을 열 때마다 IO
+스레드에서 모든 파일 및 마커의 존재 여부, 크기, 수정 시각을 확인합니다. 파일이 변경되지 않았으면 현재 프로세스에서 이미 검증된 결과를 재사용하여
+수백 MB를 반복해서 읽는 것을 방지합니다. 파일이 누락되었거나 변경된 경우 재검증 및 복구를 수행합니다. 네트워크를 사용할 수 없을 때도 이미 저장된 완전한 카탈로그와
+리소스는 검증을 거쳐 준비 상태로 진입할 수 있습니다. 실패한 패키지 재시도 시 이미 검증을 통과한 ZIP은 재사용합니다.
 
-下载由应用作用域中的单个任务串行管理。聊天、广场或多次点击加入同一任务；关闭弹窗不
-取消下载，避免旋转屏幕或切换页面反复下载。面板观察状态，退出后停止观察；加载中只显示
-进度，失败显示原因与重试，只有 Ready 才构造贴纸网格。
+다운로드는 앱 스코프의 단일 작업에서 직렬로 관리됩니다. 채팅, 광장 또는 여러 번의 클릭 모두 동일한 작업에 합류합니다. 팝업을 닫아도
+다운로드를 취소하지 않아 화면 회전이나 페이지 전환 시 반복 다운로드를 방지합니다. 패널은 상태를 관찰하다가 종료 시 관찰을 중단합니다. 로딩 중에는
+진행률만 표시하고, 실패 시 원인과 재시도 버튼을 표시하며, Ready 상태일 때만 스티커 그리드를 구성합니다.
 
-## Glide 与消息
+## Glide 및 메시지
 
-Glide 输入是 `LocalSticker(stickerId, generation, resourceSize)`，只有本地 `ModelLoader` 能处理。
-Fetcher 返回 `DataSource.LOCAL` 的文件流；没有转换为 `GlideUrl` 的路径、没有网络备用加载。
-选择器及广场回应图标固定读取本地 64 档资源，聊天消息固定读取本地 128 档资源，
-与 View 的物理像素和屏幕密度无关。缓存键含资源 generation 和资源尺寸，允许内存复用，关闭重复的 Glide 磁盘缓存。
-资源列表中的 256 档未包含在 ZIP 时，选择已有的 128 档；不请求它的 URL。
+Glide 입력은 `LocalSticker(stickerId, generation, resourceSize)`이며, 로컬 `ModelLoader`만 이를 처리할 수 있습니다.
+Fetcher는 `DataSource.LOCAL` 파일 스트림을 반환합니다. `GlideUrl`로 변환하는 경로나 네트워크 폴백 로딩은 존재하지 않습니다.
+선택기(Picker) 및 광장 반응 아이콘은 로컬 64 규격 리소스를 고정으로 읽고, 채팅 메시지는 로컬 128 규격 리소스를 고정으로 읽으며
+View의 물리 픽셀 및 화면 밀도와 무관합니다. 캐시 키에는 리소스 generation과 리소스 크기가 포함되어 메모리 재사용을 허용하며, 중복되는 Glide 디스크 캐시는 비활성화합니다.
+리소스 목록의 256 규격이 ZIP에 포함되지 않은 경우 이미 존재하는 128 규격을 선택하며, 해당 URL은 요청하지 않습니다.
 
-聊天 WS/历史增加可选的 `sticker_id` 十进制字符串；服务端 SQLite 使用 TEXT，Android
-使用 Long，避免 JS 64 位 ID 精度损失。聊天 Room 数据库通过 3→4 的加列迁移保留历史。
-旧客户端仍能看到 `[贴纸]` 文本。广场新增 `reactions/stickers/{stickerId}`，服务端校验
-目录中的 ID，返回 `stickerId`，客户端使用相同本地图片组件展示。
+채팅 WS/히스토리에 선택적 `sticker_id` 10진수 문자열을 추가합니다. 서버 SQLite는 TEXT를 사용하고 Android는
+Long을 사용하여 JS 64비트 ID 정밀도 손실을 방지합니다. 채팅 Room 데이터베이스는 3→4 컬럼 추가 마이그레이션을 통해 히스토리를 보존합니다.
+구버전 클라이언트는 여전히 `[贴纸]` 텍스트를 보게 됩니다. 광장에는 `reactions/stickers/{stickerId}`가 추가되었으며, 서버가
+카탈로그 내 ID를 검증해 `stickerId`를 반환하면 클라이언트는 동일한 로컬 이미지 컴포넌트를 사용해 표시합니다.
 
-## 诊断
+## 진단
 
-正式版与调试版均输出 `Sticker-System`，无需打开 Timber 调试开关：
+릴리스 빌드와 디버그 빌드 모두 Timber 디버그 스위치를 켜지 않아도 `Sticker-System` 로그를 출력합니다:
 
 ```sh
 adb -s 37261FDJH004FJ logcat -v time -s Sticker-System
 ```
 
-关键事件：`prepare_start` / `prepare_join`、`metadata_start` / `metadata_complete`、
-`versions`、`zip_check`、`download_start` / `progress` / `download_verified`、
-`download_marker`、`extract_start` / `extract_verified` / `extract_reused`、
-`gate_closed` / `gate_ready` / `gate_reused`、`panel_requested` / `panel_blocked` /
-`panel_open`、`sticker_selected`、`installation_failed` / `local_file_failed`。
-每个资源版本首次读取 64/128 档分别记录 `local_resource_resolved source=LOCAL`，包含尺寸和本地文件路径。
-进度日志最多每两秒一条；错误保留异常及文件或贴纸 ID，日志不含会话凭证。
+주요 이벤트: `prepare_start` / `prepare_join`, `metadata_start` / `metadata_complete`,
+`versions`, `zip_check`, `download_start` / `progress` / `download_verified`,
+`download_marker`, `extract_start` / `extract_verified` / `extract_reused`,
+`gate_closed` / `gate_ready` / `gate_reused`, `panel_requested` / `panel_blocked` /
+`panel_open`, `sticker_selected`, `installation_failed` / `local_file_failed`.
+각 리소스 버전에서 64/128 규격을 처음 읽을 때 크기와 로컬 파일 경로를 포함한 `local_resource_resolved source=LOCAL`을 각각 기록합니다.
+진행률 로그는 최대 2초에 한 번씩만 남기며, 오류는 예외와 파일 또는 스티커 ID를 보존하되 로그에 세션 자격 증명은 포함하지 않습니다.
 
-## 选择器容器与滚动
+## 선택기 컨테이너 및 스크롤
 
-Post 使用 witstudio 的 `WitBottomSheet`，复用 Material 的拖拽、返回与嵌套滚动。聊天使用输入框下方的内嵌选择器，复用旧版 `BottomPanelCoordinator` 的键盘切换、返回关闭、消息区点击收起和键盘高度。两种入口共用加载门禁、分类与本地资源网格。
-手机贴底、宽屏最大 640dp。内容高度有界，网格自行滚动。贴纸 sheet 表面不垫底部安全区，RecyclerView 的 bottom padding 为导航栏/键盘 inset + 8dp，clipToPadding=false；滚动中图片可经过手势区域，到底时最后一排完整停在安全区上方。
-分类直接复用小说阅读器 bg_reader_segment_track / bg_reader_segment_option：42dp 轨道、36dp 选中块，外围保留 48dp 热区；宽度随文字收紧，长文案时横向滚动。选中背景使用宿主 colorPrimary，文字使用 V3Palette.onPrimary，避免 Material 指示器默认 tint。不显示标题；左侧关闭与右上角分类在同一行。
-同一 sheet 只建立一个 RecyclerView 和 adapter，目录仅整理一次，分别保存三个分类的滚动位置；重复点击当前 tab 不触发刷新。
-选择器关闭时取消观察，图片离屏即清理 Glide 请求；未挂载的 View 不解码图片。每格 48dp（8dp 内边距，图像约 32dp），Pixel 8 约 8 列、6 行；只读取 64 档本地资源。
+Post는 witstudio의 `WitBottomSheet`를 사용하여 Material의 드래그, 뒤로가기 및 중첩 스크롤을 재사용합니다. 채팅은 입력창 아래의 인라인 선택기를 사용하며, 기존 `BottomPanelCoordinator`의 키보드 전환, 뒤로가기 닫기, 메시지 영역 터치 시 접기 및 키보드 높이를 재사용합니다. 두 진입점 모두 로딩 게이트, 카테고리 및 로컬 리소스 그리드를 공유합니다.
+모바일에서는 하단에 밀착되고 와이드 스크린에서는 최대 640dp입니다. 콘텐츠 높이는 제한되어 있으며 그리드가 자체적으로 스크롤됩니다. 스티커 sheet 표면에는 하단 안전 영역(safe area) 패딩을 두지 않고, `RecyclerView`의 bottom padding을 내비게이션 바/키보드 inset + 8dp로 설정하며 `clipToPadding=false`를 적용합니다. 스크롤 중 이미지가 제스처 영역을 지나갈 수 있으며 끝까지 내렸을 때 마지막 줄이 안전 영역 위에 온전히 멈춥니다.
+카테고리는 소설 리더의 `bg_reader_segment_track` / `bg_reader_segment_option`을 그대로 재사용합니다. 42dp 트랙, 36dp 선택 블록이며 외부에 48dp 터치 영역(hit target)을 유지합니다. 너비는 텍스트에 맞게 타이트하게 잡히며 긴 텍스트일 경우 가로 스크롤됩니다. 선택 배경은 호스트 `colorPrimary`를, 텍스트는 `V3Palette.onPrimary`를 사용하여 Material 인디케이터 기본 tint를 피합니다. 제목은 표시하지 않으며 좌측 닫기 버튼과 우측 상단 카테고리가 같은 줄에 위치합니다.
+동일 sheet에는 하나의 `RecyclerView`와 adapter만 생성하고, 카탈로그는 한 번만 정리하며, 세 카테고리의 스크롤 위치를 각각 저장합니다. 현재 탭을 중복 클릭해도 새로고침이 트리거되지 않습니다.
+선택기를 닫을 때 관찰을 취소하고, 이미지가 화면을 벗어나면 즉시 Glide 요청을 정리하며, 마운트되지 않은 View는 이미지를 디코딩하지 않습니다. 각 셀은 48dp(8dp 내부 패딩, 이미지 약 32dp)이며 Pixel 8 기준 약 8열 6행으로 표시되고, 64 규격 로컬 리소스만 읽습니다.
 
-选择器测试覆盖日夜、320dp 窄屏、两倍字号、Ready/Failed 门禁、tab adapter 复用和重复点击无刷新；使用原生图形引擎验证四种主题的选中底与宿主主色一致，正常字号轨道保留 48dp 热区且不撑满整行。
+선택기 테스트는 주야간 테마, 320dp 좁은 화면, 2배 글꼴 크기, Ready/Failed 게이트, 탭 adapter 재사용 및 중복 클릭 시 미갱신을 커버합니다. 네이티브 그래픽 엔진을 사용하여 4가지 테마의 선택 배경색이 호스트 주색상과 일치하는지, 기본 글꼴 크기에서 트랙이 48dp 터치 영역을 유지하며 전체 줄을 채우지 않는지 검증합니다.
 
-聊天消息贴纸显示为 64dp，继续读取本地 128 像素资源；双方贴纸均无气泡背景、阴影和内边距。带引用时仅引用块保留主题浅色底与可读文字，发送状态和长按操作照常保留。
+채팅 메시지 스티커는 64dp로 표시되며 로컬 128픽셀 리소스를 계속 읽습니다. 양쪽 모두 스티커에 말풍선 배경, 그림자 및 내부 패딩이 없습니다. 인용(reply)이 포함된 경우 인용 블록만 테마 연한 배경과 가독성 있는 텍스트를 유지하며, 전송 상태와 롱클릭 동작은 기존과 동일하게 유지됩니다.
 
-聊天内嵌面板没有关闭行、拖拽条或遮罩，发送贴纸后保持展开。导航栏留白由原有键盘协调器单独负责，网格不重复添加 IME inset。隐藏面板或页面停止时移除内容 View，释放 Glide 请求；同一资源版本重新检查就绪后复用三个分类的滚动位置。
+채팅 인라인 패널에는 닫기 줄, 드래그 핸들 또는 딤(scrim) 배경이 없으며 스티커 전송 후에도 펼쳐진 상태를 유지합니다. 내비게이션 바 여백은 기존 키보드 코디네이터가 전담하며 그리드에 IME inset을 중복 추가하지 않습니다. 패널을 숨기거나 페이지가 중지되면 콘텐츠 View를 제거하고 Glide 요청을 해제합니다. 동일 리소스 버전의 준비 상태 재확인 후 세 카테고리의 스크롤 위치를 재사용합니다.

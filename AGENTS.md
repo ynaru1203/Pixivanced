@@ -1,20 +1,20 @@
-# V3 页面设计入口
+# V3 페이지 디자인 진입 가이드
 
-涉及 V3 页面设计、UI 原型、视觉调整或新组件时，先读 [V3 设计哲学](docs/v3-design-philosophy.md) 的「三分钟接手」与对应组件章节，再开始实现。
+V3 페이지 디자인, UI 프로토타입, 시각적 조정 또는 새 컴포넌트를 다룰 때는 먼저 [V3 디자인 철학](docs/v3-design-philosophy.md)의 「3분 만에 파악하기」와 해당 컴포넌트 장을 읽은 뒤 구현을 시작하세요.
 
-- 用户确认的视觉基准是 [App 推荐计划](mockup/referral-plan/index.html)。复用其主题染色、留白、字级、容器与动效关系；按业务调整内容。
-- 平板内容页同时参考 [平板设计方案](docs/tablet-design/README.md) 与两套交互原型；只迁移视觉与布局关系，不把推荐计划的奖励业务带入内容页。
-- 新 Web 原型优先使用 [设计套件](mockup/v3-design-system/README.md) 中的 tokens、组件和 starter；通过 [组件图鉴](mockup/v3-design-system/index.html) 对照。
-- 英文、数字与品牌文字使用 Montserrat 的真实 400–800 字重，中文保留系统中文字体回退；按规范同时设置字号、字重、行高与文字角色色。
-- Android 继续复用 `witstudio`、`V3Palette` 和现有日夜资源。Web 色值与 px 不是 Android 全局资源的替换值；正文可读性和原生触控尺寸优先。
-- 实现前明确推广/展示的对象、主操作及状态；示例业务规则不自动成为其他页面的需求。
-- 验收覆盖深浅主题、窄屏、长文案、字体放大和主要交互状态。视觉规则的更新写回统一规范，避免只留在会话中。
+- 사용자가 확정한 시각적 기준은 [앱 추천 플랜](mockup/referral-plan/index.html)입니다. 테마 컬러링, 여백, 폰트 크기, 컨테이너 및 모션 관계를 재사용하고, 비즈니스에 맞게 내용을 조정하세요.
+- 태블릿 콘텐츠 페이지는 [태블릿 디자인 방안](docs/tablet-design/README.md)과 두 가지 인터랙티브 프로토타입도 함께 참고하되, 시각적 요소와 레이아웃 관계만 이식하고 추천 플랜의 리워드 비즈니스를 콘텐츠 페이지에 가져오지 마세요.
+- 새 웹 프로토타입은 [디자인 키트](mockup/v3-design-system/README.md)의 tokens, 컴포넌트 및 starter를 우선 사용하고, [컴포넌트 도감](mockup/v3-design-system/index.html)과 대조하세요.
+- 영문, 숫자 및 브랜드 텍스트는 Montserrat의 실제 400–800 굵기를 사용하고, 한국어/CJK 텍스트는 시스템 폰트 폴백을 유지하며, 규격에 맞게 글자 크기, 굵기, 줄 높이 및 텍스트 역할 색상을 함께 설정하세요.
+- Android에서는 계속해서 `witstudio`, `V3Palette` 및 기존 주간/야간 리소스를 재사용합니다. 웹 색상 값과 px은 Android 전역 리소스의 대체 값이 아니며, 본문 가독성과 네이티브 터치 영역 크기를 우선합니다.
+- 구현 전에 홍보/표시 대상, 주요 액션 및 상태를 명확히 하세요. 예시 비즈니스 규칙이 자동으로 다른 페이지의 요구사항이 되지는 않습니다.
+- 검수는 다크/라이트 테마, 좁은 화면, 긴 문구, 글꼴 확대 및 주요 인터랙션 상태를 포함해야 합니다. 시각적 규칙의 업데이트는 세션 내에만 두지 말고 통합 규범 문서에 다시 반영하세요.
 
-这份文件仅约定 V3 设计工作，不改变其他任务的流程。
+이 문서는 V3 디자인 작업에만 적용되며, 다른 작업의 프로세스를 변경하지 않습니다.
 
-## 部署拓扑
+## 배포 토폴로지
 
-- `pixshaft-api` 中 media API 部署到 `ssh tokyo`。
-- 其他 `pixshaft-api` 服务统一部署到 `ssh pixshaft`。
-- 主 API 公网入口为 `https://pixshaft.com`。
-- Media API 公网入口为 `https://api.pixshaft.com`，使用 Tokyo 独立登录会话；图片字节通过 API 返回的 COS 签名地址直传。
+- `pixshaft-api` 중 media API는 `ssh tokyo`에 배포합니다.
+- 기타 `pixshaft-api` 서비스는 일괄적으로 `ssh pixshaft`에 배포합니다.
+- 메인 API 공용 엔드포인트는 `https://pixshaft.com`입니다.
+- Media API 공용 엔드포인트는 `https://api.pixshaft.com`이며, Tokyo의 독립 로그인 세션을 사용합니다. 이미지 바이트는 API가 반환하는 COS 서명 주소로 직접 전송합니다.

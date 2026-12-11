@@ -1,10 +1,10 @@
-# Pixiv Shaft Remastered
+# Pixivanced
 
-Pixiv Shaft Remastered는 [Pixiv-Shaft](https://github.com/CeuiLiSA/Pixiv-Shaft)를 기반으로 만든 비공식 Android 앱입니다. pixiv에서 제작하거나 운영하는 공식 앱이 아닙니다.
+Pixivanced는 [Pixiv-Shaft](https://github.com/CeuiLiSA/Pixiv-Shaft)를 기반으로 만든 비공식 Android 앱입니다. pixiv에서 제작하거나 운영하는 공식 앱이 아닙니다.
 
 ## 설치
 
-[GitHub Releases](https://github.com/ynaru1203/Pixiv-Shaft_Remastered/releases)에서 APK를 받을 수 있습니다.
+[GitHub Releases](https://github.com/ynaru1203/Pixivanced/releases)에서 APK를 받을 수 있습니다.
 
 ## 주요 기능
 

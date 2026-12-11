@@ -49,20 +49,20 @@ object ConfigPresets {
     fun modern(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/Illusts/[?R18:R18/][?AI:AI/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/Illusts/[?R18:R18/][?AI:AI/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/Ugoira/{author} ({author_id})/{title} {id}.gif",
+                    template = "Pixivanced/Ugoira/{author} ({author_id})/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/Novels/{author} ({author_id})/{title} {id}.txt",
+                    template = "Pixivanced/Novels/{author} ({author_id})/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/Novels/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -73,14 +73,14 @@ object ConfigPresets {
     fun flat(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
-                Bucket.Ugoira to BucketConfig(template = "Shaft/{title} {id}.gif", storage = imagesStorage),
-                Bucket.Novel  to BucketConfig(template = "Shaft/{title} {id}.txt", storage = downloadsStorage),
+                Bucket.Ugoira to BucketConfig(template = "Pixivanced/{title} {id}.gif", storage = imagesStorage),
+                Bucket.Novel  to BucketConfig(template = "Pixivanced/{title} {id}.txt", storage = downloadsStorage),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP,  storage = downloadsStorage),
@@ -91,20 +91,20 @@ object ConfigPresets {
     fun byDate(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{created:yyyy}/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{created:yyyy}/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/{created:yyyy}/{created:yyyy-MM}/{title} {id}.gif",
+                    template = "Pixivanced/{created:yyyy}/{created:yyyy-MM}/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/Novels/{created:yyyy}/{created:yyyy-MM}/{title} {id}.txt",
+                    template = "Pixivanced/Novels/{created:yyyy}/{created:yyyy-MM}/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/{created:yyyy}/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/Novels/{created:yyyy}/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -115,20 +115,20 @@ object ConfigPresets {
     fun byAuthor(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{title} {id}.gif",
+                    template = "Pixivanced/{author} ({author_id})/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{title} {id}.txt",
+                    template = "Pixivanced/{author} ({author_id})/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -140,20 +140,20 @@ object ConfigPresets {
     fun byAuthorAndDate(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{author} ({author_id})/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{author} ({author_id})/{created:yyyy-MM}/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{created:yyyy-MM}/{title} {id}.gif",
+                    template = "Pixivanced/{author} ({author_id})/{created:yyyy-MM}/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/Novels/{author} ({author_id})/{created:yyyy-MM}/{title} {id}.txt",
+                    template = "Pixivanced/Novels/{author} ({author_id})/{created:yyyy-MM}/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/{author} ({author_id})/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/Novels/{author} ({author_id})/{created:yyyy-MM}/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -165,20 +165,20 @@ object ConfigPresets {
     fun byAuthorMultiPageGroup(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{author} ({author_id})/[?p>1:{title} {id}/]{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{author} ({author_id})/[?p>1:{title} {id}/]{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{title} {id}.gif",
+                    template = "Pixivanced/{author} ({author_id})/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{title} {id}.txt",
+                    template = "Pixivanced/{author} ({author_id})/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -194,20 +194,20 @@ object ConfigPresets {
     fun bySeries(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/{author} ({author_id})/{title} {id}.gif",
+                    template = "Pixivanced/{author} ({author_id})/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/Novels/[?series:{series}/{series_order} ]{title} {id}.txt",
+                    template = "Pixivanced/Novels/[?series:{series}/{series_order} ]{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/{series}/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/Novels/{series}/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -219,14 +219,14 @@ object ConfigPresets {
     fun minimal(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/{id}[?p>1:_p{page}].{ext}",
+                template = "Pixivanced/{id}[?p>1:_p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
-                Bucket.Ugoira to BucketConfig(template = "Shaft/{id}.gif", storage = imagesStorage),
-                Bucket.Novel  to BucketConfig(template = "Shaft/{id}.txt", storage = downloadsStorage),
+                Bucket.Ugoira to BucketConfig(template = "Pixivanced/{id}.gif", storage = imagesStorage),
+                Bucket.Novel  to BucketConfig(template = "Pixivanced/{id}.txt", storage = downloadsStorage),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/{id}.{ext}",
+                    template = "Pixivanced/{id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -238,20 +238,20 @@ object ConfigPresets {
     fun detailed(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "ShaftImages/{title}_{id}_p{page}_{author_id}_{author}_{w}px_{h}px_{created:yyyyMMdd_HHmmss}.{ext}",
+                template = "PixivancedImages/{title}_{id}_p{page}_{author_id}_{author}_{w}px_{h}px_{created:yyyyMMdd_HHmmss}.{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "ShaftImages/{title}_{id}_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.gif",
+                    template = "PixivancedImages/{title}_{id}_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "ShaftNovels/{title}_{id}_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.txt",
+                    template = "PixivancedNovels/{title}_{id}_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/{series}_合集_{id}_{chapters}章_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.{ext}",
+                    template = "Pixivanced/Novels/{series}_合集_{id}_{chapters}章_{author_id}_{author}_{created:yyyyMMdd_HHmmss}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),
@@ -263,20 +263,20 @@ object ConfigPresets {
     fun rFilter(imagesStorage: StorageChoice, downloadsStorage: StorageChoice): DownloadConfig =
         DownloadConfig(
             defaults = BucketDefaults(
-                template = "Shaft/[?R18:R18][?!R18:SFW]/[?AI:AI/][?!AI:Human/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
+                template = "Pixivanced/[?R18:R18][?!R18:SFW]/[?AI:AI/][?!AI:Human/]{author} ({author_id})/{title} {id}[?p>1: p{page}].{ext}",
                 storage  = imagesStorage,
             ),
             perBucket = mapOf(
                 Bucket.Ugoira to BucketConfig(
-                    template = "Shaft/[?R18:R18][?!R18:SFW]/[?AI:AI/][?!AI:Human/]{author} ({author_id})/{title} {id}.gif",
+                    template = "Pixivanced/[?R18:R18][?!R18:SFW]/[?AI:AI/][?!AI:Human/]{author} ({author_id})/{title} {id}.gif",
                     storage  = imagesStorage,
                 ),
                 Bucket.Novel  to BucketConfig(
-                    template = "Shaft/Novels/[?R18:R18][?!R18:SFW]/{author} ({author_id})/{title} {id}.txt",
+                    template = "Pixivanced/Novels/[?R18:R18][?!R18:SFW]/{author} ({author_id})/{title} {id}.txt",
                     storage  = downloadsStorage,
                 ),
                 Bucket.NovelSeries to BucketConfig(
-                    template = "Shaft/Novels/[?R18:R18][?!R18:SFW]/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
+                    template = "Pixivanced/Novels/[?R18:R18][?!R18:SFW]/{author} ({author_id})/{series} 合集 1~{chapters} {id}.{ext}",
                     storage  = downloadsStorage,
                 ),
                 Bucket.Backup to BucketConfig(template = DefaultTemplates.BACKUP, storage = downloadsStorage),

@@ -1,3 +1,4 @@
+import groovy.json.JsonSlurper
 import java.security.SecureRandom
 
 apply plugin: 'com.android.application'
@@ -5,8 +6,35 @@ apply plugin: 'kotlin-parcelize'
 // 注解处理器（Glide / Room / Hilt）全部走 KSP，本仓已不再使用 kapt。
 apply plugin: 'com.google.devtools.ksp'
 apply plugin: 'com.google.dagger.hilt.android'
-apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
+
+def configuredAppId = providers.gradleProperty('PIXIVANCED_APP_ID').orElse('ceui.pixiv').get().trim()
+def configuredDebugAppIdSuffix = providers.gradleProperty('PIXIVANCED_DEBUG_APP_ID_SUFFIX').orElse('.cshaft').get().trim()
+def configuredReleaseAppIdSuffix = providers.gradleProperty('PIXIVANCED_RELEASE_APP_ID_SUFFIX').orElse('.pshaft').get().trim()
+def configuredAppName = providers.gradleProperty('PIXIVANCED_APP_NAME').orElse('Shaft').get().trim()
+def configuredDebugAppName = providers.gradleProperty('PIXIVANCED_DEBUG_APP_NAME').orElse('Shaft(Debug)').get().trim()
+
+def hasGoogleServicesPackage = { File jsonFile, String targetPackage ->
+    if (!jsonFile.exists()) return false
+    try {
+        def parsed = new JsonSlurper().parse(jsonFile)
+        return parsed?.client?.any { it?.client_info?.android_client_info?.package_name == targetPackage } ?: false
+    } catch (Exception ignored) {
+        return false
+    }
+}
+
+def firebaseEnabled = providers.gradleProperty('PIXIVANCED_ENABLE_FIREBASE')
+        .map { it.toBoolean() }
+        .orElse(
+                hasGoogleServicesPackage(file('src/debug/google-services.json'), configuredAppId + configuredDebugAppIdSuffix) &&
+                        hasGoogleServicesPackage(file('src/release/google-services.json'), configuredAppId + configuredReleaseAppIdSuffix)
+        )
+        .get()
+
+if (firebaseEnabled) {
+    apply plugin: 'com.google.gms.google-services'
+    apply plugin: 'com.google.firebase.crashlytics'
+}
 // apply plugin: 'org.jmailen.kotlinter'  // 临时停用，见根 build.gradle
 
 // 官方包的 HMAC 密钥只在构建进程里读取，绝不生成进 BuildConfig/String 常量。
@@ -14,6 +42,7 @@ apply plugin: 'com.google.firebase.crashlytics'
 // 这能阻止 strings/jadx 直接拿到明文，但客户端仍是不可信环境，不能替代服务端短期凭证。
 def shaftEventsHmacProvider = providers.gradleProperty('SHAFT_EVENTS_HMAC')
         .orElse(providers.environmentVariable('SHAFT_EVENTS_HMAC'))
+        .orElse(providers.fileContents(rootProject.layout.projectDirectory.file('shaft-hmac.local.key')).asText.map { it.trim() })
         .orElse('')
 def generatedShaftSecretsDir = layout.buildDirectory.dir('generated/shaft-secrets')
 def generatedShaftSecretsHeader = generatedShaftSecretsDir.map {
@@ -83,11 +112,11 @@ android {
     testBuildType = providers.gradleProperty('SHAFT_TEST_BUILD_TYPE').getOrElse('debug')
 
     defaultConfig {
-        applicationId "ceui.pixiv"
+        applicationId configuredAppId
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 43601
-        versionName "4.9.10"
+        versionCode 43602
+        versionName "4.9.11"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // 仅保留 App 实际支持的语言资源（对齐 locales_config.xml），剔除第三方库自带的 80+ 种未用语言
         resourceConfigurations += ['zh', 'zh-rCN', 'zh-rTW', 'zh-rHK', 'en', 'ja', 'ko', 'ru', 'tr', 'id', 'in']
@@ -168,8 +197,8 @@ android {
             // debug 也用正式 key（有的话）：跟历史行为一致，debug 包能覆盖安装旧 debug 包
             signingConfig = hasShaftKeystore ? signingConfigs.shaft : signingConfigs.debug
 
-            applicationIdSuffix ".cshaft"
-            resValue "string", "app_name", "Shaft(Debug)"
+            applicationIdSuffix configuredDebugAppIdSuffix
+            resValue "string", "app_name", configuredDebugAppName
         }
         release {
             minifyEnabled true
@@ -179,8 +208,8 @@ android {
             testProguardFiles 'proguard-test-rules.pro'
             signingConfig = hasShaftKeystore ? signingConfigs.shaft : signingConfigs.debug
 
-            applicationIdSuffix ".pshaft"
-            resValue "string", "app_name", "Shaft"
+            applicationIdSuffix configuredReleaseAppIdSuffix
+            resValue "string", "app_name", configuredAppName
         }
     }
 

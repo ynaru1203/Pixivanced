@@ -207,8 +207,9 @@ internal fun IllustFeedFragment.staggerIllustRenderer():
                     val bean = cell.item.illust
                     // 一律用 illust.id（Long）当名单 key：legacy bean.id 是 int，
                     // 两边混着用早晚会在同一份名单里对不上号
-                    val spoilered = IllustMuteStore.isMuted(cell.item.illust.id) ||
-                            IllustNovelFilter.shouldBlurAi(cell.item.illust)
+                    val aiWork = IllustNovelFilter.isAiWork(bean)
+                    val spoilered = IllustMuteStore.isMuted(bean.id) ||
+                            IllustNovelFilter.shouldBlurAi(bean, Shaft.sSettings.isDeleteAIIllust, aiWork)
                     loadIllustImage(cell.binding, bean, spoilered)
                     // 这条路径是用户刚点下「屏蔽 / 取消屏蔽」的那一下：粒子淡进淡出，
                     // 跟 Glide 换图的 crossfade 同步，不要硬切
@@ -217,6 +218,7 @@ internal fun IllustFeedFragment.staggerIllustRenderer():
                         show = spoilered,
                         animate = true,
                     )
+                    cell.binding.badgeRow.setBadges(buildBadges(bean, cell.binding.root.resources, aiWork))
                     // 叠在图上的操作层跟着屏蔽态走。和全量绑定共用同一分支，两边永远一致
                     applyIllustSpoilerMask(cell.binding, spoilered, SnapshotIndex.entryFor(bean.id) != null)
                 } else if (payloads.any { it === PAYLOAD_ILLUST_LIKE_VISIBILITY_CHANGED }) {

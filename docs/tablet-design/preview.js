@@ -1,4 +1,4 @@
-/* Shared preview controls. No account or API calls. */
+/* 공통 미리보기 컨트롤. 계정 연동 및 API 호출 없음. */
 window.TabletPreview = (() => {
   const root = document.documentElement;
   root.dataset.theme = 'light';
@@ -6,7 +6,7 @@ window.TabletPreview = (() => {
   let contentState = 'normal';
   const control = (type, value, text) => `<button class="v3-button tonal" data-preview-${type}="${value}" aria-pressed="${type === 'state' ? contentState === value : root.dataset[type] === value}">${text}</button>`;
   function controls() {
-    return `<div class="preview-controls"><h3>主题</h3><div class="v3-actions">${[['light','浅色'],['dark','深色']].map(([v,t])=>control('theme',v,t)).join('')}</div><h3>强调色</h3><div class="v3-actions">${[['violet','紫色'],['rose','玫瑰'],['teal','青绿']].map(([v,t])=>control('accent',v,t)).join('')}</div><h3>内容状态</h3><div class="v3-actions">${[['normal','正常'],['loading','加载中'],['error','加载失败']].map(([v,t])=>control('state',v,t)).join('')}</div></div>`;
+    return `<div class="preview-controls"><h3>테마</h3><div class="v3-actions">${[['light','라이트'],['dark','다크']].map(([v,t])=>control('theme',v,t)).join('')}</div><h3>강조 색상</h3><div class="v3-actions">${[['violet','바이올렛'],['rose','로즈'],['teal','틸']].map(([v,t])=>control('accent',v,t)).join('')}</div><h3>콘텐츠 상태</h3><div class="v3-actions">${[['normal','기본'],['loading','로딩 중'],['error','불러오기 실패']].map(([v,t])=>control('state',v,t)).join('')}</div></div>`;
   }
   function setState(value) {
     contentState = value;
@@ -33,8 +33,8 @@ window.TabletPreview = (() => {
     host.hidden = !active;
     host.dataset.kind = contentState;
     host.innerHTML = contentState === 'loading'
-      ? '<h2>正在加载作品</h2><p>加载状态示例</p><div class="skeleton-grid" aria-hidden="true"><span></span><span></span><span></span></div><button class="v3-button tonal" data-preview-retry>结束加载演示</button>'
-      : '<h2>作品加载失败</h2><p>错误状态示例，可重试恢复内容。</p><button class="v3-button" data-preview-retry>重试</button>';
+      ? '<h2>작품을 불러오는 중</h2><p>로딩 상태 예시</p><div class="skeleton-grid" aria-hidden="true"><span></span><span></span><span></span></div><button class="v3-button tonal" data-preview-retry>로딩 데모 종료</button>'
+      : '<h2>작품을 불러오지 못했습니다</h2><p>오류 상태 예시입니다. 다시 시도를 눌러 콘텐츠를 복구할 수 있습니다.</p><button class="v3-button" data-preview-retry>다시 시도</button>';
     return active;
   }
   return {controls, toggleTheme, status, setState};

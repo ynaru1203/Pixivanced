@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <resources>
-    <string name="app_name">Shaft</string>
+    <string name="app_name">Pixivanced</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -351,8 +351,8 @@
     <string name="string_95">テーマ</string>
     <string name="string_96">10000</string>
     <string name="string_97">中国語（簡体）</string>
-    <string name="string_98">/storage/emulated/0/Shaft/SingleImages</string>
-    <string name="string_99">/storage/emulated/0/Shaft/SingleImages</string>
+    <string name="string_98">/storage/emulated/0/Pixivanced/SingleImages</string>
+    <string name="string_99">/storage/emulated/0/Pixivanced/SingleImages</string>
     <string name="string_100">キャッシュ</string>
     <string name="string_101">サムネイルキャッシュを削除</string>
     <string name="clear_original_cache">原寸画像キャッシュを削除</string>
@@ -547,7 +547,7 @@
     <string name="feed_count_range">%1$d–%2$d / 全 %3$d</string>
     <string name="pivision_read_article">特集を読む ›</string>
     <string name="string_275">マイピクの小説作品</string>
-    <string name="string_276">/storage/emulated/0/Shaft/SingleNovels</string>
+    <string name="string_276">/storage/emulated/0/Pixivanced/SingleNovels</string>
     <string name="string_277">txtファイルとしてダウンロード</string>
     <string name="string_278">txtファイルとして共有</string>
     <string name="string_279">ダウンロードしました</string>
